@@ -1,0 +1,283 @@
+﻿import json
+import logging
+from pathlib import Path
+from typing import Any
+
+from sqlalchemy.orm import Session
+
+from app.modules.ai.service import AIService
+from app.modules.document.service import DocumentService
+from app.modules.feishu.admin_service import FeishuAdminService
+from app.modules.feishu.capability_service import FeishuCapabilityService
+from app.modules.feishu.cards import FeishuCardFactory
+from app.modules.feishu.client import FeishuClient
+from app.modules.feishu.intent_service import FeishuIntentService
+from app.modules.proof_application.repository import ProofApplicationRepository
+from app.modules.proof_application.service import ProofApplicationService
+from app.modules.proof_template.repository import ProofTemplateRepository
+from app.modules.proof_type.repository import ProofTypeRepository
+from app.modules.proof_type.service import ProofTypeService
+
+logger = logging.getLogger("proofdesk.feishu")
+if not logger.handlers:
+    log_path = Path("D:/test_codex/ProofDesk/feishu-runtime.log")
+    handler = logging.FileHandler(log_path, encoding="utf-8")
+    formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s")
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
+
+
+class FeishuService:
+    def __init__(self, db: Session):
+        proof_type_repository = ProofTypeRepository(db)
+        template_repository = ProofTemplateRepository(db)
+        self.app_service = ProofApplicationService(
+            ProofApplicationRepository(db),
+            proof_type_repository,
+            template_repository,
+            AIService(),
+            DocumentService(),
+        )
+        self.proof_type_repository = proof_type_repository
+        self.template_repository = template_repository
+        self.admin_service = FeishuAdminService(ProofTypeService(proof_type_repository))
+        self.intent_service = FeishuIntentService()
+        self.capability_service = FeishuCapabilityService()
+        self.client = FeishuClient()
+
+    def handle_message(self, open_id: str, chat_id: str, content: str, reply_message_id: str | None = None) -> dict:
+        logger.info("receive message open_id=%s chat_id=%s content=%s", open_id, chat_id, content)
+        capability_intent = self.intent_service.detect_capability(content)
+        logger.info("capability intent=%s confidence=%s", capability_intent.capability, capability_intent.confidence)
+
+        if capability_intent.capability == "unknown":
+            result = {
+                "reply_type": "card",
+                "content": FeishuCardFactory.capability_chooser_card(),
+            }
+            self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+            return result
+
+        route_result = self.capability_service.route(capability_intent.capability, content)
+
+        if route_result["action"] == "delegate_create_proof_type":
+            admin_result = self.admin_service.try_handle(content)
+            if admin_result:
+                logger.info("proof type command handled reply_type=%s", admin_result.get("reply_type"))
+                self._dispatch_reply(chat_id, admin_result, reply_message_id=reply_message_id)
+                return admin_result
+            result = {
+                "reply_type": "text",
+                "content": "你现在要创建证明类型。请直接发送：新增证明类型 在职证明",
+            }
+            self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+            return result
+
+        if route_result["action"] == "delegate_generate_proof":
+            if not self.proof_type_repository.list_enabled():
+                result = {
+                    "reply_type": "text",
+                    "content": "当前还没有任何证明类型。请先创建证明类型后再生成证明。",
+                }
+                self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+                return result
+            result = self.app_service.start_or_continue(open_id, content)
+            logger.info("conversation result reply_type=%s", result.get("reply_type"))
+            self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+            return result
+
+        result = route_result["result"]
+        if result.get("content") is None:
+            result["content"] = FeishuCardFactory.capability_chooser_card()
+        self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+        return result
+
+    def handle_event(self, _: dict) -> dict:
+        return {"message": "message events are handled by Feishu long connection in this deployment"}
+
+    def handle_card_action(self, payload: dict) -> dict:
+        action_payload = payload.get("action", {})
+        return self._handle_action(
+            action=action_payload.get("value", {}).get("action"),
+            application_id=self._parse_application_id(action_payload.get("value", {}).get("application_id")),
+            chat_id=self._extract_chat_id(payload),
+            option_value=action_payload.get("option"),
+            action_value=action_payload.get("value", {}),
+            form_value=payload.get("form_value", {}),
+        )
+
+    def handle_long_connection_card_action(self, data: Any) -> dict:
+        event = getattr(data, "event", None)
+        if event is None:
+            logger.warning("card action event empty")
+            return {"toast": {"type": "error", "content": "卡片事件为空"}}
+        action = getattr(event, "action", None)
+        context = getattr(event, "context", None)
+        value = getattr(action, "value", {}) or {}
+        logger.info("receive card action action=%s application_id=%s", value.get("action"), value.get("application_id"))
+        return self._handle_action(
+            action=value.get("action"),
+            application_id=self._parse_application_id(value.get("application_id")),
+            chat_id=getattr(context, "open_chat_id", "") if context else "",
+            option_value=getattr(action, "option", None),
+            action_value=value,
+            form_value=getattr(action, "form_value", {}) or {},
+        )
+
+    def _handle_action(
+        self,
+        action: str | None,
+        application_id: int | None,
+        chat_id: str,
+        option_value: Any,
+        action_value: dict,
+        form_value: dict,
+    ) -> dict:
+        logger.info("handle action=%s application_id=%s chat_id=%s", action, application_id, chat_id)
+        if action == "choose_capability":
+            capability = action_value.get("capability")
+            result = self._build_capability_reply(capability)
+            self._dispatch_reply(chat_id, result)
+            return {"toast": {"type": "success", "content": "已切换到对应能力"}}
+
+        if action == "select_proof_type":
+            if application_id is None:
+                return {"toast": {"type": "error", "content": "缺少申请单标识"}}
+            selected = self._parse_option_value(option_value)
+            result = self.app_service.select_proof_type(application_id, int(selected))
+            self._dispatch_reply(chat_id, result)
+            return {"toast": {"type": "success", "content": "已选择证明类型"}}
+
+        if action == "select_template":
+            if application_id is None:
+                return {"toast": {"type": "error", "content": "缺少申请单标识"}}
+            selected = self._parse_option_value(option_value)
+            result = self.app_service.select_template(application_id, int(selected))
+            self._dispatch_reply(chat_id, result)
+            return {"toast": {"type": "success", "content": "已选择模板"}}
+
+        if action == "fill_fields":
+            if application_id is None:
+                return {"toast": {"type": "error", "content": "缺少申请单标识"}}
+            result = self.app_service.fill_fields(application_id, form_value)
+            self._dispatch_reply(chat_id, result)
+            return {"toast": {"type": "success", "content": "信息已提交"}}
+
+        if action == "confirm_generate":
+            if application_id is None:
+                return {"toast": {"type": "error", "content": "缺少申请单标识"}}
+            application = self.app_service.confirm_generate(application_id)
+            self._send_generate_result(chat_id, application_id, application.application_no, application.generated_zip_path)
+            return {"toast": {"type": "success", "content": "证明已生成并回传"}}
+
+        if action == "cancel_application":
+            if application_id is None:
+                return {"toast": {"type": "error", "content": "缺少申请单标识"}}
+            application = self.app_service.cancel(application_id)
+            if chat_id:
+                self.client.reply_text(chat_id, f"申请单 {application.application_no} 已取消")
+            return {"toast": {"type": "warning", "content": "申请已取消"}}
+
+        return {"toast": {"type": "info", "content": "未处理的交互动作"}}
+
+    def _dispatch_reply(self, chat_id: str, result: dict, reply_message_id: str | None = None) -> None:
+        if not chat_id and not reply_message_id:
+            logger.warning("skip dispatch because chat_id and reply_message_id are both empty")
+            return
+        try:
+            if result.get("reply_type") == "card":
+                if reply_message_id:
+                    logger.info("reply card to message_id=%s", reply_message_id)
+                    self.client.reply_card_to_message(reply_message_id, result["content"])
+                else:
+                    logger.info("reply card to chat_id=%s", chat_id)
+                    self.client.reply_card(chat_id, result["content"])
+            else:
+                if reply_message_id:
+                    logger.info("reply text to message_id=%s", reply_message_id)
+                    self.client.reply_text_to_message(reply_message_id, result.get("content", ""))
+                else:
+                    logger.info("reply text to chat_id=%s", chat_id)
+                    self.client.reply_text(chat_id, result.get("content", ""))
+        except Exception as exc:
+            logger.exception("dispatch reply failed: %s", exc)
+            raise
+
+    def _send_generate_result(self, chat_id: str, application_id: int, application_no: str, zip_path: str | None) -> None:
+        if not chat_id:
+            logger.warning("skip generate result because chat_id empty")
+            return
+        detail = self.app_service.get(application_id)
+        proof_type = self.proof_type_repository.get_by_id(detail.proof_type_id) if detail.proof_type_id else None
+        template = self.template_repository.get_by_id(detail.template_id) if detail.template_id else None
+        if zip_path and Path(zip_path).exists():
+            upload = self.client.upload_file(zip_path)
+            file_key = upload.get("file_key")
+            if file_key:
+                self.client.reply_file(chat_id, file_key)
+        card = FeishuCardFactory.success_card(
+            application_no,
+            proof_type.name if proof_type else "",
+            template.name if template else "",
+            str(detail.logs[-1].created_at) if detail.logs else "",
+            Path(zip_path).name if zip_path else "",
+        )
+        self.client.reply_card(chat_id, card)
+
+    @staticmethod
+    def parse_message_text(raw_content: str | None) -> str:
+        if not raw_content:
+            return ""
+        try:
+            if isinstance(raw_content, str):
+                return json.loads(raw_content).get("text", "")
+        except json.JSONDecodeError:
+            return raw_content or ""
+        return raw_content or ""
+
+    @staticmethod
+    def _extract_chat_id(payload: dict) -> str:
+        return payload.get("open_chat_id") or payload.get("context", {}).get("open_chat_id") or payload.get("context", {}).get("chat_id") or payload.get("chat_id") or ""
+
+    @staticmethod
+    def _parse_option_value(option_value: Any) -> str:
+        if isinstance(option_value, dict):
+            return str(option_value.get("value", ""))
+        return str(option_value or "")
+
+    @staticmethod
+    def _parse_application_id(value: Any) -> int | None:
+        try:
+            if value in (None, ""):
+                return None
+            return int(value)
+        except (TypeError, ValueError):
+            return None
+
+    @staticmethod
+    def _build_capability_reply(capability: str | None) -> dict:
+        if capability == "create_proof_type":
+            return {
+                "reply_type": "text",
+                "content": "你现在要创建证明类型。请直接发送：新增证明类型 在职证明",
+            }
+        if capability == "create_proof_template":
+            return {
+                "reply_type": "text",
+                "content": "你现在要创建证明模板。下一步我们单独把“模板创建流程”收敛好，这里先作为模板创建入口。",
+            }
+        if capability == "query_proof_template":
+            return {
+                "reply_type": "text",
+                "content": "你现在要查询证明模板。下一步我们单独把“模板查询流程”收敛好，这里先作为模板查询入口。",
+            }
+        if capability == "generate_proof":
+            return {
+                "reply_type": "text",
+                "content": "你现在要生成证明文件。你可以直接说：我要开在职证明",
+            }
+        return {
+            "reply_type": "card",
+            "content": FeishuCardFactory.capability_chooser_card(),
+        }

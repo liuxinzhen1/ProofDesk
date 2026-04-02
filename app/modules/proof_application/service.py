@@ -1,0 +1,252 @@
+﻿import uuid
+from datetime import datetime
+from pathlib import Path
+
+from app.core.config import settings
+from app.core.exception import BizException
+from app.core.json_utils import json_dumps, json_loads
+from app.modules.ai.schemas import AIExtractionResult
+from app.modules.ai.service import AIService
+from app.modules.document.service import DocumentService
+from app.modules.feishu.cards import FeishuCardFactory
+from app.modules.proof_application.dto import ProofApplicationDetailVO, ProofApplicationLogVO, ProofApplicationVO
+from app.modules.proof_application.entity import ProofApplication, ProofApplicationLog, ProofApplicationStatus
+from app.modules.proof_application.repository import ProofApplicationRepository
+from app.modules.proof_template.repository import ProofTemplateRepository
+from app.modules.proof_type.repository import ProofTypeRepository
+
+
+class ProofApplicationService:
+    def __init__(self, repository: ProofApplicationRepository, proof_type_repository: ProofTypeRepository, template_repository: ProofTemplateRepository, ai_service: AIService, document_service: DocumentService):
+        self.repository = repository
+        self.proof_type_repository = proof_type_repository
+        self.template_repository = template_repository
+        self.ai_service = ai_service
+        self.document_service = document_service
+
+    def start_or_continue(self, applicant_user_id: str, message: str) -> dict:
+        application = self.repository.get_active_by_user(applicant_user_id)
+        if not application:
+            application = ProofApplication(
+                application_no=self._generate_application_no(),
+                applicant_user_id=applicant_user_id,
+                status=ProofApplicationStatus.INIT.value,
+                collected_data="{}",
+                missing_fields="[]",
+            )
+            application = self.repository.save(application)
+            self._log(application.id, "INIT", "创建新的证明申请单")
+
+        intent = self.ai_service.detect_intent(message)
+        extraction = self.ai_service.extract_fields(message)
+        application = self._merge_extracted_data(application, extraction)
+
+        if intent.intent == "QUERY_PROGRESS":
+            return {"reply_type": "text", "content": f"当前申请单 {application.application_no} 状态为 {application.status}。"}
+
+        if intent.intent == "CANCEL_TASK":
+            cancelled = self.cancel(application.id)
+            return {"reply_type": "text", "content": f"当前证明申请已取消，申请单号: {cancelled.application_no}"}
+
+        proof_type = self._resolve_proof_type(extraction)
+        if proof_type and not application.proof_type_id:
+            application.proof_type_id = proof_type.id
+            application = self.repository.save(application)
+            self._log(application.id, "MATCH_PROOF_TYPE", f"识别证明类型: {proof_type.name}")
+
+        if not application.proof_type_id:
+            application.status = ProofApplicationStatus.WAITING_INFO_FILL.value
+            application = self.repository.save(application)
+            return {
+                "reply_type": "card",
+                "content": FeishuCardFactory.select_proof_type_card(application.id, self._enabled_proof_types()),
+                "application_id": application.id,
+            }
+
+        templates = self.template_repository.list_by_proof_type(application.proof_type_id)
+        if not templates:
+            raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+        if len(templates) > 1 and not application.template_id:
+            application.status = ProofApplicationStatus.WAITING_TEMPLATE_SELECT.value
+            application = self.repository.save(application)
+            return {
+                "reply_type": "card",
+                "content": FeishuCardFactory.select_template_card(application.id, templates),
+                "application_id": application.id,
+            }
+        if len(templates) == 1 and not application.template_id:
+            application.template_id = templates[0].id
+            application = self.repository.save(application)
+            self._log(application.id, "MATCH_TEMPLATE", f"自动选择模板: {templates[0].name}")
+
+        application = self._prepare_missing_fields(application)
+        return self._build_next_step_reply(application)
+
+    def cancel(self, application_id: int) -> ProofApplicationVO:
+        application = self._get_application(application_id)
+        application.status = ProofApplicationStatus.CANCELLED.value
+        application = self.repository.save(application)
+        self._log(application.id, "CANCEL", "用户取消申请")
+        return ProofApplicationVO.model_validate(application)
+
+    def select_proof_type(self, application_id: int, proof_type_id: int) -> dict:
+        application = self._get_application(application_id)
+        proof_type = self.proof_type_repository.get_by_id(proof_type_id)
+        if not proof_type:
+            raise BizException("证明类型不存在", 404, "PROOF_TYPE_NOT_FOUND")
+        application.proof_type_id = proof_type_id
+        application.template_id = None
+        application = self.repository.save(application)
+        self._log(application.id, "SELECT_PROOF_TYPE", f"用户选择证明类型: {proof_type.name}")
+        templates = self.template_repository.list_by_proof_type(proof_type_id)
+        if not templates:
+            raise BizException("当前证明类型下没有可用模板", error_code="NO_ENABLED_TEMPLATE")
+        if len(templates) == 1:
+            application.template_id = templates[0].id
+            application = self.repository.save(application)
+            self._log(application.id, "MATCH_TEMPLATE", f"自动选择模板: {templates[0].name}")
+            application = self._prepare_missing_fields(application)
+            return self._build_next_step_reply(application)
+        application.status = ProofApplicationStatus.WAITING_TEMPLATE_SELECT.value
+        application = self.repository.save(application)
+        return {"reply_type": "card", "content": FeishuCardFactory.select_template_card(application.id, templates), "application_id": application.id}
+
+    def select_template(self, application_id: int, template_id: int) -> dict:
+        application = self._get_application(application_id)
+        template = self.template_repository.get_by_id(template_id)
+        if not template:
+            raise BizException("模板不存在", 404, "TEMPLATE_NOT_FOUND")
+        application.template_id = template_id
+        application = self.repository.save(application)
+        self._log(application.id, "SELECT_TEMPLATE", f"用户选择模板: {template.name}")
+        application = self._prepare_missing_fields(application)
+        return self._build_next_step_reply(application)
+
+    def fill_fields(self, application_id: int, fields: dict) -> dict:
+        application = self._get_application(application_id)
+        current = json_loads(application.collected_data, {})
+        current.update({k: v for k, v in fields.items() if v not in (None, "")})
+        application.collected_data = json_dumps(current)
+        application = self.repository.save(application)
+        self._log(application.id, "FILL_FIELDS", json_dumps(fields))
+        application = self._prepare_missing_fields(application)
+        return self._build_next_step_reply(application)
+
+    def confirm_generate(self, application_id: int) -> ProofApplicationVO:
+        application = self._get_application(application_id)
+        missing = json_loads(application.missing_fields, [])
+        if missing:
+            raise BizException(f"字段未补齐，仍缺少: {', '.join(missing)}", error_code="APPLICATION_FIELDS_MISSING")
+        template = self.template_repository.get_by_id(application.template_id)
+        if not template:
+            raise BizException("模板不存在", 404, "TEMPLATE_NOT_FOUND")
+
+        application.status = ProofApplicationStatus.GENERATING.value
+        application = self.repository.save(application)
+        self._log(application.id, "GENERATING", "开始生成证明文件")
+        data = self._finalize_document_data(application)
+        try:
+            result = self.document_service.generate_from_template(Path(template.original_file_path), application.application_no, data)
+            application.generated_word_path = str(result["word_path"])
+            application.generated_pdf_path = str(result["pdf_path"])
+            application.generated_zip_path = str(result["zip_path"])
+            application.status = ProofApplicationStatus.COMPLETED.value
+            application = self.repository.save(application)
+            self._log(application.id, "COMPLETED", json_dumps(result, default=str))
+            return ProofApplicationVO.model_validate(application)
+        except Exception as exc:
+            application.status = ProofApplicationStatus.FAILED.value
+            application = self.repository.save(application)
+            self._log(application.id, "FAILED", str(exc))
+            raise
+
+    def get(self, application_id: int) -> ProofApplicationDetailVO:
+        application = self._get_application(application_id)
+        logs = [ProofApplicationLogVO.model_validate(item) for item in self.repository.list_logs(application_id)]
+        return ProofApplicationDetailVO.model_validate(application).model_copy(update={"logs": logs})
+
+    def list_by_user(self, applicant_user_id: str, status: str | None = None) -> list[ProofApplicationVO]:
+        return [ProofApplicationVO.model_validate(item) for item in self.repository.list_by_user(applicant_user_id, status)]
+
+    def _build_next_step_reply(self, application: ProofApplication) -> dict:
+        missing = json_loads(application.missing_fields, [])
+        template = self.template_repository.get_by_id(application.template_id) if application.template_id else None
+        proof_type = self.proof_type_repository.get_by_id(application.proof_type_id) if application.proof_type_id else None
+        if missing:
+            application.status = ProofApplicationStatus.WAITING_INFO_FILL.value
+            application = self.repository.save(application)
+            ask_text = self.ai_service.build_follow_up_question(missing, json_loads(application.collected_data, {}))
+            return {
+                "reply_type": "card",
+                "content": FeishuCardFactory.fill_missing_fields_card(application.id, missing, json_loads(application.collected_data, {}), ask_text),
+                "application_id": application.id,
+            }
+
+        application.status = ProofApplicationStatus.WAITING_CONFIRM.value
+        application = self.repository.save(application)
+        return {
+            "reply_type": "card",
+            "content": FeishuCardFactory.confirm_generate_card(
+                application.id,
+                proof_type.name if proof_type else "",
+                template.name if template else "",
+                json_loads(application.collected_data, {}),
+            ),
+            "application_id": application.id,
+        }
+
+    def _prepare_missing_fields(self, application: ProofApplication) -> ProofApplication:
+        if not application.template_id:
+            return application
+        template_fields = self.template_repository.get_fields(application.template_id)
+        current = json_loads(application.collected_data, {})
+        profile = self.repository.get_employee_profile(application.applicant_user_id)
+        if profile:
+            current.setdefault("employee_name", profile.employee_name)
+            current.setdefault("company_name", profile.company_name or settings.default_company_name)
+            current.setdefault("entry_date", profile.entry_date)
+            current.setdefault("leave_date", profile.leave_date)
+            current.setdefault("position", profile.position)
+            current.setdefault("salary_amount", profile.salary_amount)
+        current.setdefault("issue_date", datetime.now().strftime(settings.default_issue_date_format))
+        current.setdefault("language", settings.default_language)
+        if application.target_employee_name:
+            current.setdefault("employee_name", application.target_employee_name)
+        missing = [field for field in template_fields if not current.get(field)]
+        application.collected_data = json_dumps(current)
+        application.missing_fields = json_dumps(missing)
+        return self.repository.save(application)
+
+    def _merge_extracted_data(self, application: ProofApplication, extraction: AIExtractionResult) -> ProofApplication:
+        current = json_loads(application.collected_data, {})
+        payload = extraction.fields.copy()
+        if extraction.target_employee_name:
+            application.target_employee_name = extraction.target_employee_name
+            payload["employee_name"] = extraction.target_employee_name
+        current.update({k: v for k, v in payload.items() if v})
+        application.collected_data = json_dumps(current)
+        return self.repository.save(application)
+
+    def _resolve_proof_type(self, extraction: AIExtractionResult):
+        if extraction.proof_type_name:
+            return self.proof_type_repository.get_by_name(extraction.proof_type_name)
+        return None
+
+    def _enabled_proof_types(self) -> list[dict]:
+        return [{"id": item.id, "name": item.name, "code": item.code} for item in self.proof_type_repository.list_enabled()]
+
+    def _get_application(self, application_id: int) -> ProofApplication:
+        application = self.repository.get_by_id(application_id)
+        if not application:
+            raise BizException("申请单不存在", 404, "APPLICATION_NOT_FOUND")
+        return application
+
+    def _finalize_document_data(self, application: ProofApplication) -> dict:
+        return json_loads(application.collected_data, {})
+
+    def _log(self, application_id: int, action: str, detail: str) -> None:
+        self.repository.save_log(ProofApplicationLog(application_id=application_id, action=action, detail=detail))
+
+    @staticmethod
+    def _generate_application_no() -> str:
+        return f"PA{datetime.now().strftime('%Y%m%d%H%M%S')}{uuid.uuid4().hex[:4].upper()}"

@@ -1,0 +1,439 @@
+2026-04-02 13:15:30,714 [INFO] long connection thread started
+2026-04-02 13:15:30,714 [INFO] long connection thread started
+2026-04-02 13:15:44,319 [INFO] starting feishu ws client
+2026-04-02 13:15:44,319 [INFO] starting feishu ws client
+2026-04-02 13:15:53,001 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:16:02,638 [INFO] conversation result reply_type=card
+2026-04-02 13:16:02,638 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:16:05,981 [ERROR] dispatch reply failed: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 117, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 67, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 75, in _request
+    response.raise_for_status()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-04-02 13:16:05,994 [ERROR] handle message receive failed: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 83, in _on_message_receive
+    service.handle_message(open_id, chat_id, content)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 45, in handle_message
+    self._dispatch_reply(chat_id, result)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 117, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 67, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 75, in _request
+    response.raise_for_status()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-04-02 13:16:05,994 [ERROR] handle message receive failed: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 83, in _on_message_receive
+    service.handle_message(open_id, chat_id, content)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 45, in handle_message
+    self._dispatch_reply(chat_id, result)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 117, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 67, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 75, in _request
+    response.raise_for_status()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-04-02 13:16:05,998 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要开在职证明
+2026-04-02 13:16:16,112 [INFO] conversation result reply_type=card
+2026-04-02 13:16:16,113 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:16:19,043 [ERROR] dispatch reply failed: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 117, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 67, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 75, in _request
+    response.raise_for_status()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-04-02 13:16:19,045 [ERROR] handle message receive failed: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 83, in _on_message_receive
+    service.handle_message(open_id, chat_id, content)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 45, in handle_message
+    self._dispatch_reply(chat_id, result)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 117, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 67, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 75, in _request
+    response.raise_for_status()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-04-02 13:16:19,045 [ERROR] handle message receive failed: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 83, in _on_message_receive
+    service.handle_message(open_id, chat_id, content)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 45, in handle_message
+    self._dispatch_reply(chat_id, result)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 117, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 67, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 75, in _request
+    response.raise_for_status()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-04-02 13:16:20,889 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要开在职证明
+2026-04-02 13:16:30,985 [INFO] conversation result reply_type=card
+2026-04-02 13:16:30,985 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:16:33,624 [ERROR] dispatch reply failed: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 117, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 67, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 75, in _request
+    response.raise_for_status()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-04-02 13:16:33,629 [ERROR] handle message receive failed: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 83, in _on_message_receive
+    service.handle_message(open_id, chat_id, content)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 45, in handle_message
+    self._dispatch_reply(chat_id, result)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 117, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 67, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 75, in _request
+    response.raise_for_status()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-04-02 13:16:33,629 [ERROR] handle message receive failed: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 83, in _on_message_receive
+    service.handle_message(open_id, chat_id, content)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 45, in handle_message
+    self._dispatch_reply(chat_id, result)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 117, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 67, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 75, in _request
+    response.raise_for_status()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '400 Bad Request' for url 'https://open.feishu.cn/open-apis/im/v1/messages?receive_id_type=chat_id'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+2026-04-02 13:17:17,696 [INFO] long connection thread started
+2026-04-02 13:17:17,696 [INFO] long connection thread started
+2026-04-02 13:17:31,126 [INFO] starting feishu ws client
+2026-04-02 13:17:31,126 [INFO] starting feishu ws client
+2026-04-02 13:17:44,550 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要开在职证明
+2026-04-02 13:17:52,441 [INFO] conversation result reply_type=card
+2026-04-02 13:17:52,442 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:18:03,987 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要开在职证明
+2026-04-02 13:18:13,662 [INFO] conversation result reply_type=card
+2026-04-02 13:18:13,662 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:19:13,417 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:19:21,117 [INFO] conversation result reply_type=card
+2026-04-02 13:19:21,117 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:19:32,108 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:19:40,048 [INFO] conversation result reply_type=card
+2026-04-02 13:19:40,048 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:20:03,721 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=如何证明类型？
+2026-04-02 13:20:12,710 [INFO] conversation result reply_type=card
+2026-04-02 13:20:12,710 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:20:22,937 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=如何证明类型？
+2026-04-02 13:20:30,675 [INFO] conversation result reply_type=card
+2026-04-02 13:20:30,675 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:21:24,866 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要开在职证明
+2026-04-02 13:21:33,784 [INFO] conversation result reply_type=card
+2026-04-02 13:21:33,784 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:22:03,554 [INFO] long connection thread started
+2026-04-02 13:22:03,554 [INFO] long connection thread started
+2026-04-02 13:22:35,276 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=证明类型管理
+2026-04-02 13:22:43,672 [INFO] conversation result reply_type=card
+2026-04-02 13:22:43,672 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:22:54,972 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=证明类型管理
+2026-04-02 13:23:04,283 [INFO] conversation result reply_type=card
+2026-04-02 13:23:04,283 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:23:08,870 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要开在职证明
+2026-04-02 13:23:15,966 [INFO] conversation result reply_type=card
+2026-04-02 13:23:15,966 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:24:35,953 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:24:43,863 [INFO] conversation result reply_type=card
+2026-04-02 13:24:43,864 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:25:27,149 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=如何证明类型？
+2026-04-02 13:25:36,000 [INFO] conversation result reply_type=card
+2026-04-02 13:25:36,000 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:27:18,484 [INFO] long connection thread started
+2026-04-02 13:27:18,484 [INFO] long connection thread started
+2026-04-02 13:27:32,100 [INFO] starting feishu ws client
+2026-04-02 13:27:32,100 [INFO] starting feishu ws client
+2026-04-02 13:27:59,908 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=证明类型管理
+2026-04-02 13:27:59,918 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:30:41,941 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:30:41,945 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:31:23,384 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=新增证明类型
+2026-04-02 13:31:23,385 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:31:40,658 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=新增证明类型 离职证明
+2026-04-02 13:31:40,805 [INFO] admin command handled reply_type=text
+2026-04-02 13:31:40,805 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:32:04,232 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:32:12,304 [INFO] conversation result reply_type=card
+2026-04-02 13:32:12,304 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:32:22,930 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:32:30,761 [INFO] conversation result reply_type=card
+2026-04-02 13:32:30,761 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:32:33,378 [INFO] receive card action action=select_proof_type application_id=1
+2026-04-02 13:32:33,378 [INFO] handle action=select_proof_type application_id=1 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:32:33,728 [ERROR] handle card action failed: 当前证明类型下没有可用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 94, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 89, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 101, in _handle_action
+    result = self.app_service.select_proof_type(application_id, int(selected))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 103, in select_proof_type
+    raise BizException("当前证明类型下没有可用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板
+2026-04-02 13:32:33,728 [ERROR] handle card action failed: 当前证明类型下没有可用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 94, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 89, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 101, in _handle_action
+    result = self.app_service.select_proof_type(application_id, int(selected))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 103, in select_proof_type
+    raise BizException("当前证明类型下没有可用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板
+2026-04-02 13:32:38,164 [INFO] receive card action action=select_proof_type application_id=1
+2026-04-02 13:32:38,164 [INFO] handle action=select_proof_type application_id=1 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:32:38,370 [ERROR] handle card action failed: 当前证明类型下没有可用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 94, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 89, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 101, in _handle_action
+    result = self.app_service.select_proof_type(application_id, int(selected))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 103, in select_proof_type
+    raise BizException("当前证明类型下没有可用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板
+2026-04-02 13:32:38,370 [ERROR] handle card action failed: 当前证明类型下没有可用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 94, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 89, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 101, in _handle_action
+    result = self.app_service.select_proof_type(application_id, int(selected))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 103, in select_proof_type
+    raise BizException("当前证明类型下没有可用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板
+2026-04-02 13:37:27,828 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:37:35,347 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 83, in _on_message_receive
+    service.handle_message(open_id, chat_id, content)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 62, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 13:37:35,347 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 83, in _on_message_receive
+    service.handle_message(open_id, chat_id, content)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 62, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 13:50:50,918 [INFO] long connection thread started
+2026-04-02 13:50:50,918 [INFO] long connection thread started
+2026-04-02 13:51:04,273 [INFO] starting feishu ws client
+2026-04-02 13:51:04,273 [INFO] starting feishu ws client
+2026-04-02 13:51:26,513 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:51:26,513 [INFO] capability intent=unknown confidence=low
+2026-04-02 13:51:26,514 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:51:47,675 [INFO] receive card action action=choose_capability application_id=None
+2026-04-02 13:51:47,676 [INFO] handle action=choose_capability application_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:51:47,676 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:51:55,239 [INFO] receive card action action=choose_capability application_id=None
+2026-04-02 13:51:55,239 [INFO] handle action=choose_capability application_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:51:55,239 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:52:02,047 [INFO] receive card action action=choose_capability application_id=None
+2026-04-02 13:52:02,047 [INFO] handle action=choose_capability application_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:52:02,047 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:52:07,440 [INFO] receive card action action=choose_capability application_id=None
+2026-04-02 13:52:07,441 [INFO] handle action=choose_capability application_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:52:07,441 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:53:54,372 [INFO] long connection thread started
+2026-04-02 13:53:54,372 [INFO] long connection thread started
+2026-04-02 13:54:07,710 [INFO] starting feishu ws client
+2026-04-02 13:54:07,710 [INFO] starting feishu ws client
+2026-04-02 13:54:23,948 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:54:23,948 [INFO] capability intent=unknown confidence=low
+2026-04-02 13:54:23,948 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 13:56:45,547 [INFO] long connection thread started
+2026-04-02 13:56:45,547 [INFO] long connection thread started
+2026-04-02 13:56:59,674 [INFO] starting feishu ws client
+2026-04-02 13:56:59,674 [INFO] starting feishu ws client
+2026-04-02 13:57:58,137 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 13:57:58,137 [INFO] capability intent=unknown confidence=low
+2026-04-02 13:57:58,138 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 14:08:17,395 [INFO] long connection thread started
+2026-04-02 14:08:17,395 [INFO] long connection thread started
+2026-04-02 14:08:30,373 [INFO] starting feishu ws client
+2026-04-02 14:08:30,373 [INFO] starting feishu ws client
+2026-04-02 14:09:06,741 [INFO] processing reaction added message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:09:06,741 [INFO] processing reaction added message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:09:06,742 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 14:09:06,743 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:09:06,743 [INFO] reply card to message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7
+2026-04-02 14:09:11,599 [INFO] processing reaction deleted message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:09:11,599 [INFO] processing reaction deleted message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:09:25,551 [INFO] processing reaction added message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:09:25,551 [INFO] processing reaction added message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:09:25,552 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 14:09:25,552 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:09:25,553 [INFO] reply card to message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7
+2026-04-02 14:09:30,520 [INFO] processing reaction deleted message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:09:30,520 [INFO] processing reaction deleted message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:09:50,013 [INFO] long connection thread started
+2026-04-02 14:09:50,013 [INFO] long connection thread started
+2026-04-02 14:10:03,522 [INFO] starting feishu ws client
+2026-04-02 14:10:03,522 [INFO] starting feishu ws client
+2026-04-02 14:10:10,789 [INFO] processing reaction added message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:10:10,789 [INFO] processing reaction added message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:10:10,789 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=啊啊
+2026-04-02 14:10:10,789 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:10:10,789 [INFO] reply card to message_id=om_x100b53d4cd352c80c29e78e7230db9f
+2026-04-02 14:10:15,250 [INFO] processing reaction deleted message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:10:15,250 [INFO] processing reaction deleted message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:10:29,488 [INFO] processing reaction added message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:10:29,488 [INFO] processing reaction added message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:10:29,488 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=啊啊
+2026-04-02 14:10:29,488 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:10:29,488 [INFO] reply card to message_id=om_x100b53d4cd352c80c29e78e7230db9f
+2026-04-02 14:10:33,950 [INFO] processing reaction deleted message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:10:33,950 [INFO] processing reaction deleted message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:13:27,163 [INFO] long connection thread started
+2026-04-02 14:13:27,163 [INFO] long connection thread started
+2026-04-02 14:13:44,626 [INFO] starting feishu ws client
+2026-04-02 14:13:44,626 [INFO] starting feishu ws client
+2026-04-02 14:14:23,716 [INFO] processing reaction added message_id=om_x100b53d4dd050c84c3537d761972bef reaction_id=G0mvMzWY3JmA8BPY9dVPMz1T7R04TsUCusTy728Xwz6S-wBLn8grRubYcqLwskVf
+2026-04-02 14:14:23,716 [INFO] processing reaction added message_id=om_x100b53d4dd050c84c3537d761972bef reaction_id=G0mvMzWY3JmA8BPY9dVPMz1T7R04TsUCusTy728Xwz6S-wBLn8grRubYcqLwskVf
+2026-04-02 14:14:23,716 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 14:14:23,716 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:14:23,716 [INFO] reply card to message_id=om_x100b53d4dd050c84c3537d761972bef
+2026-04-02 14:14:28,362 [INFO] processing reaction deleted message_id=om_x100b53d4dd050c84c3537d761972bef reaction_id=G0mvMzWY3JmA8BPY9dVPMz1T7R04TsUCusTy728Xwz6S-wBLn8grRubYcqLwskVf
+2026-04-02 14:14:28,362 [INFO] processing reaction deleted message_id=om_x100b53d4dd050c84c3537d761972bef reaction_id=G0mvMzWY3JmA8BPY9dVPMz1T7R04TsUCusTy728Xwz6S-wBLn8grRubYcqLwskVf
+2026-04-02 14:14:30,763 [INFO] processing reaction added message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:14:30,763 [INFO] processing reaction added message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:14:30,763 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 14:14:30,763 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:14:30,763 [INFO] reply card to message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7
+2026-04-02 14:14:35,243 [INFO] processing reaction deleted message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:14:35,243 [INFO] processing reaction deleted message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 14:14:40,084 [INFO] skip duplicate message_id=om_x100b53d4dd050c84c3537d761972bef
+2026-04-02 14:14:40,084 [INFO] skip duplicate message_id=om_x100b53d4dd050c84c3537d761972bef
+2026-04-02 14:15:34,147 [INFO] processing reaction added message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:15:34,147 [INFO] processing reaction added message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:15:34,148 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=啊啊
+2026-04-02 14:15:34,148 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:15:34,148 [INFO] reply card to message_id=om_x100b53d4cd352c80c29e78e7230db9f
+2026-04-02 14:15:40,071 [INFO] processing reaction deleted message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:15:40,071 [INFO] processing reaction deleted message_id=om_x100b53d4cd352c80c29e78e7230db9f reaction_id=Bg4G6rE-d3ouRAl01ino-7USi9WcbMxWSolfc-8eN9FQdCed4twy5rWKCIENOhbN
+2026-04-02 14:16:00,277 [INFO] processing reaction added message_id=om_x100b53ebea8468a8c144a9b728d505f reaction_id=cjTbp6SIFDV0o8V7Rv836mgUim8VlvbzdV03cH7nt8nVQIuWnxvQbMPqN4Eh382D
+2026-04-02 14:16:00,277 [INFO] processing reaction added message_id=om_x100b53ebea8468a8c144a9b728d505f reaction_id=cjTbp6SIFDV0o8V7Rv836mgUim8VlvbzdV03cH7nt8nVQIuWnxvQbMPqN4Eh382D
+2026-04-02 14:16:00,277 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 14:16:00,278 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:16:00,278 [INFO] reply card to message_id=om_x100b53ebea8468a8c144a9b728d505f
+2026-04-02 14:16:05,598 [INFO] processing reaction deleted message_id=om_x100b53ebea8468a8c144a9b728d505f reaction_id=cjTbp6SIFDV0o8V7Rv836mgUim8VlvbzdV03cH7nt8nVQIuWnxvQbMPqN4Eh382D
+2026-04-02 14:16:05,598 [INFO] processing reaction deleted message_id=om_x100b53ebea8468a8c144a9b728d505f reaction_id=cjTbp6SIFDV0o8V7Rv836mgUim8VlvbzdV03cH7nt8nVQIuWnxvQbMPqN4Eh382D
+2026-04-02 14:16:48,417 [INFO] long connection thread started
+2026-04-02 14:16:48,417 [INFO] long connection thread started
+2026-04-02 14:17:01,296 [INFO] starting feishu ws client
+2026-04-02 14:17:01,296 [INFO] starting feishu ws client
