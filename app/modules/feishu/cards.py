@@ -111,73 +111,157 @@
     def confirm_create_proof_type_card(
         session_id: int,
         proof_type_name: str,
-        title: str = "确认创建证明类型",
-        subtitle: str = "确认前可直接修改名称",
-        helper_text: str = "请确认要创建的证明类型名称。若需要调整，可以直接在下方修改。",
-        input_label: str = "证明类型名称",
-        input_placeholder: str = "请输入证明类型名称",
-        confirm_text: str = "确认",
-        cancel_text: str = "取消",
+        title: str = "\u786e\u8ba4\u521b\u5efa\u8bc1\u660e\u7c7b\u578b",
+        subtitle: str = "\u786e\u8ba4\u524d\u53ef\u76f4\u63a5\u4fee\u6539\u540d\u79f0",
+        helper_text: str = "\u8bf7\u786e\u8ba4\u8981\u521b\u5efa\u7684\u8bc1\u660e\u7c7b\u578b\u540d\u79f0\u3002\u82e5\u9700\u8981\u8c03\u6574\uff0c\u53ef\u4ee5\u76f4\u63a5\u5728\u4e0b\u65b9\u4fee\u6539\u3002",
+        input_label: str = "\u8bc1\u660e\u7c7b\u578b\u540d\u79f0",
+        input_placeholder: str = "\u8bf7\u8f93\u5165\u8bc1\u660e\u7c7b\u578b\u540d\u79f0",
+        confirm_text: str = "\u786e\u8ba4\u521b\u5efa",
+        cancel_text: str = "\u53d6\u6d88\u672c\u6b21",
         confirm_action: str = "confirm_create_proof_type",
         cancel_action: str = "cancel_create_proof_type",
     ) -> dict:
+        # Feishu 2.0 form container must include at least one form_submit button.
         return {
-            "config": {"wide_screen_mode": True},
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True, "update_multi": True},
             "header": {
                 "template": "green",
                 "title": {"tag": "plain_text", "content": title},
                 "subtitle": {"tag": "plain_text", "content": subtitle},
             },
-            "elements": [
-                {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
+            "body": {
+                "elements": [
+                    {
+                        "tag": "markdown",
                         "content": helper_text,
                     },
-                },
-                {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
-                        "content": f"**识别结果**：{proof_type_name}",
+                    {
+                        "tag": "markdown",
+                        "content": f"**\u8bc6\u522b\u7ed3\u679c**\uff1a{proof_type_name}",
                     },
-                },
-                {
-                    "tag": "note",
-                    "elements": [
-                        {
-                            "tag": "plain_text",
-                            "content": "如识别结果不对，可直接在下方输入框中修改后再点击确认。",
-                        }
-                    ],
-                },
-                {
-                    "tag": "input",
-                    "label": {"tag": "plain_text", "content": input_label},
-                    "name": "proof_type_name",
-                    "value": proof_type_name,
-                    "placeholder": {"tag": "plain_text", "content": input_placeholder},
-                },
-                {
-                    "tag": "action",
-                    "actions": [
-                        {
-                            "tag": "button",
-                            "type": "primary",
-                            "text": {"tag": "plain_text", "content": confirm_text},
-                            "value": {"action": confirm_action, "session_id": session_id},
-                        },
-                        {
-                            "tag": "button",
-                            "type": "danger",
-                            "text": {"tag": "plain_text", "content": cancel_text},
-                            "value": {"action": cancel_action, "session_id": session_id},
-                        },
-                    ],
-                },
-            ],
+                    {
+                        "tag": "form",
+                        "name": "proof_type_form",
+                        "elements": [
+                            {
+                                "tag": "input",
+                                "name": "proof_type_name",
+                                "label": {"tag": "plain_text", "content": input_label},
+                                "label_position": "top",
+                                "placeholder": {"tag": "plain_text", "content": input_placeholder},
+                                "value": proof_type_name,
+                                "default_value": proof_type_name,
+                            },
+                            {
+                                "tag": "column_set",
+                                "columns": [
+                                    {
+                                        "tag": "column",
+                                        "width": "weighted",
+                                        "weight": 1,
+                                        "elements": [
+                                            {
+                                                "tag": "button",
+                                                "name": "confirm_create_proof_type",
+                                                "text": {"tag": "plain_text", "content": confirm_text},
+                                                "type": "primary",
+                                                "action_type": "form_submit",
+                                                "value": {"action": confirm_action, "session_id": session_id},
+                                            }
+                                        ],
+                                    },
+                                    {
+                                        "tag": "column",
+                                        "width": "weighted",
+                                        "weight": 1,
+                                        "elements": [
+                                            {
+                                                "tag": "button",
+                                                "name": "cancel_create_proof_type",
+                                                "text": {"tag": "plain_text", "content": cancel_text},
+                                                "type": "default",
+                                                "value": {"action": cancel_action, "session_id": session_id},
+                                            }
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                ]
+            },
         }
+
+    @staticmethod
+    def processed_create_proof_type_card(proof_type_name: str, status: str = "confirmed") -> dict:
+        status_title = "\u5df2\u786e\u8ba4\u5e76\u521b\u5efa" if status == "confirmed" else "\u5df2\u53d6\u6d88"
+        status_desc = "\u8fd9\u5f20\u5361\u7247\u5df2\u5904\u7406\u5b8c\u6210\uff0c\u6309\u94ae\u5df2\u7981\u7528\u3002" if status == "confirmed" else "\u672c\u6b21\u64cd\u4f5c\u5df2\u53d6\u6d88\uff0c\u6309\u94ae\u5df2\u7981\u7528\u3002"
+        status_color = "green" if status == "confirmed" else "grey"
+        return {
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True, "update_multi": True},
+            "header": {
+                "template": status_color,
+                "title": {"tag": "plain_text", "content": "\u786e\u8ba4\u521b\u5efa\u8bc1\u660e\u7c7b\u578b"},
+                "subtitle": {"tag": "plain_text", "content": status_title},
+            },
+            "body": {
+                "elements": [
+                    {"tag": "markdown", "content": status_desc},
+                    {"tag": "markdown", "content": f"**\u8bc6\u522b\u7ed3\u679c**\uff1a{proof_type_name or '-'}"},
+                    {
+                        "tag": "form",
+                        "name": "proof_type_form_processed",
+                        "elements": [
+                            {
+                                "tag": "input",
+                                "name": "proof_type_name",
+                                "label": {"tag": "plain_text", "content": "\u8bc1\u660e\u7c7b\u578b\u540d\u79f0"},
+                                "label_position": "top",
+                                "value": proof_type_name or "",
+                                "placeholder": {"tag": "plain_text", "content": "\u8bf7\u8f93\u5165\u8bc1\u660e\u7c7b\u578b\u540d\u79f0"},
+                                "disabled": True,
+                            },
+                            {
+                                "tag": "column_set",
+                                "columns": [
+                                    {
+                                        "tag": "column",
+                                        "width": "weighted",
+                                        "weight": 1,
+                                        "elements": [
+                                            {
+                                                "tag": "button",
+                                                "text": {"tag": "plain_text", "content": "\u786e\u8ba4\u521b\u5efa"},
+                                                "type": "default",
+                                                "disabled": True,
+                                                "value": {"action": "noop"},
+                                            }
+                                        ],
+                                    },
+                                    {
+                                        "tag": "column",
+                                        "width": "weighted",
+                                        "weight": 1,
+                                        "elements": [
+                                            {
+                                                "tag": "button",
+                                                "text": {"tag": "plain_text", "content": "\u53d6\u6d88\u672c\u6b21"},
+                                                "type": "default",
+                                                "disabled": True,
+                                                "value": {"action": "noop"},
+                                            }
+                                        ],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                ]
+            },
+        }
+
 
     @staticmethod
     def select_proof_type_card(application_id: int, proof_types: list[dict]) -> dict:
@@ -267,7 +351,7 @@
                     "tag": "div",
                     "text": {
                         "tag": "lark_md",
-                        "content": f"请确认以下信息后生成证明\n- 证明类型: {proof_type_label}\n- 模板: {template_label}\n" + "\n".join(lines),
+                        "content": f"请确认以下信息后生成证明\\n- 证明类型: {proof_type_label}\\n- 模板: {template_label}\\n" + "\\n".join(lines),
                     },
                 },
                 {
@@ -300,7 +384,7 @@
                     "tag": "div",
                     "text": {
                         "tag": "lark_md",
-                        "content": f"- 申请单号: {application_no}\n- 证明类型: {proof_type_name}\n- 模板名称: {template_name}\n- 生成时间: {generated_at}\n- 文件名: {file_name}",
+                        "content": f"- 申请单号: {application_no}\\n- 证明类型: {proof_type_name}\\n- 模板名称: {template_name}\\n- 生成时间: {generated_at}\\n- 文件名: {file_name}",
                     },
                 }
             ],

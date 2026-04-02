@@ -129,6 +129,14 @@ class FeishuService:
         operator_id = getattr(operator, "operator_id", None)
         value = getattr(action, "value", {}) or {}
         logger.info("receive card action action=%s application_id=%s session_id=%s", value.get("action"), value.get("application_id"), value.get("session_id"))
+        raw_form_value = getattr(action, "form_value", {}) or {}
+        # Some card variants submit single input via input_value instead of form_value.
+        if not raw_form_value:
+            input_value = getattr(action, "input_value", None)
+            input_name = getattr(action, "name", None)
+            if input_value and input_name:
+                raw_form_value = {input_name: input_value}
+
         return self._handle_action(
             action=value.get("action"),
             application_id=self._parse_int_id(value.get("application_id")),
@@ -137,7 +145,7 @@ class FeishuService:
             chat_id=getattr(context, "open_chat_id", "") if context else "",
             option_value=getattr(action, "option", None),
             action_value=value,
-            form_value=getattr(action, "form_value", {}) or {},
+            form_value=raw_form_value,
         )
 
     def _handle_action(
