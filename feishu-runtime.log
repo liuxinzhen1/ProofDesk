@@ -437,3 +437,585 @@ app.core.exception.BizException: 当前证明类型下没有可用模板，请�
 2026-04-02 14:16:48,417 [INFO] long connection thread started
 2026-04-02 14:17:01,296 [INFO] starting feishu ws client
 2026-04-02 14:17:01,296 [INFO] starting feishu ws client
+2026-04-02 14:18:02,580 [INFO] processing reaction added message_id=om_x100b53d4efbb94b8c37e09886c323f0 reaction_id=fwYOAO3VCloTItHu9uSxORkkJkHPYrNicYDQRQGv1A39aloZCkAHLsqlDnrdeNvV
+2026-04-02 14:18:02,580 [INFO] processing reaction added message_id=om_x100b53d4efbb94b8c37e09886c323f0 reaction_id=fwYOAO3VCloTItHu9uSxORkkJkHPYrNicYDQRQGv1A39aloZCkAHLsqlDnrdeNvV
+2026-04-02 14:18:02,580 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好啊
+2026-04-02 14:18:02,580 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:18:02,580 [INFO] reply card to message_id=om_x100b53d4efbb94b8c37e09886c323f0
+2026-04-02 14:18:07,106 [INFO] processing reaction deleted message_id=om_x100b53d4efbb94b8c37e09886c323f0 reaction_id=fwYOAO3VCloTItHu9uSxORkkJkHPYrNicYDQRQGv1A39aloZCkAHLsqlDnrdeNvV
+2026-04-02 14:18:07,106 [INFO] processing reaction deleted message_id=om_x100b53d4efbb94b8c37e09886c323f0 reaction_id=fwYOAO3VCloTItHu9uSxORkkJkHPYrNicYDQRQGv1A39aloZCkAHLsqlDnrdeNvV
+2026-04-02 14:18:19,220 [INFO] skip duplicate message_id=om_x100b53d4efbb94b8c37e09886c323f0 reason=message_id
+2026-04-02 14:18:19,220 [INFO] skip duplicate message_id=om_x100b53d4efbb94b8c37e09886c323f0 reason=message_id
+2026-04-02 14:18:31,509 [INFO] processing reaction added message_id=om_x100b53d4ed849cb4c3350b153e909f9 reaction_id=oCu9l3mh-Eb11hRYtqCXib-GhUMi-0PVJ5R7jQrdNsYdP6F06ZemEAH1MJPLaEcg
+2026-04-02 14:18:31,509 [INFO] processing reaction added message_id=om_x100b53d4ed849cb4c3350b153e909f9 reaction_id=oCu9l3mh-Eb11hRYtqCXib-GhUMi-0PVJ5R7jQrdNsYdP6F06ZemEAH1MJPLaEcg
+2026-04-02 14:18:31,509 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要开个证明
+2026-04-02 14:18:31,510 [INFO] capability intent=generate_proof confidence=high
+2026-04-02 14:18:40,075 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 85, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 14:18:40,075 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 85, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 14:18:45,209 [INFO] processing reaction deleted message_id=om_x100b53d4ed849cb4c3350b153e909f9 reaction_id=oCu9l3mh-Eb11hRYtqCXib-GhUMi-0PVJ5R7jQrdNsYdP6F06ZemEAH1MJPLaEcg
+2026-04-02 14:18:45,209 [INFO] processing reaction deleted message_id=om_x100b53d4ed849cb4c3350b153e909f9 reaction_id=oCu9l3mh-Eb11hRYtqCXib-GhUMi-0PVJ5R7jQrdNsYdP6F06ZemEAH1MJPLaEcg
+2026-04-02 14:18:48,314 [INFO] skip duplicate message_id=om_x100b53d4ed849cb4c3350b153e909f9 reason=message_id
+2026-04-02 14:18:48,314 [INFO] skip duplicate message_id=om_x100b53d4ed849cb4c3350b153e909f9 reason=message_id
+2026-04-02 14:19:02,844 [INFO] processing reaction added message_id=om_x100b53d4ebf004bcc4d42df5c1479ec reaction_id=Nc8puquczH6ovOmCjEalLwqlFbUCAXQ0c5L7qj-40NWFCmN-En44Pcwb56w5kLxF
+2026-04-02 14:19:02,844 [INFO] processing reaction added message_id=om_x100b53d4ebf004bcc4d42df5c1479ec reaction_id=Nc8puquczH6ovOmCjEalLwqlFbUCAXQ0c5L7qj-40NWFCmN-En44Pcwb56w5kLxF
+2026-04-02 14:19:02,844 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我想创建个模板
+2026-04-02 14:19:02,844 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:19:02,844 [INFO] reply card to message_id=om_x100b53d4ebf004bcc4d42df5c1479ec
+2026-04-02 14:19:07,438 [INFO] processing reaction deleted message_id=om_x100b53d4ebf004bcc4d42df5c1479ec reaction_id=Nc8puquczH6ovOmCjEalLwqlFbUCAXQ0c5L7qj-40NWFCmN-En44Pcwb56w5kLxF
+2026-04-02 14:19:07,438 [INFO] processing reaction deleted message_id=om_x100b53d4ebf004bcc4d42df5c1479ec reaction_id=Nc8puquczH6ovOmCjEalLwqlFbUCAXQ0c5L7qj-40NWFCmN-En44Pcwb56w5kLxF
+2026-04-02 14:19:19,242 [INFO] skip duplicate message_id=om_x100b53d4ebf004bcc4d42df5c1479ec reason=message_id
+2026-04-02 14:19:19,242 [INFO] skip duplicate message_id=om_x100b53d4ebf004bcc4d42df5c1479ec reason=message_id
+2026-04-02 14:21:31,559 [INFO] processing reaction added message_id=om_x100b53ebf7c878acc3c7aff12af93a9 reaction_id=OvkTb5LtYYazCJYfW3Xa6SRDgwabw3qylSnBh89X9ucOonxbYTvG1KqwGRgA-C2L
+2026-04-02 14:21:31,559 [INFO] processing reaction added message_id=om_x100b53ebf7c878acc3c7aff12af93a9 reaction_id=OvkTb5LtYYazCJYfW3Xa6SRDgwabw3qylSnBh89X9ucOonxbYTvG1KqwGRgA-C2L
+2026-04-02 14:21:31,560 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要开在职证明
+2026-04-02 14:21:31,560 [INFO] capability intent=generate_proof confidence=high
+2026-04-02 14:21:41,443 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 85, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 14:21:41,443 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 85, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 14:21:47,653 [INFO] processing reaction deleted message_id=om_x100b53ebf7c878acc3c7aff12af93a9 reaction_id=OvkTb5LtYYazCJYfW3Xa6SRDgwabw3qylSnBh89X9ucOonxbYTvG1KqwGRgA-C2L
+2026-04-02 14:21:47,653 [INFO] processing reaction deleted message_id=om_x100b53ebf7c878acc3c7aff12af93a9 reaction_id=OvkTb5LtYYazCJYfW3Xa6SRDgwabw3qylSnBh89X9ucOonxbYTvG1KqwGRgA-C2L
+2026-04-02 14:23:15,741 [INFO] processing reaction added message_id=om_x100b53ebf14fb8acc2c03b1fa8905e1 reaction_id=Y_FPWACWZFAZJ4iJybur7-qbeMaoJv5pOxA4sfP-H8Cho91s5sPTScDR_Xk_tS1b
+2026-04-02 14:23:15,741 [INFO] processing reaction added message_id=om_x100b53ebf14fb8acc2c03b1fa8905e1 reaction_id=Y_FPWACWZFAZJ4iJybur7-qbeMaoJv5pOxA4sfP-H8Cho91s5sPTScDR_Xk_tS1b
+2026-04-02 14:23:15,742 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要开在职证明
+2026-04-02 14:23:15,742 [INFO] capability intent=generate_proof confidence=high
+2026-04-02 14:23:24,377 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 85, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 14:23:24,377 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 85, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 14:23:30,190 [INFO] processing reaction deleted message_id=om_x100b53ebf14fb8acc2c03b1fa8905e1 reaction_id=Y_FPWACWZFAZJ4iJybur7-qbeMaoJv5pOxA4sfP-H8Cho91s5sPTScDR_Xk_tS1b
+2026-04-02 14:23:30,190 [INFO] processing reaction deleted message_id=om_x100b53ebf14fb8acc2c03b1fa8905e1 reaction_id=Y_FPWACWZFAZJ4iJybur7-qbeMaoJv5pOxA4sfP-H8Cho91s5sPTScDR_Xk_tS1b
+2026-04-02 14:24:42,591 [INFO] processing reaction added message_id=om_x100b53eb8bc0b88cc32de5c6fdb906d reaction_id=xqlUVZM4RDUmfEUf7nsJrkthOb8AlRa8I_yZGLgkLaGAMzoAC6kWvzfE-DCFRJqI
+2026-04-02 14:24:42,591 [INFO] processing reaction added message_id=om_x100b53eb8bc0b88cc32de5c6fdb906d reaction_id=xqlUVZM4RDUmfEUf7nsJrkthOb8AlRa8I_yZGLgkLaGAMzoAC6kWvzfE-DCFRJqI
+2026-04-02 14:24:42,591 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 14:24:42,591 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:24:42,591 [INFO] reply card to message_id=om_x100b53eb8bc0b88cc32de5c6fdb906d
+2026-04-02 14:24:47,359 [INFO] processing reaction deleted message_id=om_x100b53eb8bc0b88cc32de5c6fdb906d reaction_id=xqlUVZM4RDUmfEUf7nsJrkthOb8AlRa8I_yZGLgkLaGAMzoAC6kWvzfE-DCFRJqI
+2026-04-02 14:24:47,359 [INFO] processing reaction deleted message_id=om_x100b53eb8bc0b88cc32de5c6fdb906d reaction_id=xqlUVZM4RDUmfEUf7nsJrkthOb8AlRa8I_yZGLgkLaGAMzoAC6kWvzfE-DCFRJqI
+2026-04-02 14:25:33,483 [INFO] processing reaction added message_id=om_x100b53eb86ff2908c2aea3ae3573685 reaction_id=tbi0vp_SgA2a6KVidu6ekvUE8xX-pFXUR1qBgFc0zwzDmrMZa7dWC07yMmKPD7oY
+2026-04-02 14:25:33,483 [INFO] processing reaction added message_id=om_x100b53eb86ff2908c2aea3ae3573685 reaction_id=tbi0vp_SgA2a6KVidu6ekvUE8xX-pFXUR1qBgFc0zwzDmrMZa7dWC07yMmKPD7oY
+2026-04-02 14:25:33,483 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=如何证明类型？
+2026-04-02 14:25:33,483 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:25:33,483 [INFO] reply card to message_id=om_x100b53eb86ff2908c2aea3ae3573685
+2026-04-02 14:25:37,971 [INFO] processing reaction deleted message_id=om_x100b53eb86ff2908c2aea3ae3573685 reaction_id=tbi0vp_SgA2a6KVidu6ekvUE8xX-pFXUR1qBgFc0zwzDmrMZa7dWC07yMmKPD7oY
+2026-04-02 14:25:37,971 [INFO] processing reaction deleted message_id=om_x100b53eb86ff2908c2aea3ae3573685 reaction_id=tbi0vp_SgA2a6KVidu6ekvUE8xX-pFXUR1qBgFc0zwzDmrMZa7dWC07yMmKPD7oY
+2026-04-02 14:37:34,661 [INFO] processing reaction added message_id=om_x100b53ebbbf718a4c49f436df623e38 reaction_id=RbW0eF6I6U14WQ3Z1N7rOewWsO7ki0C7xldWbqI7Cddmhpw8b-d1P_Eg0QIusWBv
+2026-04-02 14:37:34,661 [INFO] processing reaction added message_id=om_x100b53ebbbf718a4c49f436df623e38 reaction_id=RbW0eF6I6U14WQ3Z1N7rOewWsO7ki0C7xldWbqI7Cddmhpw8b-d1P_Eg0QIusWBv
+2026-04-02 14:37:34,661 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 14:37:34,661 [INFO] capability intent=unknown confidence=low
+2026-04-02 14:37:34,661 [INFO] reply card to message_id=om_x100b53ebbbf718a4c49f436df623e38
+2026-04-02 14:37:40,108 [INFO] processing reaction deleted message_id=om_x100b53ebbbf718a4c49f436df623e38 reaction_id=RbW0eF6I6U14WQ3Z1N7rOewWsO7ki0C7xldWbqI7Cddmhpw8b-d1P_Eg0QIusWBv
+2026-04-02 14:37:40,108 [INFO] processing reaction deleted message_id=om_x100b53ebbbf718a4c49f436df623e38 reaction_id=RbW0eF6I6U14WQ3Z1N7rOewWsO7ki0C7xldWbqI7Cddmhpw8b-d1P_Eg0QIusWBv
+2026-04-02 14:37:49,547 [INFO] long connection thread started
+2026-04-02 14:37:49,547 [INFO] long connection thread started
+2026-04-02 14:38:03,070 [INFO] starting feishu ws client
+2026-04-02 14:38:03,070 [INFO] starting feishu ws client
+2026-04-02 14:53:19,146 [INFO] long connection thread started
+2026-04-02 14:53:19,146 [INFO] long connection thread started
+2026-04-02 14:53:31,225 [INFO] starting feishu ws client
+2026-04-02 14:53:31,225 [INFO] starting feishu ws client
+2026-04-02 15:03:45,407 [INFO] long connection thread started
+2026-04-02 15:03:45,407 [INFO] long connection thread started
+2026-04-02 15:03:56,728 [INFO] starting feishu ws client
+2026-04-02 15:03:56,728 [INFO] starting feishu ws client
+2026-04-02 15:11:50,799 [INFO] processing reaction added message_id=om_x100b53d525ff0084c4a3ee51cbd1bd7 reaction_id=X84W2mrOl0hkPrEmmRdUdH_czqIx9ytZRhLPYnpjnwRiZuPq3d6Xrp_e7CEMoSmv
+2026-04-02 15:11:50,799 [INFO] processing reaction added message_id=om_x100b53d525ff0084c4a3ee51cbd1bd7 reaction_id=X84W2mrOl0hkPrEmmRdUdH_czqIx9ytZRhLPYnpjnwRiZuPq3d6Xrp_e7CEMoSmv
+2026-04-02 15:11:50,800 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 15:11:50,823 [INFO] capability intent=unknown confidence=low
+2026-04-02 15:11:50,824 [INFO] reply card to message_id=om_x100b53d525ff0084c4a3ee51cbd1bd7
+2026-04-02 15:11:55,944 [INFO] processing reaction deleted message_id=om_x100b53d525ff0084c4a3ee51cbd1bd7 reaction_id=X84W2mrOl0hkPrEmmRdUdH_czqIx9ytZRhLPYnpjnwRiZuPq3d6Xrp_e7CEMoSmv
+2026-04-02 15:11:55,944 [INFO] processing reaction deleted message_id=om_x100b53d525ff0084c4a3ee51cbd1bd7 reaction_id=X84W2mrOl0hkPrEmmRdUdH_czqIx9ytZRhLPYnpjnwRiZuPq3d6Xrp_e7CEMoSmv
+2026-04-02 15:12:07,012 [INFO] skip duplicate message_id=om_x100b53d525ff0084c4a3ee51cbd1bd7 reason=message_id
+2026-04-02 15:12:07,012 [INFO] skip duplicate message_id=om_x100b53d525ff0084c4a3ee51cbd1bd7 reason=message_id
+2026-04-02 15:12:08,133 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 15:12:08,133 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:12:08,349 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:12:36,329 [INFO] processing reaction added message_id=om_x100b53d520dce4acc3be256079d273d reaction_id=TA1VJFfTYUqWQwKpJLpxlhJAHUsnNgBFKdKmSrxIrv_10RltXUMjNqY4nHTVMjWh
+2026-04-02 15:12:36,329 [INFO] processing reaction added message_id=om_x100b53d520dce4acc3be256079d273d reaction_id=TA1VJFfTYUqWQwKpJLpxlhJAHUsnNgBFKdKmSrxIrv_10RltXUMjNqY4nHTVMjWh
+2026-04-02 15:12:36,329 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=在职证明吧
+2026-04-02 15:12:36,330 [INFO] capability intent=generate_proof confidence=high
+2026-04-02 15:12:46,201 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 94, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 15:12:46,201 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 94, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 15:12:51,645 [INFO] processing reaction deleted message_id=om_x100b53d520dce4acc3be256079d273d reaction_id=TA1VJFfTYUqWQwKpJLpxlhJAHUsnNgBFKdKmSrxIrv_10RltXUMjNqY4nHTVMjWh
+2026-04-02 15:12:51,645 [INFO] processing reaction deleted message_id=om_x100b53d520dce4acc3be256079d273d reaction_id=TA1VJFfTYUqWQwKpJLpxlhJAHUsnNgBFKdKmSrxIrv_10RltXUMjNqY4nHTVMjWh
+2026-04-02 15:12:52,930 [INFO] skip duplicate message_id=om_x100b53d520dce4acc3be256079d273d reason=message_id
+2026-04-02 15:12:52,930 [INFO] skip duplicate message_id=om_x100b53d520dce4acc3be256079d273d reason=message_id
+2026-04-02 15:14:33,554 [INFO] processing reaction added message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 15:14:33,554 [INFO] processing reaction added message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 15:14:33,555 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 15:14:33,558 [INFO] capability intent=unknown confidence=low
+2026-04-02 15:14:33,558 [INFO] reply card to message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7
+2026-04-02 15:14:38,404 [INFO] processing reaction deleted message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 15:14:38,404 [INFO] processing reaction deleted message_id=om_x100b53d4313d5bd0c3f132a73dbd0b7 reaction_id=C8EVyIXUKfASvntJm0TLWgmllH3WdvFdyvgyn3IOgNP_fHfKy--TgYCLtrP0qdbe
+2026-04-02 15:15:23,789 [INFO] long connection thread started
+2026-04-02 15:15:23,789 [INFO] long connection thread started
+2026-04-02 15:15:35,912 [INFO] starting feishu ws client
+2026-04-02 15:15:35,912 [INFO] starting feishu ws client
+2026-04-02 15:17:02,247 [INFO] processing reaction added message_id=om_x100b53d53053f8b8c2efaf146c5908e reaction_id=vVUW5oC4380ths1hDYftArPtzF8Jo56-wuABFGFjGX2HfEq9Vlt90E5yvHhceq93
+2026-04-02 15:17:02,247 [INFO] processing reaction added message_id=om_x100b53d53053f8b8c2efaf146c5908e reaction_id=vVUW5oC4380ths1hDYftArPtzF8Jo56-wuABFGFjGX2HfEq9Vlt90E5yvHhceq93
+2026-04-02 15:17:02,248 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要创建个在职证明
+2026-04-02 15:17:04,879 [INFO] reply card to message_id=om_x100b53d53053f8b8c2efaf146c5908e
+2026-04-02 15:17:09,486 [INFO] processing reaction deleted message_id=om_x100b53d53053f8b8c2efaf146c5908e reaction_id=vVUW5oC4380ths1hDYftArPtzF8Jo56-wuABFGFjGX2HfEq9Vlt90E5yvHhceq93
+2026-04-02 15:17:09,486 [INFO] processing reaction deleted message_id=om_x100b53d53053f8b8c2efaf146c5908e reaction_id=vVUW5oC4380ths1hDYftArPtzF8Jo56-wuABFGFjGX2HfEq9Vlt90E5yvHhceq93
+2026-04-02 15:17:19,930 [INFO] skip duplicate message_id=om_x100b53d53053f8b8c2efaf146c5908e reason=message_id
+2026-04-02 15:17:19,930 [INFO] skip duplicate message_id=om_x100b53d53053f8b8c2efaf146c5908e reason=message_id
+2026-04-02 15:17:24,470 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=1
+2026-04-02 15:17:24,470 [INFO] handle action=cancel_create_proof_type application_id=None session_id=1 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:17:24,555 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:17:33,961 [INFO] processing reaction added message_id=om_x100b53d5ce6308acc3677d9010e5cbc reaction_id=gc5zUwtUGBwrqO7MNUeC0FS2HWKL1Xqj5pZgLlHuBftws27A1eDfHsskKrV08c8R
+2026-04-02 15:17:33,961 [INFO] processing reaction added message_id=om_x100b53d5ce6308acc3677d9010e5cbc reaction_id=gc5zUwtUGBwrqO7MNUeC0FS2HWKL1Xqj5pZgLlHuBftws27A1eDfHsskKrV08c8R
+2026-04-02 15:17:33,961 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 15:17:33,964 [INFO] capability intent=unknown confidence=low
+2026-04-02 15:17:33,964 [INFO] reply card to message_id=om_x100b53d5ce6308acc3677d9010e5cbc
+2026-04-02 15:17:38,524 [INFO] processing reaction deleted message_id=om_x100b53d5ce6308acc3677d9010e5cbc reaction_id=gc5zUwtUGBwrqO7MNUeC0FS2HWKL1Xqj5pZgLlHuBftws27A1eDfHsskKrV08c8R
+2026-04-02 15:17:38,524 [INFO] processing reaction deleted message_id=om_x100b53d5ce6308acc3677d9010e5cbc reaction_id=gc5zUwtUGBwrqO7MNUeC0FS2HWKL1Xqj5pZgLlHuBftws27A1eDfHsskKrV08c8R
+2026-04-02 15:17:38,968 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 15:17:38,968 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:17:39,791 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:17:50,940 [INFO] skip duplicate message_id=om_x100b53d5ce6308acc3677d9010e5cbc reason=message_id
+2026-04-02 15:17:50,940 [INFO] skip duplicate message_id=om_x100b53d5ce6308acc3677d9010e5cbc reason=message_id
+2026-04-02 15:17:58,533 [INFO] processing reaction added message_id=om_x100b53d5ccf7cc88c24dbbba3d6ca54 reaction_id=0IDP8SCCwSahgLsLW5aHjHig7DPSvEooL0AH5qQcblLsKWYP9M1-Td84wQW7JmuM
+2026-04-02 15:17:58,533 [INFO] processing reaction added message_id=om_x100b53d5ccf7cc88c24dbbba3d6ca54 reaction_id=0IDP8SCCwSahgLsLW5aHjHig7DPSvEooL0AH5qQcblLsKWYP9M1-Td84wQW7JmuM
+2026-04-02 15:17:58,533 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=在职证明吧
+2026-04-02 15:18:01,622 [INFO] reply card to message_id=om_x100b53d5ccf7cc88c24dbbba3d6ca54
+2026-04-02 15:18:06,242 [INFO] processing reaction deleted message_id=om_x100b53d5ccf7cc88c24dbbba3d6ca54 reaction_id=0IDP8SCCwSahgLsLW5aHjHig7DPSvEooL0AH5qQcblLsKWYP9M1-Td84wQW7JmuM
+2026-04-02 15:18:06,242 [INFO] processing reaction deleted message_id=om_x100b53d5ccf7cc88c24dbbba3d6ca54 reaction_id=0IDP8SCCwSahgLsLW5aHjHig7DPSvEooL0AH5qQcblLsKWYP9M1-Td84wQW7JmuM
+2026-04-02 15:18:15,929 [INFO] skip duplicate message_id=om_x100b53d5ccf7cc88c24dbbba3d6ca54 reason=message_id
+2026-04-02 15:18:15,929 [INFO] skip duplicate message_id=om_x100b53d5ccf7cc88c24dbbba3d6ca54 reason=message_id
+2026-04-02 15:19:39,345 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=2
+2026-04-02 15:19:39,345 [INFO] handle action=cancel_create_proof_type application_id=None session_id=2 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:19:39,534 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:19:45,678 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=2
+2026-04-02 15:19:45,679 [INFO] handle action=confirm_create_proof_type application_id=None session_id=2 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:19:45,680 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:20:31,723 [INFO] long connection thread started
+2026-04-02 15:20:31,723 [INFO] long connection thread started
+2026-04-02 15:20:43,691 [INFO] starting feishu ws client
+2026-04-02 15:20:43,691 [INFO] starting feishu ws client
+2026-04-02 15:21:03,445 [INFO] processing reaction added message_id=om_x100b53d5c372cca8c2a4e3a78615d45 reaction_id=QQFd9sLrAIC2F5IG887RE-8CfwNIIlGH-fqrCA5Kpe1GTJV12ohYtukEun1XDhRe
+2026-04-02 15:21:03,445 [INFO] processing reaction added message_id=om_x100b53d5c372cca8c2a4e3a78615d45 reaction_id=QQFd9sLrAIC2F5IG887RE-8CfwNIIlGH-fqrCA5Kpe1GTJV12ohYtukEun1XDhRe
+2026-04-02 15:21:03,445 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 15:21:03,458 [INFO] capability intent=unknown confidence=low
+2026-04-02 15:21:03,458 [INFO] reply card to message_id=om_x100b53d5c372cca8c2a4e3a78615d45
+2026-04-02 15:21:08,104 [INFO] processing reaction deleted message_id=om_x100b53d5c372cca8c2a4e3a78615d45 reaction_id=QQFd9sLrAIC2F5IG887RE-8CfwNIIlGH-fqrCA5Kpe1GTJV12ohYtukEun1XDhRe
+2026-04-02 15:21:08,104 [INFO] processing reaction deleted message_id=om_x100b53d5c372cca8c2a4e3a78615d45 reaction_id=QQFd9sLrAIC2F5IG887RE-8CfwNIIlGH-fqrCA5Kpe1GTJV12ohYtukEun1XDhRe
+2026-04-02 15:21:08,451 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 15:21:08,451 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:21:08,643 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:21:20,110 [INFO] skip duplicate message_id=om_x100b53d5c372cca8c2a4e3a78615d45 reason=message_id
+2026-04-02 15:21:20,110 [INFO] skip duplicate message_id=om_x100b53d5c372cca8c2a4e3a78615d45 reason=message_id
+2026-04-02 15:21:24,797 [INFO] processing reaction added message_id=om_x100b53d5c1d090b0c295f81fe9074fb reaction_id=aqpJOHvpHjaesUEYkO2XB35KYFeBaI8m34Fxl29TyOm1gNdFWJkY3baUNL6ul8w2
+2026-04-02 15:21:24,797 [INFO] processing reaction added message_id=om_x100b53d5c1d090b0c295f81fe9074fb reaction_id=aqpJOHvpHjaesUEYkO2XB35KYFeBaI8m34Fxl29TyOm1gNdFWJkY3baUNL6ul8w2
+2026-04-02 15:21:24,797 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你猜是啥
+2026-04-02 15:21:27,541 [INFO] reply card to message_id=om_x100b53d5c1d090b0c295f81fe9074fb
+2026-04-02 15:21:32,132 [INFO] processing reaction deleted message_id=om_x100b53d5c1d090b0c295f81fe9074fb reaction_id=aqpJOHvpHjaesUEYkO2XB35KYFeBaI8m34Fxl29TyOm1gNdFWJkY3baUNL6ul8w2
+2026-04-02 15:21:32,132 [INFO] processing reaction deleted message_id=om_x100b53d5c1d090b0c295f81fe9074fb reaction_id=aqpJOHvpHjaesUEYkO2XB35KYFeBaI8m34Fxl29TyOm1gNdFWJkY3baUNL6ul8w2
+2026-04-02 15:21:41,898 [INFO] skip duplicate message_id=om_x100b53d5c1d090b0c295f81fe9074fb reason=message_id
+2026-04-02 15:21:41,898 [INFO] skip duplicate message_id=om_x100b53d5c1d090b0c295f81fe9074fb reason=message_id
+2026-04-02 15:48:19,757 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=3
+2026-04-02 15:48:19,758 [INFO] handle action=cancel_create_proof_type application_id=None session_id=3 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:48:20,007 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:48:29,365 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=3
+2026-04-02 15:48:29,365 [INFO] handle action=cancel_create_proof_type application_id=None session_id=3 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:48:29,367 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:48:38,043 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=3
+2026-04-02 15:48:38,043 [INFO] handle action=confirm_create_proof_type application_id=None session_id=3 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:48:38,045 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 15:54:57,024 [INFO] long connection thread started
+2026-04-02 15:54:57,024 [INFO] long connection thread started
+2026-04-02 15:55:09,738 [INFO] starting feishu ws client
+2026-04-02 15:55:09,738 [INFO] starting feishu ws client
+2026-04-02 16:11:59,340 [INFO] long connection thread started
+2026-04-02 16:11:59,340 [INFO] long connection thread started
+2026-04-02 16:12:11,918 [INFO] starting feishu ws client
+2026-04-02 16:12:11,918 [INFO] starting feishu ws client
+2026-04-02 16:13:30,141 [INFO] processing reaction added message_id=om_x100b53d61cbde8acc3d14a30824ae0e reaction_id=gJjXdmnJCNCMoK3lEmuktG4EsrB5H7SkbRPN3KF0R6jYM-LTOUtpBUA00HQ1zHwc
+2026-04-02 16:13:30,141 [INFO] processing reaction added message_id=om_x100b53d61cbde8acc3d14a30824ae0e reaction_id=gJjXdmnJCNCMoK3lEmuktG4EsrB5H7SkbRPN3KF0R6jYM-LTOUtpBUA00HQ1zHwc
+2026-04-02 16:13:30,141 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 16:13:30,153 [INFO] capability intent=unknown confidence=low
+2026-04-02 16:13:30,154 [INFO] reply card to message_id=om_x100b53d61cbde8acc3d14a30824ae0e
+2026-04-02 16:13:34,886 [INFO] processing reaction deleted message_id=om_x100b53d61cbde8acc3d14a30824ae0e reaction_id=gJjXdmnJCNCMoK3lEmuktG4EsrB5H7SkbRPN3KF0R6jYM-LTOUtpBUA00HQ1zHwc
+2026-04-02 16:13:34,886 [INFO] processing reaction deleted message_id=om_x100b53d61cbde8acc3d14a30824ae0e reaction_id=gJjXdmnJCNCMoK3lEmuktG4EsrB5H7SkbRPN3KF0R6jYM-LTOUtpBUA00HQ1zHwc
+2026-04-02 16:13:35,973 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 16:13:35,973 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:13:36,232 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:13:43,809 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 16:13:43,809 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:13:44,056 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:13:47,817 [INFO] skip duplicate message_id=om_x100b53d61cbde8acc3d14a30824ae0e reason=message_id
+2026-04-02 16:13:47,817 [INFO] skip duplicate message_id=om_x100b53d61cbde8acc3d14a30824ae0e reason=message_id
+2026-04-02 16:13:52,199 [INFO] processing reaction added message_id=om_x100b53d61d19310cc429b1104d9a584 reaction_id=ikAML-eZsRvj6bBIkr0jyj3Blhz-Mw5AyK76GGyhNzIDvAX7HQul0PqQB0d_CrNn
+2026-04-02 16:13:52,199 [INFO] processing reaction added message_id=om_x100b53d61d19310cc429b1104d9a584 reaction_id=ikAML-eZsRvj6bBIkr0jyj3Blhz-Mw5AyK76GGyhNzIDvAX7HQul0PqQB0d_CrNn
+2026-04-02 16:13:52,199 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你猜呢
+2026-04-02 16:13:56,787 [INFO] reply text to message_id=om_x100b53d61d19310cc429b1104d9a584
+2026-04-02 16:14:01,237 [INFO] processing reaction deleted message_id=om_x100b53d61d19310cc429b1104d9a584 reaction_id=ikAML-eZsRvj6bBIkr0jyj3Blhz-Mw5AyK76GGyhNzIDvAX7HQul0PqQB0d_CrNn
+2026-04-02 16:14:01,237 [INFO] processing reaction deleted message_id=om_x100b53d61d19310cc429b1104d9a584 reaction_id=ikAML-eZsRvj6bBIkr0jyj3Blhz-Mw5AyK76GGyhNzIDvAX7HQul0PqQB0d_CrNn
+2026-04-02 16:14:11,419 [INFO] processing reaction added message_id=om_x100b53d61bc83ca8c2200e9dbd0f617 reaction_id=OuIxMKbdEnk0GIKadUaGTQMtdaIMQpUk73Z1FpTSXxnSqqf2I8An_DYdVnSRFXR1
+2026-04-02 16:14:11,419 [INFO] processing reaction added message_id=om_x100b53d61bc83ca8c2200e9dbd0f617 reaction_id=OuIxMKbdEnk0GIKadUaGTQMtdaIMQpUk73Z1FpTSXxnSqqf2I8An_DYdVnSRFXR1
+2026-04-02 16:14:11,419 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要创建
+2026-04-02 16:14:15,319 [INFO] reply text to message_id=om_x100b53d61bc83ca8c2200e9dbd0f617
+2026-04-02 16:14:19,670 [INFO] processing reaction deleted message_id=om_x100b53d61bc83ca8c2200e9dbd0f617 reaction_id=OuIxMKbdEnk0GIKadUaGTQMtdaIMQpUk73Z1FpTSXxnSqqf2I8An_DYdVnSRFXR1
+2026-04-02 16:14:19,670 [INFO] processing reaction deleted message_id=om_x100b53d61bc83ca8c2200e9dbd0f617 reaction_id=OuIxMKbdEnk0GIKadUaGTQMtdaIMQpUk73Z1FpTSXxnSqqf2I8An_DYdVnSRFXR1
+2026-04-02 16:14:19,674 [INFO] skip duplicate message_id=om_x100b53d61d19310cc429b1104d9a584 reason=message_id
+2026-04-02 16:14:19,674 [INFO] skip duplicate message_id=om_x100b53d61d19310cc429b1104d9a584 reason=message_id
+2026-04-02 16:14:26,043 [INFO] processing reaction added message_id=om_x100b53d61b22ecc4c4473039d4022c8 reaction_id=7HrPEioIQXlxbOB_AP0P7EPAcDGDF8yrkUhts10a5if4YWNeV7okmrYcfpGxOh4m
+2026-04-02 16:14:26,043 [INFO] processing reaction added message_id=om_x100b53d61b22ecc4c4473039d4022c8 reaction_id=7HrPEioIQXlxbOB_AP0P7EPAcDGDF8yrkUhts10a5if4YWNeV7okmrYcfpGxOh4m
+2026-04-02 16:14:26,043 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 16:14:30,043 [INFO] reply text to message_id=om_x100b53d61b22ecc4c4473039d4022c8
+2026-04-02 16:14:34,468 [INFO] processing reaction deleted message_id=om_x100b53d61b22ecc4c4473039d4022c8 reaction_id=7HrPEioIQXlxbOB_AP0P7EPAcDGDF8yrkUhts10a5if4YWNeV7okmrYcfpGxOh4m
+2026-04-02 16:14:34,468 [INFO] processing reaction deleted message_id=om_x100b53d61b22ecc4c4473039d4022c8 reaction_id=7HrPEioIQXlxbOB_AP0P7EPAcDGDF8yrkUhts10a5if4YWNeV7okmrYcfpGxOh4m
+2026-04-02 16:14:34,470 [INFO] skip duplicate message_id=om_x100b53d61bc83ca8c2200e9dbd0f617 reason=message_id
+2026-04-02 16:14:34,470 [INFO] skip duplicate message_id=om_x100b53d61bc83ca8c2200e9dbd0f617 reason=message_id
+2026-04-02 16:14:43,069 [INFO] skip duplicate message_id=om_x100b53d61b22ecc4c4473039d4022c8 reason=message_id
+2026-04-02 16:14:43,069 [INFO] skip duplicate message_id=om_x100b53d61b22ecc4c4473039d4022c8 reason=message_id
+2026-04-02 16:14:46,367 [INFO] processing reaction added message_id=om_x100b53d619f80c9cc3daedb312c961b reaction_id=kFB9-a6hpNpCfksbZc1nvlQ9L3hayvCejQhJtg64MSFyjOlnwiPB54CbnuTUttD5
+2026-04-02 16:14:46,367 [INFO] processing reaction added message_id=om_x100b53d619f80c9cc3daedb312c961b reaction_id=kFB9-a6hpNpCfksbZc1nvlQ9L3hayvCejQhJtg64MSFyjOlnwiPB54CbnuTUttD5
+2026-04-02 16:14:46,367 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=我要创建个离职的证明吧
+2026-04-02 16:14:50,586 [INFO] reply card to message_id=om_x100b53d619f80c9cc3daedb312c961b
+2026-04-02 16:14:55,479 [INFO] processing reaction deleted message_id=om_x100b53d619f80c9cc3daedb312c961b reaction_id=kFB9-a6hpNpCfksbZc1nvlQ9L3hayvCejQhJtg64MSFyjOlnwiPB54CbnuTUttD5
+2026-04-02 16:14:55,479 [INFO] processing reaction deleted message_id=om_x100b53d619f80c9cc3daedb312c961b reaction_id=kFB9-a6hpNpCfksbZc1nvlQ9L3hayvCejQhJtg64MSFyjOlnwiPB54CbnuTUttD5
+2026-04-02 16:15:03,809 [INFO] skip duplicate message_id=om_x100b53d619f80c9cc3daedb312c961b reason=message_id
+2026-04-02 16:15:03,809 [INFO] skip duplicate message_id=om_x100b53d619f80c9cc3daedb312c961b reason=message_id
+2026-04-02 16:17:41,652 [INFO] long connection thread started
+2026-04-02 16:17:41,652 [INFO] long connection thread started
+2026-04-02 16:17:54,217 [INFO] starting feishu ws client
+2026-04-02 16:17:54,217 [INFO] starting feishu ws client
+2026-04-02 16:18:19,275 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=4
+2026-04-02 16:18:19,275 [INFO] handle action=cancel_create_proof_type application_id=None session_id=4 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:18:19,651 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:18:30,195 [INFO] processing reaction added message_id=om_x100b53d62be13880c2a1e6d46e6392d reaction_id=EI48vjVT8a_NTEV8MFNRQBwxX4E_btsYtjVuUgjk3_3fYTt3VmS3xR5RGan8yC-J
+2026-04-02 16:18:30,195 [INFO] processing reaction added message_id=om_x100b53d62be13880c2a1e6d46e6392d reaction_id=EI48vjVT8a_NTEV8MFNRQBwxX4E_btsYtjVuUgjk3_3fYTt3VmS3xR5RGan8yC-J
+2026-04-02 16:18:30,195 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 16:18:30,198 [INFO] capability intent=unknown confidence=low
+2026-04-02 16:18:30,198 [INFO] reply card to message_id=om_x100b53d62be13880c2a1e6d46e6392d
+2026-04-02 16:18:37,810 [INFO] processing reaction deleted message_id=om_x100b53d62be13880c2a1e6d46e6392d reaction_id=EI48vjVT8a_NTEV8MFNRQBwxX4E_btsYtjVuUgjk3_3fYTt3VmS3xR5RGan8yC-J
+2026-04-02 16:18:37,810 [INFO] processing reaction deleted message_id=om_x100b53d62be13880c2a1e6d46e6392d reaction_id=EI48vjVT8a_NTEV8MFNRQBwxX4E_btsYtjVuUgjk3_3fYTt3VmS3xR5RGan8yC-J
+2026-04-02 16:18:37,813 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 16:18:37,813 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:18:37,997 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:18:46,686 [INFO] skip duplicate message_id=om_x100b53d62be13880c2a1e6d46e6392d reason=message_id
+2026-04-02 16:18:46,686 [INFO] skip duplicate message_id=om_x100b53d62be13880c2a1e6d46e6392d reason=message_id
+2026-04-02 16:18:58,904 [INFO] processing reaction added message_id=om_x100b53d6283540a4c42e60e28f00e13 reaction_id=52fCgdnV5pKlY8oWMF7TFsoftwkGplitxE-UTGn0Vz_ti28UVMNOWLDAJO7eq8C6
+2026-04-02 16:18:58,904 [INFO] processing reaction added message_id=om_x100b53d6283540a4c42e60e28f00e13 reaction_id=52fCgdnV5pKlY8oWMF7TFsoftwkGplitxE-UTGn0Vz_ti28UVMNOWLDAJO7eq8C6
+2026-04-02 16:18:58,904 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职证明-王三专用
+2026-04-02 16:19:03,426 [INFO] reply card to message_id=om_x100b53d6283540a4c42e60e28f00e13
+2026-04-02 16:19:08,152 [INFO] processing reaction deleted message_id=om_x100b53d6283540a4c42e60e28f00e13 reaction_id=52fCgdnV5pKlY8oWMF7TFsoftwkGplitxE-UTGn0Vz_ti28UVMNOWLDAJO7eq8C6
+2026-04-02 16:19:08,152 [INFO] processing reaction deleted message_id=om_x100b53d6283540a4c42e60e28f00e13 reaction_id=52fCgdnV5pKlY8oWMF7TFsoftwkGplitxE-UTGn0Vz_ti28UVMNOWLDAJO7eq8C6
+2026-04-02 16:19:16,694 [INFO] processing reaction added message_id=om_x100b53d61d19310cc429b1104d9a584 reaction_id=ikAML-eZsRvj6bBIkr0jyj3Blhz-Mw5AyK76GGyhNzIDvAX7HQul0PqQB0d_CrNn
+2026-04-02 16:19:16,694 [INFO] processing reaction added message_id=om_x100b53d61d19310cc429b1104d9a584 reaction_id=ikAML-eZsRvj6bBIkr0jyj3Blhz-Mw5AyK76GGyhNzIDvAX7HQul0PqQB0d_CrNn
+2026-04-02 16:19:16,694 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你猜呢
+2026-04-02 16:19:16,695 [INFO] capability intent=unknown confidence=low
+2026-04-02 16:19:16,695 [INFO] reply card to message_id=om_x100b53d61d19310cc429b1104d9a584
+2026-04-02 16:19:21,345 [INFO] processing reaction deleted message_id=om_x100b53d61d19310cc429b1104d9a584 reaction_id=ikAML-eZsRvj6bBIkr0jyj3Blhz-Mw5AyK76GGyhNzIDvAX7HQul0PqQB0d_CrNn
+2026-04-02 16:19:21,345 [INFO] processing reaction deleted message_id=om_x100b53d61d19310cc429b1104d9a584 reaction_id=ikAML-eZsRvj6bBIkr0jyj3Blhz-Mw5AyK76GGyhNzIDvAX7HQul0PqQB0d_CrNn
+2026-04-02 16:19:21,348 [INFO] skip duplicate message_id=om_x100b53d6283540a4c42e60e28f00e13 reason=message_id
+2026-04-02 16:19:21,348 [INFO] skip duplicate message_id=om_x100b53d6283540a4c42e60e28f00e13 reason=message_id
+2026-04-02 16:20:36,957 [INFO] long connection thread started
+2026-04-02 16:20:36,957 [INFO] long connection thread started
+2026-04-02 16:20:54,210 [INFO] starting feishu ws client
+2026-04-02 16:20:54,210 [INFO] starting feishu ws client
+2026-04-02 16:24:03,330 [INFO] long connection thread started
+2026-04-02 16:24:03,330 [INFO] long connection thread started
+2026-04-02 16:24:14,862 [INFO] starting feishu ws client
+2026-04-02 16:24:14,862 [INFO] starting feishu ws client
+2026-04-02 16:24:22,001 [INFO] processing reaction added message_id=om_x100b53d6283540a4c42e60e28f00e13 reaction_id=52fCgdnV5pKlY8oWMF7TFsoftwkGplitxE-UTGn0Vz_ti28UVMNOWLDAJO7eq8C6
+2026-04-02 16:24:22,001 [INFO] processing reaction added message_id=om_x100b53d6283540a4c42e60e28f00e13 reaction_id=52fCgdnV5pKlY8oWMF7TFsoftwkGplitxE-UTGn0Vz_ti28UVMNOWLDAJO7eq8C6
+2026-04-02 16:24:22,001 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职证明-王三专用
+2026-04-02 16:24:22,016 [INFO] capability intent=generate_proof confidence=high
+2026-04-02 16:24:33,057 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 94, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 16:24:33,057 [ERROR] handle message receive failed: 当前证明类型下没有可用模板，请先上传并启用模板
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 94, in handle_message
+    result = self.app_service.start_or_continue(open_id, content)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_application\service.py", line 68, in start_or_continue
+    raise BizException("当前证明类型下没有可用模板，请先上传并启用模板", error_code="NO_ENABLED_TEMPLATE")
+app.core.exception.BizException: 当前证明类型下没有可用模板，请先上传并启用模板
+2026-04-02 16:24:38,579 [INFO] processing reaction deleted message_id=om_x100b53d6283540a4c42e60e28f00e13 reaction_id=52fCgdnV5pKlY8oWMF7TFsoftwkGplitxE-UTGn0Vz_ti28UVMNOWLDAJO7eq8C6
+2026-04-02 16:24:38,579 [INFO] processing reaction deleted message_id=om_x100b53d6283540a4c42e60e28f00e13 reaction_id=52fCgdnV5pKlY8oWMF7TFsoftwkGplitxE-UTGn0Vz_ti28UVMNOWLDAJO7eq8C6
+2026-04-02 16:25:40,760 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 16:25:40,760 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:25:41,043 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:25:52,977 [INFO] processing reaction added message_id=om_x100b53d6ce2c34a4c31a6802f81478b reaction_id=7BfiYTgxnTDq-W-ELaa7oNxdcrmpA3An565RSUkdFUCF1lpLdwCCr6kcDnDFbsUI
+2026-04-02 16:25:52,977 [INFO] processing reaction added message_id=om_x100b53d6ce2c34a4c31a6802f81478b reaction_id=7BfiYTgxnTDq-W-ELaa7oNxdcrmpA3An565RSUkdFUCF1lpLdwCCr6kcDnDFbsUI
+2026-04-02 16:25:52,977 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职获赠
+2026-04-02 16:25:57,190 [INFO] reply card to message_id=om_x100b53d6ce2c34a4c31a6802f81478b
+2026-04-02 16:26:01,647 [INFO] processing reaction deleted message_id=om_x100b53d6ce2c34a4c31a6802f81478b reaction_id=7BfiYTgxnTDq-W-ELaa7oNxdcrmpA3An565RSUkdFUCF1lpLdwCCr6kcDnDFbsUI
+2026-04-02 16:26:01,647 [INFO] processing reaction deleted message_id=om_x100b53d6ce2c34a4c31a6802f81478b reaction_id=7BfiYTgxnTDq-W-ELaa7oNxdcrmpA3An565RSUkdFUCF1lpLdwCCr6kcDnDFbsUI
+2026-04-02 16:26:10,230 [INFO] skip duplicate message_id=om_x100b53d6ce2c34a4c31a6802f81478b reason=message_id
+2026-04-02 16:26:10,230 [INFO] skip duplicate message_id=om_x100b53d6ce2c34a4c31a6802f81478b reason=message_id
+2026-04-02 16:28:30,564 [INFO] long connection thread started
+2026-04-02 16:28:30,564 [INFO] long connection thread started
+2026-04-02 16:28:42,040 [INFO] starting feishu ws client
+2026-04-02 16:28:42,040 [INFO] starting feishu ws client
+2026-04-02 16:28:58,868 [INFO] processing reaction added message_id=om_x100b53d6c2b144bcc4ad25f23f18d1b reaction_id=5-L9dr1xFEN9_xb7NVMtaREDpQaJt4p_NC_XicIOZr-fJKfXCqO26FSG2luOgJZV
+2026-04-02 16:28:58,868 [INFO] processing reaction added message_id=om_x100b53d6c2b144bcc4ad25f23f18d1b reaction_id=5-L9dr1xFEN9_xb7NVMtaREDpQaJt4p_NC_XicIOZr-fJKfXCqO26FSG2luOgJZV
+2026-04-02 16:28:58,869 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好‘
+2026-04-02 16:28:58,881 [INFO] capability intent=unknown confidence=low
+2026-04-02 16:28:58,881 [INFO] reply card to message_id=om_x100b53d6c2b144bcc4ad25f23f18d1b
+2026-04-02 16:29:00,250 [ERROR] dispatch reply failed: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '2026040216290096BED82AE14C41723C0C', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2026040216290096BED82AE14C41723C0C&code=230099&method_id=6936075528891236380'}}
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 226, in _dispatch_reply
+    self.client.reply_card_to_message(reply_message_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 51, in reply_card_to_message
+    return self._reply_message(message_id, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 102, in _reply_message
+    return self._request("POST", f"/open-apis/im/v1/messages/{message_id}/reply", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 112, in _request
+    raise BizException(f"飞书接口调用失败: status={response.status_code}, body={result}", 500, "FEISHU_API_ERROR")
+app.core.exception.BizException: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '2026040216290096BED82AE14C41723C0C', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2026040216290096BED82AE14C41723C0C&code=230099&method_id=6936075528891236380'}}
+2026-04-02 16:29:00,252 [ERROR] handle message receive failed: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '2026040216290096BED82AE14C41723C0C', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2026040216290096BED82AE14C41723C0C&code=230099&method_id=6936075528891236380'}}
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 76, in handle_message
+    self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 226, in _dispatch_reply
+    self.client.reply_card_to_message(reply_message_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 51, in reply_card_to_message
+    return self._reply_message(message_id, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 102, in _reply_message
+    return self._request("POST", f"/open-apis/im/v1/messages/{message_id}/reply", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 112, in _request
+    raise BizException(f"飞书接口调用失败: status={response.status_code}, body={result}", 500, "FEISHU_API_ERROR")
+app.core.exception.BizException: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '2026040216290096BED82AE14C41723C0C', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2026040216290096BED82AE14C41723C0C&code=230099&method_id=6936075528891236380'}}
+2026-04-02 16:29:00,252 [ERROR] handle message receive failed: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '2026040216290096BED82AE14C41723C0C', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2026040216290096BED82AE14C41723C0C&code=230099&method_id=6936075528891236380'}}
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 76, in handle_message
+    self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 226, in _dispatch_reply
+    self.client.reply_card_to_message(reply_message_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 51, in reply_card_to_message
+    return self._reply_message(message_id, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 102, in _reply_message
+    return self._request("POST", f"/open-apis/im/v1/messages/{message_id}/reply", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 112, in _request
+    raise BizException(f"飞书接口调用失败: status={response.status_code}, body={result}", 500, "FEISHU_API_ERROR")
+app.core.exception.BizException: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '2026040216290096BED82AE14C41723C0C', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=2026040216290096BED82AE14C41723C0C&code=230099&method_id=6936075528891236380'}}
+2026-04-02 16:29:05,622 [INFO] processing reaction deleted message_id=om_x100b53d6c2b144bcc4ad25f23f18d1b reaction_id=5-L9dr1xFEN9_xb7NVMtaREDpQaJt4p_NC_XicIOZr-fJKfXCqO26FSG2luOgJZV
+2026-04-02 16:29:05,622 [INFO] processing reaction deleted message_id=om_x100b53d6c2b144bcc4ad25f23f18d1b reaction_id=5-L9dr1xFEN9_xb7NVMtaREDpQaJt4p_NC_XicIOZr-fJKfXCqO26FSG2luOgJZV
+2026-04-02 16:29:14,217 [INFO] processing reaction added message_id=om_x100b53d6c3b9249cc44fa912b30bfad reaction_id=Ma1tfuhi4-xdi27WarNzPGbfAQ3wpGM-w2svzq80-4PhPDjY_rjFssGK2k89FjVI
+2026-04-02 16:29:14,217 [INFO] processing reaction added message_id=om_x100b53d6c3b9249cc44fa912b30bfad reaction_id=Ma1tfuhi4-xdi27WarNzPGbfAQ3wpGM-w2svzq80-4PhPDjY_rjFssGK2k89FjVI
+2026-04-02 16:29:14,218 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 16:29:14,219 [INFO] capability intent=unknown confidence=low
+2026-04-02 16:29:14,220 [INFO] reply card to message_id=om_x100b53d6c3b9249cc44fa912b30bfad
+2026-04-02 16:29:15,592 [ERROR] dispatch reply failed: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402162915CD2E235190CC956B4EDB', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402162915CD2E235190CC956B4EDB&code=230099&method_id=6936075528891236380'}}
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 226, in _dispatch_reply
+    self.client.reply_card_to_message(reply_message_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 51, in reply_card_to_message
+    return self._reply_message(message_id, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 102, in _reply_message
+    return self._request("POST", f"/open-apis/im/v1/messages/{message_id}/reply", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 112, in _request
+    raise BizException(f"飞书接口调用失败: status={response.status_code}, body={result}", 500, "FEISHU_API_ERROR")
+app.core.exception.BizException: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402162915CD2E235190CC956B4EDB', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402162915CD2E235190CC956B4EDB&code=230099&method_id=6936075528891236380'}}
+2026-04-02 16:29:15,594 [ERROR] handle message receive failed: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402162915CD2E235190CC956B4EDB', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402162915CD2E235190CC956B4EDB&code=230099&method_id=6936075528891236380'}}
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 76, in handle_message
+    self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 226, in _dispatch_reply
+    self.client.reply_card_to_message(reply_message_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 51, in reply_card_to_message
+    return self._reply_message(message_id, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 102, in _reply_message
+    return self._request("POST", f"/open-apis/im/v1/messages/{message_id}/reply", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 112, in _request
+    raise BizException(f"飞书接口调用失败: status={response.status_code}, body={result}", 500, "FEISHU_API_ERROR")
+app.core.exception.BizException: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402162915CD2E235190CC956B4EDB', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402162915CD2E235190CC956B4EDB&code=230099&method_id=6936075528891236380'}}
+2026-04-02 16:29:15,594 [ERROR] handle message receive failed: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402162915CD2E235190CC956B4EDB', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402162915CD2E235190CC956B4EDB&code=230099&method_id=6936075528891236380'}}
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 76, in handle_message
+    self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 226, in _dispatch_reply
+    self.client.reply_card_to_message(reply_message_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 51, in reply_card_to_message
+    return self._reply_message(message_id, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 102, in _reply_message
+    return self._request("POST", f"/open-apis/im/v1/messages/{message_id}/reply", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 112, in _request
+    raise BizException(f"飞书接口调用失败: status={response.status_code}, body={result}", 500, "FEISHU_API_ERROR")
+app.core.exception.BizException: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402162915CD2E235190CC956B4EDB', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402162915CD2E235190CC956B4EDB&code=230099&method_id=6936075528891236380'}}
+2026-04-02 16:29:20,906 [INFO] processing reaction deleted message_id=om_x100b53d6c3b9249cc44fa912b30bfad reaction_id=Ma1tfuhi4-xdi27WarNzPGbfAQ3wpGM-w2svzq80-4PhPDjY_rjFssGK2k89FjVI
+2026-04-02 16:29:20,906 [INFO] processing reaction deleted message_id=om_x100b53d6c3b9249cc44fa912b30bfad reaction_id=Ma1tfuhi4-xdi27WarNzPGbfAQ3wpGM-w2svzq80-4PhPDjY_rjFssGK2k89FjVI
+2026-04-02 16:29:20,909 [INFO] skip duplicate message_id=om_x100b53d6c2b144bcc4ad25f23f18d1b reason=message_id
+2026-04-02 16:29:20,909 [INFO] skip duplicate message_id=om_x100b53d6c2b144bcc4ad25f23f18d1b reason=message_id
+2026-04-02 16:29:30,975 [INFO] skip duplicate message_id=om_x100b53d6c3b9249cc44fa912b30bfad reason=message_id
+2026-04-02 16:29:30,975 [INFO] skip duplicate message_id=om_x100b53d6c3b9249cc44fa912b30bfad reason=message_id
+2026-04-02 16:32:14,415 [INFO] processing reaction added message_id=om_x100b53d6d666f880c49ad561edcc298 reaction_id=GsanfWLMJMNSRtt6wX9su5fmZDJ5G_2v_dIbwsp4rX8NWTxES1g8DpIcuEbJuF7X
+2026-04-02 16:32:14,415 [INFO] processing reaction added message_id=om_x100b53d6d666f880c49ad561edcc298 reaction_id=GsanfWLMJMNSRtt6wX9su5fmZDJ5G_2v_dIbwsp4rX8NWTxES1g8DpIcuEbJuF7X
+2026-04-02 16:32:14,416 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 16:32:14,419 [INFO] capability intent=unknown confidence=low
+2026-04-02 16:32:14,419 [INFO] reply card to message_id=om_x100b53d6d666f880c49ad561edcc298
+2026-04-02 16:32:15,918 [ERROR] dispatch reply failed: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402163215CADEA72C79B480776196', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402163215CADEA72C79B480776196&code=230099&method_id=6936075528891236380'}}
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 226, in _dispatch_reply
+    self.client.reply_card_to_message(reply_message_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 51, in reply_card_to_message
+    return self._reply_message(message_id, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 102, in _reply_message
+    return self._request("POST", f"/open-apis/im/v1/messages/{message_id}/reply", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 112, in _request
+    raise BizException(f"飞书接口调用失败: status={response.status_code}, body={result}", 500, "FEISHU_API_ERROR")
+app.core.exception.BizException: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402163215CADEA72C79B480776196', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402163215CADEA72C79B480776196&code=230099&method_id=6936075528891236380'}}
+2026-04-02 16:32:15,919 [ERROR] handle message receive failed: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402163215CADEA72C79B480776196', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402163215CADEA72C79B480776196&code=230099&method_id=6936075528891236380'}}
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 76, in handle_message
+    self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 226, in _dispatch_reply
+    self.client.reply_card_to_message(reply_message_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 51, in reply_card_to_message
+    return self._reply_message(message_id, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 102, in _reply_message
+    return self._request("POST", f"/open-apis/im/v1/messages/{message_id}/reply", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 112, in _request
+    raise BizException(f"飞书接口调用失败: status={response.status_code}, body={result}", 500, "FEISHU_API_ERROR")
+app.core.exception.BizException: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402163215CADEA72C79B480776196', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402163215CADEA72C79B480776196&code=230099&method_id=6936075528891236380'}}
+2026-04-02 16:32:15,919 [ERROR] handle message receive failed: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402163215CADEA72C79B480776196', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402163215CADEA72C79B480776196&code=230099&method_id=6936075528891236380'}}
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 97, in _on_message_receive
+    service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 76, in handle_message
+    self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 226, in _dispatch_reply
+    self.client.reply_card_to_message(reply_message_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 51, in reply_card_to_message
+    return self._reply_message(message_id, payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 102, in _reply_message
+    return self._request("POST", f"/open-apis/im/v1/messages/{message_id}/reply", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 112, in _request
+    raise BizException(f"飞书接口调用失败: status={response.status_code}, body={result}", 500, "FEISHU_API_ERROR")
+app.core.exception.BizException: 飞书接口调用失败: status=400, body={'code': 230099, 'msg': 'Failed to create card content, ext=ErrCode: 200621; ErrMsg: msg: [parse card json err, please check whether the card json is correct], value: [unknown property, property: elements, path: ], code: 200621; ', 'error': {'log_id': '20260402163215CADEA72C79B480776196', 'troubleshooter': '排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260402163215CADEA72C79B480776196&code=230099&method_id=6936075528891236380'}}
+2026-04-02 16:32:22,482 [INFO] processing reaction deleted message_id=om_x100b53d6d666f880c49ad561edcc298 reaction_id=GsanfWLMJMNSRtt6wX9su5fmZDJ5G_2v_dIbwsp4rX8NWTxES1g8DpIcuEbJuF7X
+2026-04-02 16:32:22,482 [INFO] processing reaction deleted message_id=om_x100b53d6d666f880c49ad561edcc298 reaction_id=GsanfWLMJMNSRtt6wX9su5fmZDJ5G_2v_dIbwsp4rX8NWTxES1g8DpIcuEbJuF7X
+2026-04-02 16:32:30,103 [INFO] skip duplicate message_id=om_x100b53d6d666f880c49ad561edcc298 reason=message_id
+2026-04-02 16:32:30,103 [INFO] skip duplicate message_id=om_x100b53d6d666f880c49ad561edcc298 reason=message_id
+2026-04-02 16:38:02,757 [INFO] long connection thread started
+2026-04-02 16:38:02,757 [INFO] long connection thread started
+2026-04-02 16:38:12,118 [INFO] starting feishu ws client
+2026-04-02 16:38:12,118 [INFO] starting feishu ws client
+2026-04-02 16:39:16,582 [INFO] processing reaction added message_id=om_x100b53d6fc0a10f4c242df8e422cb44 reaction_id=Gcp7Efkebpudo2cUsIik0bTiyTCRWp0L1GyiGcpT0CFYr4LaTFCEfp6VkOLqB4mY
+2026-04-02 16:39:16,582 [INFO] processing reaction added message_id=om_x100b53d6fc0a10f4c242df8e422cb44 reaction_id=Gcp7Efkebpudo2cUsIik0bTiyTCRWp0L1GyiGcpT0CFYr4LaTFCEfp6VkOLqB4mY
+2026-04-02 16:39:16,583 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 16:39:16,595 [INFO] capability intent=unknown confidence=low
+2026-04-02 16:39:16,595 [INFO] reply card to message_id=om_x100b53d6fc0a10f4c242df8e422cb44
+2026-04-02 16:39:20,940 [INFO] processing reaction deleted message_id=om_x100b53d6fc0a10f4c242df8e422cb44 reaction_id=Gcp7Efkebpudo2cUsIik0bTiyTCRWp0L1GyiGcpT0CFYr4LaTFCEfp6VkOLqB4mY
+2026-04-02 16:39:20,940 [INFO] processing reaction deleted message_id=om_x100b53d6fc0a10f4c242df8e422cb44 reaction_id=Gcp7Efkebpudo2cUsIik0bTiyTCRWp0L1GyiGcpT0CFYr4LaTFCEfp6VkOLqB4mY
+2026-04-02 16:39:23,083 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 16:39:23,083 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:39:23,388 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 16:39:28,118 [INFO] skip duplicate message_id=om_x100b53d6fc0a10f4c242df8e422cb44 reason=message_id
+2026-04-02 16:39:28,118 [INFO] skip duplicate message_id=om_x100b53d6fc0a10f4c242df8e422cb44 reason=message_id
+2026-04-02 16:39:35,349 [INFO] processing reaction added message_id=om_x100b53d6fa84b8e8c333ff47b4beb9e reaction_id=dFgjPKw8eIDA9fZvIxr0bKzeBLeIkN8NFnMcEP-Eww0GPqAHCmcVnRsWIlFqOiPD
+2026-04-02 16:39:35,349 [INFO] processing reaction added message_id=om_x100b53d6fa84b8e8c333ff47b4beb9e reaction_id=dFgjPKw8eIDA9fZvIxr0bKzeBLeIkN8NFnMcEP-Eww0GPqAHCmcVnRsWIlFqOiPD
+2026-04-02 16:39:35,350 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=在职证明
+2026-04-02 16:39:39,557 [INFO] reply card to message_id=om_x100b53d6fa84b8e8c333ff47b4beb9e
+2026-04-02 16:39:44,296 [INFO] processing reaction deleted message_id=om_x100b53d6fa84b8e8c333ff47b4beb9e reaction_id=dFgjPKw8eIDA9fZvIxr0bKzeBLeIkN8NFnMcEP-Eww0GPqAHCmcVnRsWIlFqOiPD
+2026-04-02 16:39:44,296 [INFO] processing reaction deleted message_id=om_x100b53d6fa84b8e8c333ff47b4beb9e reaction_id=dFgjPKw8eIDA9fZvIxr0bKzeBLeIkN8NFnMcEP-Eww0GPqAHCmcVnRsWIlFqOiPD
+2026-04-02 16:39:52,442 [INFO] skip duplicate message_id=om_x100b53d6fa84b8e8c333ff47b4beb9e reason=message_id
+2026-04-02 16:39:52,442 [INFO] skip duplicate message_id=om_x100b53d6fa84b8e8c333ff47b4beb9e reason=message_id

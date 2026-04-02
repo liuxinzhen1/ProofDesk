@@ -108,6 +108,78 @@
         }
 
     @staticmethod
+    def confirm_create_proof_type_card(
+        session_id: int,
+        proof_type_name: str,
+        title: str = "确认创建证明类型",
+        subtitle: str = "确认前可直接修改名称",
+        helper_text: str = "请确认要创建的证明类型名称。若需要调整，可以直接在下方修改。",
+        input_label: str = "证明类型名称",
+        input_placeholder: str = "请输入证明类型名称",
+        confirm_text: str = "确认",
+        cancel_text: str = "取消",
+        confirm_action: str = "confirm_create_proof_type",
+        cancel_action: str = "cancel_create_proof_type",
+    ) -> dict:
+        return {
+            "config": {"wide_screen_mode": True},
+            "header": {
+                "template": "green",
+                "title": {"tag": "plain_text", "content": title},
+                "subtitle": {"tag": "plain_text", "content": subtitle},
+            },
+            "elements": [
+                {
+                    "tag": "div",
+                    "text": {
+                        "tag": "lark_md",
+                        "content": helper_text,
+                    },
+                },
+                {
+                    "tag": "div",
+                    "text": {
+                        "tag": "lark_md",
+                        "content": f"**识别结果**：{proof_type_name}",
+                    },
+                },
+                {
+                    "tag": "note",
+                    "elements": [
+                        {
+                            "tag": "plain_text",
+                            "content": "如识别结果不对，可直接在下方输入框中修改后再点击确认。",
+                        }
+                    ],
+                },
+                {
+                    "tag": "input",
+                    "label": {"tag": "plain_text", "content": input_label},
+                    "name": "proof_type_name",
+                    "value": proof_type_name,
+                    "placeholder": {"tag": "plain_text", "content": input_placeholder},
+                },
+                {
+                    "tag": "action",
+                    "actions": [
+                        {
+                            "tag": "button",
+                            "type": "primary",
+                            "text": {"tag": "plain_text", "content": confirm_text},
+                            "value": {"action": confirm_action, "session_id": session_id},
+                        },
+                        {
+                            "tag": "button",
+                            "type": "danger",
+                            "text": {"tag": "plain_text", "content": cancel_text},
+                            "value": {"action": cancel_action, "session_id": session_id},
+                        },
+                    ],
+                },
+            ],
+        }
+
+    @staticmethod
     def select_proof_type_card(application_id: int, proof_types: list[dict]) -> dict:
         options = [{"text": {"tag": "plain_text", "content": item["name"]}, "value": str(item["id"])} for item in proof_types]
         return {

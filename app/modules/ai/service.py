@@ -1,9 +1,11 @@
 ﻿import json
+import re
 
 import httpx
 
 from app.core.config import settings
 from app.modules.ai.schemas import AIExtractionResult, AIIntentResult
+from app.modules.feishu.session.dto import CreateProofTypeSkillDecision, ProofTypeNameExtractionResult
 
 
 class AIService:
@@ -27,6 +29,52 @@ class AIService:
         if result:
             return AIExtractionResult.model_validate(result)
         return AIExtractionResult.model_validate(self._fallback_extract(message))
+
+    def extract_proof_type_name(self, message: str) -> str | None:
+        prompt = (
+            "你是证明类型名称提取器。"
+            "请只提取用户要新建的证明类型名称。"
+            "只返回 JSON：{\"proof_type_name\": null}。"
+            "如果用户没有明确给出名称、在开玩笑、反问、让你猜、或者信息不足，必须返回 null。"
+            "不要猜测，不要补全，不要解释。"
+            f"用户消息: {message}"
+        )
+        result = self._call_json(prompt)
+        if result:
+            parsed = ProofTypeNameExtractionResult.model_validate(result)
+            if parsed.proof_type_name:
+                return parsed.proof_type_name.strip()
+            return None
+        return self._fallback_extract_proof_type_name(message)
+
+    def run_create_proof_type_skill(
+        self,
+        skill_markdown: str,
+        current_state: str,
+        user_message: str,
+        context: dict | None = None,
+    ) -> CreateProofTypeSkillDecision:
+        runtime_input = json.dumps(
+            {"current_state": current_state, "user_message": user_message, "context": context or {}},
+            ensure_ascii=False,
+        )
+        prompt = (
+            "下面是一份给数字员工内部使用的 skill 操作说明书。"
+            "你必须严格按照这份 skill 的规则做决策。"
+            "只返回 JSON，不允许输出解释。\n\n"
+            f"[SKILL]\n{skill_markdown}\n\n"
+            f"[RUNTIME_INPUT]\n{runtime_input}"
+        )
+        result = self._call_json(prompt)
+        if result:
+            try:
+                parsed = CreateProofTypeSkillDecision.model_validate(result)
+                if parsed.proof_type_name:
+                    parsed.proof_type_name = parsed.proof_type_name.strip()
+                return parsed
+            except Exception:
+                pass
+        return self._fallback_create_proof_type_skill(current_state, user_message)
 
     def build_follow_up_question(self, missing_fields: list[str], current_data: dict) -> str:
         prompt = (
@@ -64,6 +112,29 @@ class AIService:
         except (httpx.HTTPError, KeyError, IndexError, json.JSONDecodeError):
             return None
 
+    def _fallback_create_proof_type_skill(self, current_state: str, user_message: str) -> CreateProofTypeSkillDecision:
+        proof_type_name = self._fallback_extract_proof_type_name(user_message)
+        if proof_type_name:
+            return CreateProofTypeSkillDecision(
+                recognized=True,
+                proof_type_name=proof_type_name,
+                next_action="show_confirm_card",
+                reply="我识别到你要创建的证明类型名称了，请确认。",
+            )
+        if current_state == "WAITING_NAME":
+            return CreateProofTypeSkillDecision(
+                recognized=False,
+                proof_type_name=None,
+                next_action="ask_name",
+                reply="我还没识别出你要创建的证明类型名称。请直接回复名称，比如：在职证明",
+            )
+        return CreateProofTypeSkillDecision(
+            recognized=False,
+            proof_type_name=None,
+            next_action="ask_name",
+            reply="请问需要创建的证明类型的名字是什么？",
+        )
+
     def _fallback_intent(self, message: str) -> dict:
         if "取消" in message:
             return {"intent": "CANCEL_TASK", "confidence": 0.9, "reason": "命中取消关键词"}
@@ -81,8 +152,27 @@ class AIService:
             proof_type_name = "在职证明"
         elif "离职" in message:
             proof_type_name = "离职证明"
-        elif "薪资" in message:
+        elif "薪资" in message or "收入" in message:
             proof_type_name = "薪资证明"
         elif "入职" in message:
             proof_type_name = "入职证明"
         return {"proof_type_name": proof_type_name, "target_employee_name": None, "fields": {}}
+
+    def _fallback_extract_proof_type_name(self, message: str) -> str | None:
+        normalized = (message or "").strip()
+        patterns = [
+            r"^(新增|创建|添加|新建|增加)证明类型\s*(?:叫|名称是)?\s*(.+)$",
+            r"^(新增|创建|添加|新建|增加)\s*(.+?)\s*证明类型$",
+            r"^证明类型(?:叫|名称是)?\s*(.+)$",
+            r"^我要创建的证明类型(?:叫|名称是)?\s*(.+)$",
+            r"^(.+?证明)$",
+            r"^(在职证明|离职证明|薪资证明|收入证明|入职证明|工作证明|实习证明)$",
+        ]
+        blacklist = {"你猜是啥", "你猜", "随便", "不知道", "证明类型", "创建证明类型", "新增证明类型", "帮我想一个"}
+        for pattern in patterns:
+            match = re.match(pattern, normalized)
+            if match:
+                candidate = match.group(match.lastindex or 1).strip()
+                if candidate and candidate not in blacklist:
+                    return candidate
+        return None

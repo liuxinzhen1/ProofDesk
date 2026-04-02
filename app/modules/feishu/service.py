@@ -11,6 +11,7 @@ from app.modules.feishu.admin_service import FeishuAdminService
 from app.modules.feishu.capability_service import FeishuCapabilityService
 from app.modules.feishu.cards import FeishuCardFactory
 from app.modules.feishu.client import FeishuClient
+from app.modules.feishu.create_proof_type_skill import CreateProofTypeSkill
 from app.modules.feishu.intent_service import FeishuIntentService
 from app.modules.proof_application.repository import ProofApplicationRepository
 from app.modules.proof_application.service import ProofApplicationService
@@ -32,22 +33,38 @@ class FeishuService:
     def __init__(self, db: Session):
         proof_type_repository = ProofTypeRepository(db)
         template_repository = ProofTemplateRepository(db)
+        proof_type_service = ProofTypeService(proof_type_repository)
+        ai_service = AIService()
         self.app_service = ProofApplicationService(
             ProofApplicationRepository(db),
             proof_type_repository,
             template_repository,
-            AIService(),
+            ai_service,
             DocumentService(),
         )
         self.proof_type_repository = proof_type_repository
         self.template_repository = template_repository
-        self.admin_service = FeishuAdminService(ProofTypeService(proof_type_repository))
+        self.proof_type_service = proof_type_service
+        self.ai_service = ai_service
+        self.admin_service = FeishuAdminService(proof_type_service)
         self.intent_service = FeishuIntentService()
         self.capability_service = FeishuCapabilityService()
+        self.create_proof_type_skill = CreateProofTypeSkill(db, proof_type_service, ai_service)
         self.client = FeishuClient()
 
     def handle_message(self, open_id: str, chat_id: str, content: str, reply_message_id: str | None = None) -> dict:
         logger.info("receive message open_id=%s chat_id=%s content=%s", open_id, chat_id, content)
+
+        skill_result = self.create_proof_type_skill.handle_existing_session(open_id, chat_id, content)
+        if skill_result:
+            self._dispatch_reply(chat_id, skill_result, reply_message_id=reply_message_id)
+            return skill_result
+
+        admin_result = self.admin_service.try_handle(content)
+        if admin_result:
+            self._dispatch_reply(chat_id, admin_result, reply_message_id=reply_message_id)
+            return admin_result
+
         capability_intent = self.intent_service.detect_capability(content)
         logger.info("capability intent=%s confidence=%s", capability_intent.capability, capability_intent.confidence)
 
@@ -62,15 +79,7 @@ class FeishuService:
         route_result = self.capability_service.route(capability_intent.capability, content)
 
         if route_result["action"] == "delegate_create_proof_type":
-            admin_result = self.admin_service.try_handle(content)
-            if admin_result:
-                logger.info("proof type command handled reply_type=%s", admin_result.get("reply_type"))
-                self._dispatch_reply(chat_id, admin_result, reply_message_id=reply_message_id)
-                return admin_result
-            result = {
-                "reply_type": "text",
-                "content": "你现在要创建证明类型。请直接发送：新增证明类型 在职证明",
-            }
+            result = self.create_proof_type_skill.start_from_message(open_id, chat_id, content)
             self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
             return result
 
@@ -100,7 +109,9 @@ class FeishuService:
         action_payload = payload.get("action", {})
         return self._handle_action(
             action=action_payload.get("value", {}).get("action"),
-            application_id=self._parse_application_id(action_payload.get("value", {}).get("application_id")),
+            application_id=self._parse_int_id(action_payload.get("value", {}).get("application_id")),
+            session_id=self._parse_int_id(action_payload.get("value", {}).get("session_id")),
+            open_id=self._extract_open_id(payload),
             chat_id=self._extract_chat_id(payload),
             option_value=action_payload.get("option"),
             action_value=action_payload.get("value", {}),
@@ -114,11 +125,15 @@ class FeishuService:
             return {"toast": {"type": "error", "content": "卡片事件为空"}}
         action = getattr(event, "action", None)
         context = getattr(event, "context", None)
+        operator = getattr(event, "operator", None)
+        operator_id = getattr(operator, "operator_id", None)
         value = getattr(action, "value", {}) or {}
-        logger.info("receive card action action=%s application_id=%s", value.get("action"), value.get("application_id"))
+        logger.info("receive card action action=%s application_id=%s session_id=%s", value.get("action"), value.get("application_id"), value.get("session_id"))
         return self._handle_action(
             action=value.get("action"),
-            application_id=self._parse_application_id(value.get("application_id")),
+            application_id=self._parse_int_id(value.get("application_id")),
+            session_id=self._parse_int_id(value.get("session_id")),
+            open_id=getattr(operator_id, "open_id", "") if operator_id else "",
             chat_id=getattr(context, "open_chat_id", "") if context else "",
             option_value=getattr(action, "option", None),
             action_value=value,
@@ -129,17 +144,36 @@ class FeishuService:
         self,
         action: str | None,
         application_id: int | None,
+        session_id: int | None,
+        open_id: str,
         chat_id: str,
         option_value: Any,
         action_value: dict,
         form_value: dict,
     ) -> dict:
-        logger.info("handle action=%s application_id=%s chat_id=%s", action, application_id, chat_id)
+        logger.info("handle action=%s application_id=%s session_id=%s chat_id=%s", action, application_id, session_id, chat_id)
         if action == "choose_capability":
             capability = action_value.get("capability")
-            result = self._build_capability_reply(capability)
+            if capability == "create_proof_type":
+                result = self.create_proof_type_skill.start_from_capability_click(open_id, chat_id)
+            else:
+                result = self._build_capability_reply(capability)
             self._dispatch_reply(chat_id, result)
             return {"toast": {"type": "success", "content": "已切换到对应能力"}}
+
+        if action == "confirm_create_proof_type":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            result, toast_type = self.create_proof_type_skill.confirm(session_id, form_value)
+            self._dispatch_reply(chat_id, result)
+            return {"toast": {"type": toast_type, "content": "创建证明类型已处理" if toast_type == "success" else result.get("content", "处理完成")}}
+
+        if action == "cancel_create_proof_type":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            result, toast_type = self.create_proof_type_skill.cancel(session_id)
+            self._dispatch_reply(chat_id, result)
+            return {"toast": {"type": toast_type, "content": "已取消"}}
 
         if action == "select_proof_type":
             if application_id is None:
@@ -241,13 +275,19 @@ class FeishuService:
         return payload.get("open_chat_id") or payload.get("context", {}).get("open_chat_id") or payload.get("context", {}).get("chat_id") or payload.get("chat_id") or ""
 
     @staticmethod
+    def _extract_open_id(payload: dict) -> str:
+        operator = payload.get("operator", {}) or {}
+        operator_id = operator.get("operator_id", {}) or {}
+        return operator_id.get("open_id") or payload.get("open_id") or ""
+
+    @staticmethod
     def _parse_option_value(option_value: Any) -> str:
         if isinstance(option_value, dict):
             return str(option_value.get("value", ""))
         return str(option_value or "")
 
     @staticmethod
-    def _parse_application_id(value: Any) -> int | None:
+    def _parse_int_id(value: Any) -> int | None:
         try:
             if value in (None, ""):
                 return None
@@ -260,7 +300,7 @@ class FeishuService:
         if capability == "create_proof_type":
             return {
                 "reply_type": "text",
-                "content": "你现在要创建证明类型。请直接发送：新增证明类型 在职证明",
+                "content": "请问需要创建的证明类型的名字是什么？",
             }
         if capability == "create_proof_template":
             return {
@@ -281,3 +321,4 @@ class FeishuService:
             "reply_type": "card",
             "content": FeishuCardFactory.capability_chooser_card(),
         }
+
