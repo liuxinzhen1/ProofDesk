@@ -1,8 +1,11 @@
-﻿from app.core.exception import BizException
+﻿import uuid
+
+from app.core.exception import BizException
 from app.modules.common.schemas import PageResult
 from app.modules.proof_type.dto import ProofTypeCreateDTO, ProofTypeQueryDTO, ProofTypeUpdateDTO, ProofTypeVO
 from app.modules.proof_type.entity import ProofType
 from app.modules.proof_type.repository import ProofTypeRepository
+from sqlalchemy.exc import IntegrityError
 
 
 class ProofTypeService:
@@ -13,9 +16,26 @@ class ProofTypeService:
         name = dto.name.strip()
         if self.repository.get_by_name(name):
             raise BizException("证明类型名称已存在", error_code="PROOF_TYPE_NAME_DUPLICATE")
-        code = self._generate_code(name)
-        entity = ProofType(code=code, name=name, status=dto.status)
-        return ProofTypeVO.model_validate(self.repository.save(entity))
+
+        last_exc: IntegrityError | None = None
+        for _ in range(5):
+            code = self._generate_code(name)
+            if self.repository.get_by_code(code):
+                continue
+            entity = ProofType(code=code, name=name, status=dto.status)
+            try:
+                return ProofTypeVO.model_validate(self.repository.save(entity))
+            except IntegrityError as exc:
+                self.repository.db.rollback()
+                message = str(exc).lower()
+                if "proof_type.name" in message:
+                    raise BizException("证明类型名称已存在", error_code="PROOF_TYPE_NAME_DUPLICATE") from exc
+                if "proof_type.code" in message:
+                    last_exc = exc
+                    continue
+                raise BizException("创建证明类型失败，请稍后重试", error_code="PROOF_TYPE_CREATE_FAILED") from exc
+
+        raise BizException("证明类型编码冲突，请重试", error_code="PROOF_TYPE_CODE_CONFLICT") from last_exc
 
     def update(self, entity_id: int, dto: ProofTypeUpdateDTO) -> ProofTypeVO:
         entity = self.repository.get_by_id(entity_id)
@@ -44,5 +64,5 @@ class ProofTypeService:
         return [ProofTypeVO.model_validate(item) for item in self.repository.list_enabled()]
 
     @staticmethod
-    def _generate_code(name: str) -> str:
-        return f"PT{name.encode('utf-8').hex()[:12].upper()}"
+    def _generate_code(_: str) -> str:
+        return f"PT{uuid.uuid4().hex[:12].upper()}"

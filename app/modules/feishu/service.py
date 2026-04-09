@@ -1,4 +1,4 @@
-﻿import json
+import json
 import logging
 from pathlib import Path
 from typing import Any
@@ -172,16 +172,30 @@ class FeishuService:
         if action == "confirm_create_proof_type":
             if session_id is None:
                 return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            proof_type_name = (form_value.get("proof_type_name") or "").strip()
             result, toast_type = self.create_proof_type_skill.confirm(session_id, form_value)
             self._dispatch_reply(chat_id, result)
-            return {"toast": {"type": toast_type, "content": "创建证明类型已处理" if toast_type == "success" else result.get("content", "处理完成")}}
+            return {
+                "toast": {"type": toast_type, "content": "创建证明类型已处理" if toast_type == "success" else result.get("content", "处理完成")},
+                "card": {
+                    "type": "raw",
+                    "data": FeishuCardFactory.processed_create_proof_type_card(proof_type_name, status="confirmed"),
+                },
+            }
 
         if action == "cancel_create_proof_type":
             if session_id is None:
                 return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            proof_type_name = (form_value.get("proof_type_name") or "").strip()
             result, toast_type = self.create_proof_type_skill.cancel(session_id)
             self._dispatch_reply(chat_id, result)
-            return {"toast": {"type": toast_type, "content": "已取消"}}
+            return {
+                "toast": {"type": toast_type, "content": "已取消"},
+                "card": {
+                    "type": "raw",
+                    "data": FeishuCardFactory.processed_create_proof_type_card(proof_type_name, status="cancelled"),
+                },
+            }
 
         if action == "select_proof_type":
             if application_id is None:

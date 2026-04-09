@@ -20,6 +20,9 @@ class ProofTypeRepository:
     def get_by_name(self, name: str) -> ProofType | None:
         return self.db.scalar(select(ProofType).where(ProofType.name == name))
 
+    def get_by_code(self, code: str) -> ProofType | None:
+        return self.db.scalar(select(ProofType).where(ProofType.code == code))
+
     def list_page(self, name: str | None, status: str | None, page: int, page_size: int) -> tuple[list[ProofType], int]:
         stmt: Select[tuple[ProofType]] = select(ProofType)
         count_stmt = select(func.count(ProofType.id))

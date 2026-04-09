@@ -1452,3 +1452,812 @@ app.core.exception.BizException: 当前证明类型下没有可用模板，请�
 2026-04-02 17:36:23,790 [INFO] long connection thread started
 2026-04-02 17:36:34,532 [INFO] starting feishu ws client
 2026-04-02 17:36:34,532 [INFO] starting feishu ws client
+2026-04-02 17:37:48,052 [INFO] long connection thread started
+2026-04-02 17:37:48,052 [INFO] long connection thread started
+2026-04-02 17:37:58,757 [INFO] starting feishu ws client
+2026-04-02 17:37:58,757 [INFO] starting feishu ws client
+2026-04-02 17:38:10,174 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 17:38:10,174 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 17:38:10,305 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 17:38:21,721 [INFO] processing reaction added message_id=om_x100b53d7de6170b0c42c1354458b79d reaction_id=mD8K0BZzb57jn6yZtBlX6tXSBbFXfZYkhvze1TU-vN0rLlTTpnmF_kXNh0mWkEJZ
+2026-04-02 17:38:21,721 [INFO] processing reaction added message_id=om_x100b53d7de6170b0c42c1354458b79d reaction_id=mD8K0BZzb57jn6yZtBlX6tXSBbFXfZYkhvze1TU-vN0rLlTTpnmF_kXNh0mWkEJZ
+2026-04-02 17:38:21,721 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=证明21313
+2026-04-02 17:38:26,117 [INFO] reply text to message_id=om_x100b53d7de6170b0c42c1354458b79d
+2026-04-02 17:38:30,442 [INFO] processing reaction deleted message_id=om_x100b53d7de6170b0c42c1354458b79d reaction_id=mD8K0BZzb57jn6yZtBlX6tXSBbFXfZYkhvze1TU-vN0rLlTTpnmF_kXNh0mWkEJZ
+2026-04-02 17:38:30,442 [INFO] processing reaction deleted message_id=om_x100b53d7de6170b0c42c1354458b79d reaction_id=mD8K0BZzb57jn6yZtBlX6tXSBbFXfZYkhvze1TU-vN0rLlTTpnmF_kXNh0mWkEJZ
+2026-04-02 17:38:38,826 [INFO] skip duplicate message_id=om_x100b53d7de6170b0c42c1354458b79d reason=message_id
+2026-04-02 17:38:38,826 [INFO] skip duplicate message_id=om_x100b53d7de6170b0c42c1354458b79d reason=message_id
+2026-04-02 17:38:45,992 [INFO] processing reaction added message_id=om_x100b53d7dce1c0bcc2c151cf83bf7e2 reaction_id=_5c7WLiIrdJrX-B6qhxk3M_ef9311UFBJVS4KLWXLrAxd4A4ut3-5CiAphI9EkdM
+2026-04-02 17:38:45,992 [INFO] processing reaction added message_id=om_x100b53d7dce1c0bcc2c151cf83bf7e2 reaction_id=_5c7WLiIrdJrX-B6qhxk3M_ef9311UFBJVS4KLWXLrAxd4A4ut3-5CiAphI9EkdM
+2026-04-02 17:38:45,992 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=劳动证明材料
+2026-04-02 17:38:50,551 [INFO] reply card to message_id=om_x100b53d7dce1c0bcc2c151cf83bf7e2
+2026-04-02 17:38:55,257 [INFO] processing reaction deleted message_id=om_x100b53d7dce1c0bcc2c151cf83bf7e2 reaction_id=_5c7WLiIrdJrX-B6qhxk3M_ef9311UFBJVS4KLWXLrAxd4A4ut3-5CiAphI9EkdM
+2026-04-02 17:38:55,257 [INFO] processing reaction deleted message_id=om_x100b53d7dce1c0bcc2c151cf83bf7e2 reaction_id=_5c7WLiIrdJrX-B6qhxk3M_ef9311UFBJVS4KLWXLrAxd4A4ut3-5CiAphI9EkdM
+2026-04-02 17:38:56,190 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=10
+2026-04-02 17:38:56,191 [INFO] handle action=confirm_create_proof_type application_id=None session_id=10 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 17:38:56,529 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 17:39:02,284 [INFO] skip duplicate message_id=om_x100b53d7dce1c0bcc2c151cf83bf7e2 reason=message_id
+2026-04-02 17:39:02,284 [INFO] skip duplicate message_id=om_x100b53d7dce1c0bcc2c151cf83bf7e2 reason=message_id
+2026-04-02 17:39:04,803 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=10
+2026-04-02 17:39:04,803 [INFO] handle action=confirm_create_proof_type application_id=None session_id=10 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 17:39:04,804 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 17:39:31,638 [INFO] processing reaction added message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
+2026-04-02 17:39:31,638 [INFO] processing reaction added message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
+2026-04-02 17:39:31,639 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=证明888
+2026-04-02 17:39:31,647 [INFO] capability intent=unknown confidence=low
+2026-04-02 17:39:31,647 [INFO] reply card to message_id=om_x100b53d7ce06f8a0c43b65fcade0d68
+2026-04-02 17:39:35,871 [INFO] processing reaction deleted message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
+2026-04-02 17:39:35,871 [INFO] processing reaction deleted message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
+2026-04-02 17:50:07,880 [INFO] long connection thread started
+2026-04-02 17:50:07,880 [INFO] long connection thread started
+2026-04-02 17:50:07,884 [INFO] starting feishu ws client
+2026-04-02 17:50:07,884 [INFO] starting feishu ws client
+2026-04-02 17:50:07,884 [ERROR] feishu ws runner crashed: This event loop is already running
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 114, in start
+    loop.run_until_complete(self._connect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 63, in _run
+    client.start()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 120, in start
+    loop.run_until_complete(self._disconnect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+2026-04-02 17:50:07,884 [ERROR] feishu ws runner crashed: This event loop is already running
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 114, in start
+    loop.run_until_complete(self._connect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 63, in _run
+    client.start()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 120, in start
+    loop.run_until_complete(self._disconnect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+2026-04-02 17:51:07,986 [INFO] handle action=cancel_create_proof_type application_id=None session_id=11 chat_id=c_test
+2026-04-02 17:51:08,106 [INFO] reply text to chat_id=c_test
+2026-04-02 17:51:09,366 [ERROR] dispatch reply failed: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 263, in _dispatch_reply
+    self.client.reply_text(chat_id, result.get("content", ""))
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 21, in reply_text
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 99, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 107, in _request
+    headers["Authorization"] = f"Bearer {self.get_tenant_access_token()}"
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 84, in get_tenant_access_token
+    response = self._request(
+               ^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 109, in _request
+    response = client.request(method, f"{settings.feishu_api_base}{path}", headers=headers, json=json, data=data, files=files)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+2026-04-02 17:54:59,672 [INFO] long connection thread started
+2026-04-02 17:54:59,672 [INFO] long connection thread started
+2026-04-02 17:57:34,999 [INFO] long connection thread started
+2026-04-02 17:57:34,999 [INFO] long connection thread started
+2026-04-02 17:57:45,149 [INFO] starting feishu ws client
+2026-04-02 17:57:45,149 [INFO] starting feishu ws client
+2026-04-02 17:58:35,915 [INFO] long connection thread started
+2026-04-02 17:58:35,915 [INFO] long connection thread started
+2026-04-02 17:58:44,654 [INFO] starting feishu ws client
+2026-04-02 17:58:44,654 [INFO] starting feishu ws client
+2026-04-02 17:59:10,200 [INFO] long connection thread started
+2026-04-02 17:59:10,200 [INFO] long connection thread started
+2026-04-02 18:02:08,477 [INFO] long connection thread started
+2026-04-02 18:02:08,477 [INFO] long connection thread started
+2026-04-02 18:02:17,464 [INFO] starting feishu ws client
+2026-04-02 18:02:17,464 [INFO] starting feishu ws client
+2026-04-02 18:02:37,197 [INFO] processing reaction added message_id=om_x100b53d7a569e480c35d44a5ae75eec reaction_id=PF1n_LIo-1CvJzt6TUyQXZVbk46MN8-zYioU4HQC8Baxy-vgPaBOw3eH7MeJkj0T
+2026-04-02 18:02:37,197 [INFO] processing reaction added message_id=om_x100b53d7a569e480c35d44a5ae75eec reaction_id=PF1n_LIo-1CvJzt6TUyQXZVbk46MN8-zYioU4HQC8Baxy-vgPaBOw3eH7MeJkj0T
+2026-04-02 18:02:37,197 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 18:02:37,210 [INFO] capability intent=unknown confidence=low
+2026-04-02 18:02:37,211 [INFO] reply card to message_id=om_x100b53d7a569e480c35d44a5ae75eec
+2026-04-02 18:02:41,997 [INFO] processing reaction deleted message_id=om_x100b53d7a569e480c35d44a5ae75eec reaction_id=PF1n_LIo-1CvJzt6TUyQXZVbk46MN8-zYioU4HQC8Baxy-vgPaBOw3eH7MeJkj0T
+2026-04-02 18:02:41,997 [INFO] processing reaction deleted message_id=om_x100b53d7a569e480c35d44a5ae75eec reaction_id=PF1n_LIo-1CvJzt6TUyQXZVbk46MN8-zYioU4HQC8Baxy-vgPaBOw3eH7MeJkj0T
+2026-04-02 18:02:42,000 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 18:02:42,001 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:02:42,102 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:02:47,927 [INFO] processing reaction added message_id=om_x100b53d796ab04b8c36bf3ee60b890c reaction_id=9nos1FJd0QhAqJlKOf0B0aRuCH0LNLyWlskXJVNEyj_IdH9lX0Palty2-pB9hngg
+2026-04-02 18:02:47,927 [INFO] processing reaction added message_id=om_x100b53d796ab04b8c36bf3ee60b890c reaction_id=9nos1FJd0QhAqJlKOf0B0aRuCH0LNLyWlskXJVNEyj_IdH9lX0Palty2-pB9hngg
+2026-04-02 18:02:47,927 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好‘
+2026-04-02 18:02:51,966 [INFO] reply text to message_id=om_x100b53d796ab04b8c36bf3ee60b890c
+2026-04-02 18:02:56,441 [INFO] processing reaction deleted message_id=om_x100b53d796ab04b8c36bf3ee60b890c reaction_id=9nos1FJd0QhAqJlKOf0B0aRuCH0LNLyWlskXJVNEyj_IdH9lX0Palty2-pB9hngg
+2026-04-02 18:02:56,441 [INFO] processing reaction deleted message_id=om_x100b53d796ab04b8c36bf3ee60b890c reaction_id=9nos1FJd0QhAqJlKOf0B0aRuCH0LNLyWlskXJVNEyj_IdH9lX0Palty2-pB9hngg
+2026-04-02 18:02:56,444 [INFO] skip duplicate message_id=om_x100b53d7a569e480c35d44a5ae75eec reason=message_id
+2026-04-02 18:02:56,444 [INFO] skip duplicate message_id=om_x100b53d7a569e480c35d44a5ae75eec reason=message_id
+2026-04-02 18:02:58,904 [INFO] processing reaction added message_id=om_x100b53d7a22f18a0c2b9191fce36c81 reaction_id=vpggrDUHGrt32VQBVdOy3WGRhHut5zU7kosG8plMeclIZj9hCcDt2sg5v2kTGgV7
+2026-04-02 18:02:58,904 [INFO] processing reaction added message_id=om_x100b53d7a22f18a0c2b9191fce36c81 reaction_id=vpggrDUHGrt32VQBVdOy3WGRhHut5zU7kosG8plMeclIZj9hCcDt2sg5v2kTGgV7
+2026-04-02 18:02:58,904 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=啊证明文件
+2026-04-02 18:03:03,109 [INFO] reply text to message_id=om_x100b53d7a22f18a0c2b9191fce36c81
+2026-04-02 18:03:07,961 [INFO] processing reaction deleted message_id=om_x100b53d7a22f18a0c2b9191fce36c81 reaction_id=vpggrDUHGrt32VQBVdOy3WGRhHut5zU7kosG8plMeclIZj9hCcDt2sg5v2kTGgV7
+2026-04-02 18:03:07,961 [INFO] processing reaction deleted message_id=om_x100b53d7a22f18a0c2b9191fce36c81 reaction_id=vpggrDUHGrt32VQBVdOy3WGRhHut5zU7kosG8plMeclIZj9hCcDt2sg5v2kTGgV7
+2026-04-02 18:03:13,871 [INFO] skip duplicate message_id=om_x100b53d7a22f18a0c2b9191fce36c81 reason=message_id
+2026-04-02 18:03:13,871 [INFO] skip duplicate message_id=om_x100b53d7a22f18a0c2b9191fce36c81 reason=message_id
+2026-04-02 18:03:29,359 [INFO] processing reaction added message_id=om_x100b53d7a0298094c3f2566e2395c0c reaction_id=IRi06_C9OjH174kJhJKJsDBQVzQNPXjeffgwZ2xGe5NVhC2hFWGQqZ5Cp1OByghN
+2026-04-02 18:03:29,359 [INFO] processing reaction added message_id=om_x100b53d7a0298094c3f2566e2395c0c reaction_id=IRi06_C9OjH174kJhJKJsDBQVzQNPXjeffgwZ2xGe5NVhC2hFWGQqZ5Cp1OByghN
+2026-04-02 18:03:29,359 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=赴港书
+2026-04-02 18:03:33,703 [INFO] reply card to message_id=om_x100b53d7a0298094c3f2566e2395c0c
+2026-04-02 18:03:38,572 [INFO] processing reaction deleted message_id=om_x100b53d7a0298094c3f2566e2395c0c reaction_id=IRi06_C9OjH174kJhJKJsDBQVzQNPXjeffgwZ2xGe5NVhC2hFWGQqZ5Cp1OByghN
+2026-04-02 18:03:38,572 [INFO] processing reaction deleted message_id=om_x100b53d7a0298094c3f2566e2395c0c reaction_id=IRi06_C9OjH174kJhJKJsDBQVzQNPXjeffgwZ2xGe5NVhC2hFWGQqZ5Cp1OByghN
+2026-04-02 18:03:40,220 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=12
+2026-04-02 18:03:40,220 [INFO] handle action=confirm_create_proof_type application_id=None session_id=12 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:03:40,493 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:03:46,996 [INFO] skip duplicate message_id=om_x100b53d7a0298094c3f2566e2395c0c reason=message_id
+2026-04-02 18:03:46,996 [INFO] skip duplicate message_id=om_x100b53d7a0298094c3f2566e2395c0c reason=message_id
+2026-04-02 18:04:51,023 [INFO] processing reaction added message_id=om_x100b53d7aef3f0b8c29f222add0a470 reaction_id=gHfTrGmzd9-MQe1nmG3NIHSappxUhWlETLzhEYHdEl17FsoGIRzm9Ns_8ENQnR1m
+2026-04-02 18:04:51,023 [INFO] processing reaction added message_id=om_x100b53d7aef3f0b8c29f222add0a470 reaction_id=gHfTrGmzd9-MQe1nmG3NIHSappxUhWlETLzhEYHdEl17FsoGIRzm9Ns_8ENQnR1m
+2026-04-02 18:04:51,024 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 18:04:51,026 [INFO] capability intent=unknown confidence=low
+2026-04-02 18:04:51,026 [INFO] reply card to message_id=om_x100b53d7aef3f0b8c29f222add0a470
+2026-04-02 18:04:55,897 [INFO] processing reaction deleted message_id=om_x100b53d7aef3f0b8c29f222add0a470 reaction_id=gHfTrGmzd9-MQe1nmG3NIHSappxUhWlETLzhEYHdEl17FsoGIRzm9Ns_8ENQnR1m
+2026-04-02 18:04:55,897 [INFO] processing reaction deleted message_id=om_x100b53d7aef3f0b8c29f222add0a470 reaction_id=gHfTrGmzd9-MQe1nmG3NIHSappxUhWlETLzhEYHdEl17FsoGIRzm9Ns_8ENQnR1m
+2026-04-02 18:07:20,279 [INFO] long connection thread started
+2026-04-02 18:07:20,279 [INFO] long connection thread started
+2026-04-02 18:07:29,586 [INFO] starting feishu ws client
+2026-04-02 18:07:29,586 [INFO] starting feishu ws client
+2026-04-02 18:07:38,064 [INFO] handle action=confirm_create_proof_type application_id=None session_id=None chat_id=
+2026-04-02 18:07:53,016 [INFO] handle action=confirm_create_proof_type application_id=None session_id=13 chat_id=
+2026-04-02 18:07:53,266 [WARNING] skip dispatch because chat_id and reply_message_id are both empty
+2026-04-02 18:09:47,877 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 18:09:47,877 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:09:48,214 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:10:02,180 [INFO] processing reaction added message_id=om_x100b53d049bb6cb0c14659f0cf96e1e reaction_id=qAcjctM6tSdEApCAyV8u3eR9FPJuRAoycZwz1a0HmmTbVfzTjmijUTad7v-ThZae
+2026-04-02 18:10:02,180 [INFO] processing reaction added message_id=om_x100b53d049bb6cb0c14659f0cf96e1e reaction_id=qAcjctM6tSdEApCAyV8u3eR9FPJuRAoycZwz1a0HmmTbVfzTjmijUTad7v-ThZae
+2026-04-02 18:10:02,180 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职证明北京
+2026-04-02 18:10:06,465 [INFO] reply card to message_id=om_x100b53d049bb6cb0c14659f0cf96e1e
+2026-04-02 18:10:10,851 [INFO] processing reaction deleted message_id=om_x100b53d049bb6cb0c14659f0cf96e1e reaction_id=qAcjctM6tSdEApCAyV8u3eR9FPJuRAoycZwz1a0HmmTbVfzTjmijUTad7v-ThZae
+2026-04-02 18:10:10,851 [INFO] processing reaction deleted message_id=om_x100b53d049bb6cb0c14659f0cf96e1e reaction_id=qAcjctM6tSdEApCAyV8u3eR9FPJuRAoycZwz1a0HmmTbVfzTjmijUTad7v-ThZae
+2026-04-02 18:10:11,468 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=14
+2026-04-02 18:10:11,468 [INFO] handle action=confirm_create_proof_type application_id=None session_id=14 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:10:11,481 [ERROR] handle card action failed: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.IntegrityError: UNIQUE constraint failed: proof_type.code
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 120, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 140, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 176, in _handle_action
+    result, toast_type = self.create_proof_type_skill.confirm(session_id, form_value)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\create_proof_type_skill.py", line 130, in confirm
+    proof_type = self.proof_type_service.create(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\service.py", line 18, in create
+    return ProofTypeVO.model_validate(self.repository.save(entity))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\repository.py", line 13, in save
+    self.db.commit()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 2032, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1313, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1288, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4345, in flush
+    self._flush(objects)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4480, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4441, in _flush
+    flush_context.execute()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-04-02 18:10:11,481 [ERROR] handle card action failed: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.IntegrityError: UNIQUE constraint failed: proof_type.code
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 120, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 140, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 176, in _handle_action
+    result, toast_type = self.create_proof_type_skill.confirm(session_id, form_value)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\create_proof_type_skill.py", line 130, in confirm
+    proof_type = self.proof_type_service.create(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\service.py", line 18, in create
+    return ProofTypeVO.model_validate(self.repository.save(entity))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\repository.py", line 13, in save
+    self.db.commit()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 2032, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1313, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1288, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4345, in flush
+    self._flush(objects)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4480, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4441, in _flush
+    flush_context.execute()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-04-02 18:10:16,004 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=14
+2026-04-02 18:10:16,004 [INFO] handle action=confirm_create_proof_type application_id=None session_id=14 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:10:16,007 [ERROR] handle card action failed: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.IntegrityError: UNIQUE constraint failed: proof_type.code
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 120, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 140, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 176, in _handle_action
+    result, toast_type = self.create_proof_type_skill.confirm(session_id, form_value)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\create_proof_type_skill.py", line 130, in confirm
+    proof_type = self.proof_type_service.create(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\service.py", line 18, in create
+    return ProofTypeVO.model_validate(self.repository.save(entity))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\repository.py", line 13, in save
+    self.db.commit()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 2032, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1313, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1288, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4345, in flush
+    self._flush(objects)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4480, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4441, in _flush
+    flush_context.execute()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-04-02 18:10:16,007 [ERROR] handle card action failed: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.IntegrityError: UNIQUE constraint failed: proof_type.code
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 120, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 140, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 176, in _handle_action
+    result, toast_type = self.create_proof_type_skill.confirm(session_id, form_value)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\create_proof_type_skill.py", line 130, in confirm
+    proof_type = self.proof_type_service.create(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\service.py", line 18, in create
+    return ProofTypeVO.model_validate(self.repository.save(entity))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\repository.py", line 13, in save
+    self.db.commit()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 2032, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1313, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1288, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4345, in flush
+    self._flush(objects)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4480, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4441, in _flush
+    flush_context.execute()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-04-02 18:10:19,235 [INFO] skip duplicate message_id=om_x100b53d049bb6cb0c14659f0cf96e1e reason=message_id
+2026-04-02 18:10:19,235 [INFO] skip duplicate message_id=om_x100b53d049bb6cb0c14659f0cf96e1e reason=message_id
+2026-04-02 18:10:21,686 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=14
+2026-04-02 18:10:21,687 [INFO] handle action=confirm_create_proof_type application_id=None session_id=14 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:10:21,693 [ERROR] handle card action failed: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.IntegrityError: UNIQUE constraint failed: proof_type.code
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 120, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 140, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 176, in _handle_action
+    result, toast_type = self.create_proof_type_skill.confirm(session_id, form_value)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\create_proof_type_skill.py", line 130, in confirm
+    proof_type = self.proof_type_service.create(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\service.py", line 18, in create
+    return ProofTypeVO.model_validate(self.repository.save(entity))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\repository.py", line 13, in save
+    self.db.commit()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 2032, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1313, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1288, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4345, in flush
+    self._flush(objects)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4480, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4441, in _flush
+    flush_context.execute()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-04-02 18:10:21,693 [ERROR] handle card action failed: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlite3.IntegrityError: UNIQUE constraint failed: proof_type.code
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 120, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 140, in handle_long_connection_card_action
+    return self._handle_action(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 176, in _handle_action
+    result, toast_type = self.create_proof_type_skill.confirm(session_id, form_value)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\create_proof_type_skill.py", line 130, in confirm
+    proof_type = self.proof_type_service.create(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\service.py", line 18, in create
+    return ProofTypeVO.model_validate(self.repository.save(entity))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\proof_type\repository.py", line 13, in save
+    self.db.commit()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 2032, in commit
+    trans.commit(_to_root=True)
+  File "<string>", line 2, in commit
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1313, in commit
+    self._prepare_impl()
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 1288, in _prepare_impl
+    self.session.flush()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4345, in flush
+    self._flush(objects)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4480, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 224, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\session.py", line 4441, in _flush
+    flush_context.execute()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py", line 951, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: proof_type.code
+[SQL: INSERT INTO proof_type (code, name, status) VALUES (?, ?, ?) RETURNING id, created_at, updated_at]
+[parameters: ('PTE7A6BBE8818C', '离职证明北京', 'ENABLED')]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-04-02 18:11:12,744 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=14
+2026-04-02 18:11:12,744 [INFO] handle action=cancel_create_proof_type application_id=None session_id=14 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:11:12,893 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:12:07,187 [INFO] processing reaction added message_id=om_x100b53d0418c94a4c2c5460cfb0e793 reaction_id=MS2wcAhFJPIeAEqN_SQwiNzRleH5KaFEBtRDkgKai3okWY7CYRHSi4wG2GleA01H
+2026-04-02 18:12:07,187 [INFO] processing reaction added message_id=om_x100b53d0418c94a4c2c5460cfb0e793 reaction_id=MS2wcAhFJPIeAEqN_SQwiNzRleH5KaFEBtRDkgKai3okWY7CYRHSi4wG2GleA01H
+2026-04-02 18:12:07,187 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=nihao
+2026-04-02 18:12:07,188 [INFO] capability intent=unknown confidence=low
+2026-04-02 18:12:07,189 [INFO] reply card to message_id=om_x100b53d0418c94a4c2c5460cfb0e793
+2026-04-02 18:12:11,877 [INFO] processing reaction deleted message_id=om_x100b53d0418c94a4c2c5460cfb0e793 reaction_id=MS2wcAhFJPIeAEqN_SQwiNzRleH5KaFEBtRDkgKai3okWY7CYRHSi4wG2GleA01H
+2026-04-02 18:12:11,877 [INFO] processing reaction deleted message_id=om_x100b53d0418c94a4c2c5460cfb0e793 reaction_id=MS2wcAhFJPIeAEqN_SQwiNzRleH5KaFEBtRDkgKai3okWY7CYRHSi4wG2GleA01H
+2026-04-02 18:12:11,881 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-02 18:12:11,881 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:12:11,997 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:12:24,352 [INFO] processing reaction added message_id=om_x100b53d05e972088c3590f356554452 reaction_id=XTWJpxL9-xZxnZ18aW6lj12QUQEd5h_Z__RGa4AD0IdKY6x3f2yXqlQjmzM81kP5
+2026-04-02 18:12:24,352 [INFO] processing reaction added message_id=om_x100b53d05e972088c3590f356554452 reaction_id=XTWJpxL9-xZxnZ18aW6lj12QUQEd5h_Z__RGa4AD0IdKY6x3f2yXqlQjmzM81kP5
+2026-04-02 18:12:24,353 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=在职证明深圳
+2026-04-02 18:12:28,290 [INFO] reply card to message_id=om_x100b53d05e972088c3590f356554452
+2026-04-02 18:12:33,151 [INFO] processing reaction deleted message_id=om_x100b53d05e972088c3590f356554452 reaction_id=XTWJpxL9-xZxnZ18aW6lj12QUQEd5h_Z__RGa4AD0IdKY6x3f2yXqlQjmzM81kP5
+2026-04-02 18:12:33,151 [INFO] processing reaction deleted message_id=om_x100b53d05e972088c3590f356554452 reaction_id=XTWJpxL9-xZxnZ18aW6lj12QUQEd5h_Z__RGa4AD0IdKY6x3f2yXqlQjmzM81kP5
+2026-04-02 18:12:33,153 [INFO] skip duplicate message_id=om_x100b53d0418c94a4c2c5460cfb0e793 reason=message_id
+2026-04-02 18:12:33,153 [INFO] skip duplicate message_id=om_x100b53d0418c94a4c2c5460cfb0e793 reason=message_id
+2026-04-02 18:12:33,155 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=15
+2026-04-02 18:12:33,156 [INFO] handle action=confirm_create_proof_type application_id=None session_id=15 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:12:33,450 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:12:41,144 [INFO] skip duplicate message_id=om_x100b53d05e972088c3590f356554452 reason=message_id
+2026-04-02 18:12:41,144 [INFO] skip duplicate message_id=om_x100b53d05e972088c3590f356554452 reason=message_id
+2026-04-02 18:12:42,090 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=15
+2026-04-02 18:12:42,090 [INFO] handle action=cancel_create_proof_type application_id=None session_id=15 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:12:42,093 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-02 18:15:31,302 [INFO] processing reaction added message_id=om_x100b53d7684490acc35fc7150c0c982 reaction_id=f8X0Y6rLMZ6RjER8SrP4pETi5xv-ghoaz_ads4S7pk2YDVoSxmfC2VzS2CudoxX-
+2026-04-02 18:15:31,302 [INFO] processing reaction added message_id=om_x100b53d7684490acc35fc7150c0c982 reaction_id=f8X0Y6rLMZ6RjER8SrP4pETi5xv-ghoaz_ads4S7pk2YDVoSxmfC2VzS2CudoxX-
+2026-04-02 18:15:31,302 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-02 18:15:31,303 [INFO] capability intent=unknown confidence=low
+2026-04-02 18:15:31,303 [INFO] reply card to message_id=om_x100b53d7684490acc35fc7150c0c982
+2026-04-02 18:15:35,477 [INFO] processing reaction deleted message_id=om_x100b53d7684490acc35fc7150c0c982 reaction_id=f8X0Y6rLMZ6RjER8SrP4pETi5xv-ghoaz_ads4S7pk2YDVoSxmfC2VzS2CudoxX-
+2026-04-02 18:15:35,477 [INFO] processing reaction deleted message_id=om_x100b53d7684490acc35fc7150c0c982 reaction_id=f8X0Y6rLMZ6RjER8SrP4pETi5xv-ghoaz_ads4S7pk2YDVoSxmfC2VzS2CudoxX-
+2026-04-02 18:17:28,599 [INFO] skip duplicate message_id=om_x100b53d0418c94a4c2c5460cfb0e793 reason=message_id
+2026-04-02 18:17:28,599 [INFO] skip duplicate message_id=om_x100b53d0418c94a4c2c5460cfb0e793 reason=message_id
+2026-04-02 18:39:35,458 [INFO] processing reaction added message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
+2026-04-02 18:39:35,458 [INFO] processing reaction added message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
+2026-04-02 18:39:35,459 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=证明888
+2026-04-02 18:39:35,460 [INFO] capability intent=unknown confidence=low
+2026-04-02 18:39:35,460 [INFO] reply card to message_id=om_x100b53d7ce06f8a0c43b65fcade0d68
+2026-04-02 18:39:39,983 [INFO] processing reaction deleted message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
+2026-04-02 18:39:39,983 [INFO] processing reaction deleted message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
