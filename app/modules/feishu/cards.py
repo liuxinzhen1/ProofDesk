@@ -292,6 +292,10 @@
             "body": {
                 "elements": [
                     {"tag": "markdown", "content": f"**证明类型**：{proof_type_name}\n**上传文件**：{file_name}"},
+                    {"tag": "markdown", "content": "**识别到的变量**"},
+                    {"tag": "markdown", "content": fields_text},
+                    {"tag": "markdown", "content": "**模板正文预览**"},
+                    {"tag": "markdown", "content": preview_text or "模板正文为空"},
                     {
                         "tag": "form",
                         "name": "create_template_confirm_form",
@@ -302,12 +306,9 @@
                                 "label": {"tag": "plain_text", "content": "模板名称"},
                                 "label_position": "top",
                                 "value": default_template_name,
+                                "default_value": default_template_name,
                                 "placeholder": {"tag": "plain_text", "content": "请输入模板名称"},
                             },
-                            {"tag": "markdown", "content": "**识别到的变量**"},
-                            {"tag": "markdown", "content": fields_text},
-                            {"tag": "markdown", "content": "**模板正文预览**"},
-                            {"tag": "markdown", "content": preview_text or "模板正文为空"},
                             {
                                 "tag": "column_set",
                                 "columns": [
@@ -318,6 +319,7 @@
                                         "elements": [
                                             {
                                                 "tag": "button",
+                                                "name": "confirm_create_proof_template",
                                                 "text": {"tag": "plain_text", "content": "确认保存"},
                                                 "type": "primary",
                                                 "action_type": "form_submit",
@@ -332,6 +334,7 @@
                                         "elements": [
                                             {
                                                 "tag": "button",
+                                                "name": "cancel_create_proof_template",
                                                 "text": {"tag": "plain_text", "content": "取消"},
                                                 "type": "default",
                                                 "value": {"action": "cancel_create_proof_template", "session_id": session_id},

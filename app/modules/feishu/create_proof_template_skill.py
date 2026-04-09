@@ -94,13 +94,13 @@ class CreateProofTemplateSkill:
             "success",
         )
 
-    def handle_file_upload(self, open_id: str, chat_id: str, file_key: str, file_name: str) -> dict | None:
+    def handle_file_upload(self, open_id: str, chat_id: str, file_key: str, file_name: str, message_id: str | None = None) -> dict | None:
         session = self.session_repository.get_active(open_id, chat_id)
         if not session or session.skill_name != self.SKILL_NAME or session.status != self.WAITING_FILE_UPLOAD:
             return None
 
         if not file_name:
-            detail = self.feishu_client.get_file_detail(file_key)
+            detail = self.feishu_client.get_file_detail(file_key, message_id=message_id)
             file_name = detail.get("file_name", "")
 
         if not file_name.lower().endswith(".docx"):
@@ -115,7 +115,7 @@ class CreateProofTemplateSkill:
         incoming_dir = settings.template_storage_path / "_incoming"
         incoming_dir.mkdir(parents=True, exist_ok=True)
         local_path = incoming_dir / f"{session.id}_{Path(file_name).name}"
-        self.feishu_client.download_file(file_key, str(local_path))
+        self.feishu_client.download_file(file_key, str(local_path), message_id=message_id)
 
         fields = self.document_service.scan_template_fields(local_path)
         preview = self.document_service.preview_template_text(local_path)

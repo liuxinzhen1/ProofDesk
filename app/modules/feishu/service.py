@@ -122,7 +122,13 @@ class FeishuService:
 
     def handle_file_message(self, open_id: str, chat_id: str, file_key: str, file_name: str, reply_message_id: str | None = None) -> dict:
         logger.info("receive file open_id=%s chat_id=%s file_name=%s file_key=%s", open_id, chat_id, file_name, file_key)
-        result = self.create_proof_template_skill.handle_file_upload(open_id, chat_id, file_key, file_name)
+        result = self.create_proof_template_skill.handle_file_upload(
+            open_id,
+            chat_id,
+            file_key,
+            file_name,
+            message_id=reply_message_id,
+        )
         if result:
             self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
             return result

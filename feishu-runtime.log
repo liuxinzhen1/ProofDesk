@@ -2634,3 +2634,287 @@ RuntimeError: This event loop is already running
 2026-04-09 15:06:59,665 [INFO] processing reaction deleted message_id=om_x100b52414e0958b0c11a3a42ba1aeb7 reaction_id=TJRE2-r1sS4AIvlRqbuEP3QT1ix7kROrv2uuUqiLhLEH5mR0SiG6bvL1tjhUf8Ig
 2026-04-09 15:07:04,386 [INFO] skip duplicate message_id=om_x100b52414efa2c80c34ae7f2cdff743 reason=message_id
 2026-04-09 15:07:04,386 [INFO] skip duplicate message_id=om_x100b52414efa2c80c34ae7f2cdff743 reason=message_id
+2026-04-09 15:07:13,347 [INFO] skip duplicate message_id=om_x100b52414e0958b0c11a3a42ba1aeb7 reason=message_id
+2026-04-09 15:07:13,347 [INFO] skip duplicate message_id=om_x100b52414e0958b0c11a3a42ba1aeb7 reason=message_id
+2026-04-09 15:07:41,135 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 15:07:41,135 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:07:41,386 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:07:54,895 [INFO] processing reaction added message_id=om_x100b52414a4dc828c368b93cd21039a reaction_id=n8JVzinf1QCcFMGCktWAfvvuCgQP2pwvimJmd3Lemb5GK39M9LU5luSTY9X3utz1
+2026-04-09 15:07:54,895 [INFO] processing reaction added message_id=om_x100b52414a4dc828c368b93cd21039a reaction_id=n8JVzinf1QCcFMGCktWAfvvuCgQP2pwvimJmd3Lemb5GK39M9LU5luSTY9X3utz1
+2026-04-09 15:07:54,895 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=结束
+2026-04-09 15:07:55,129 [INFO] reply text to message_id=om_x100b52414a4dc828c368b93cd21039a
+2026-04-09 15:07:58,857 [INFO] processing reaction deleted message_id=om_x100b52414a4dc828c368b93cd21039a reaction_id=n8JVzinf1QCcFMGCktWAfvvuCgQP2pwvimJmd3Lemb5GK39M9LU5luSTY9X3utz1
+2026-04-09 15:07:58,857 [INFO] processing reaction deleted message_id=om_x100b52414a4dc828c368b93cd21039a reaction_id=n8JVzinf1QCcFMGCktWAfvvuCgQP2pwvimJmd3Lemb5GK39M9LU5luSTY9X3utz1
+2026-04-09 15:08:02,413 [INFO] receive card action action=choose_template_proof_type application_id=None session_id=22
+2026-04-09 15:08:02,413 [INFO] handle action=choose_template_proof_type application_id=None session_id=22 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:08:02,428 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:08:08,914 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 15:08:08,914 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:08:09,147 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:08:12,553 [INFO] skip duplicate message_id=om_x100b52414a4dc828c368b93cd21039a reason=message_id
+2026-04-09 15:08:12,553 [INFO] skip duplicate message_id=om_x100b52414a4dc828c368b93cd21039a reason=message_id
+2026-04-09 15:08:29,716 [INFO] receive card action action=choose_template_proof_type application_id=None session_id=23
+2026-04-09 15:08:29,716 [INFO] handle action=choose_template_proof_type application_id=None session_id=23 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:08:29,855 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:08:44,873 [INFO] processing reaction added message_id=om_x100b5241495014b0c2ae8bba1951042 reaction_id=oZxo5yMuLHbAKO7LDUs7hNnwEiQimS3JFqOYGV2FIoqHzhQDCSXd9y5JDtpuR8ti
+2026-04-09 15:08:44,873 [INFO] processing reaction added message_id=om_x100b5241495014b0c2ae8bba1951042 reaction_id=oZxo5yMuLHbAKO7LDUs7hNnwEiQimS3JFqOYGV2FIoqHzhQDCSXd9y5JDtpuR8ti
+2026-04-09 15:08:44,874 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 15:08:44,876 [INFO] reply text to message_id=om_x100b5241495014b0c2ae8bba1951042
+2026-04-09 15:08:48,556 [INFO] processing reaction deleted message_id=om_x100b5241495014b0c2ae8bba1951042 reaction_id=oZxo5yMuLHbAKO7LDUs7hNnwEiQimS3JFqOYGV2FIoqHzhQDCSXd9y5JDtpuR8ti
+2026-04-09 15:08:48,556 [INFO] processing reaction deleted message_id=om_x100b5241495014b0c2ae8bba1951042 reaction_id=oZxo5yMuLHbAKO7LDUs7hNnwEiQimS3JFqOYGV2FIoqHzhQDCSXd9y5JDtpuR8ti
+2026-04-09 15:09:01,529 [INFO] skip duplicate message_id=om_x100b5241495014b0c2ae8bba1951042 reason=message_id
+2026-04-09 15:09:01,529 [INFO] skip duplicate message_id=om_x100b5241495014b0c2ae8bba1951042 reason=message_id
+2026-04-09 15:34:14,106 [INFO] processing reaction added message_id=om_x100b52403cfb38a8c1159887ae9cd07 reaction_id=ORwPE2rW-wLi_llaCxNyP4aM-W--dypdm7jt9jMabznWlJ2FKtQIn9VioQRTe_IC
+2026-04-09 15:34:14,106 [INFO] processing reaction added message_id=om_x100b52403cfb38a8c1159887ae9cd07 reaction_id=ORwPE2rW-wLi_llaCxNyP4aM-W--dypdm7jt9jMabznWlJ2FKtQIn9VioQRTe_IC
+2026-04-09 15:34:14,107 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 15:34:14,123 [INFO] reply text to message_id=om_x100b52403cfb38a8c1159887ae9cd07
+2026-04-09 15:34:17,802 [INFO] processing reaction deleted message_id=om_x100b52403cfb38a8c1159887ae9cd07 reaction_id=ORwPE2rW-wLi_llaCxNyP4aM-W--dypdm7jt9jMabznWlJ2FKtQIn9VioQRTe_IC
+2026-04-09 15:34:17,802 [INFO] processing reaction deleted message_id=om_x100b52403cfb38a8c1159887ae9cd07 reaction_id=ORwPE2rW-wLi_llaCxNyP4aM-W--dypdm7jt9jMabznWlJ2FKtQIn9VioQRTe_IC
+2026-04-09 15:34:43,279 [INFO] processing reaction added message_id=om_x100b52403ac93c88c384e05c95b8c90 reaction_id=8b1w4Vij9W1QAjt-w338fHjqjqUpDGYcHKOSKHCYHwvOGdOsWq2Ko5J-em0Da74u
+2026-04-09 15:34:43,279 [INFO] processing reaction added message_id=om_x100b52403ac93c88c384e05c95b8c90 reaction_id=8b1w4Vij9W1QAjt-w338fHjqjqUpDGYcHKOSKHCYHwvOGdOsWq2Ko5J-em0Da74u
+2026-04-09 15:34:43,279 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=啊啊
+2026-04-09 15:34:43,280 [INFO] reply text to message_id=om_x100b52403ac93c88c384e05c95b8c90
+2026-04-09 15:34:46,614 [INFO] processing reaction deleted message_id=om_x100b52403ac93c88c384e05c95b8c90 reaction_id=8b1w4Vij9W1QAjt-w338fHjqjqUpDGYcHKOSKHCYHwvOGdOsWq2Ko5J-em0Da74u
+2026-04-09 15:34:46,614 [INFO] processing reaction deleted message_id=om_x100b52403ac93c88c384e05c95b8c90 reaction_id=8b1w4Vij9W1QAjt-w338fHjqjqUpDGYcHKOSKHCYHwvOGdOsWq2Ko5J-em0Da74u
+2026-04-09 15:35:15,452 [INFO] processing reaction added message_id=om_x100b52403b3d7cacc34d95ac01daef6 reaction_id=TVJCzbngomJtOTEEpGH07OZPsPYRIGzb06YHqX0-nh8xj6nPKZ34Uq0RWG2Ibg7p
+2026-04-09 15:35:15,452 [INFO] processing reaction added message_id=om_x100b52403b3d7cacc34d95ac01daef6 reaction_id=TVJCzbngomJtOTEEpGH07OZPsPYRIGzb06YHqX0-nh8xj6nPKZ34Uq0RWG2Ibg7p
+2026-04-09 15:35:15,453 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 15:35:15,476 [INFO] reply text to message_id=om_x100b52403b3d7cacc34d95ac01daef6
+2026-04-09 15:35:18,939 [INFO] processing reaction deleted message_id=om_x100b52403b3d7cacc34d95ac01daef6 reaction_id=TVJCzbngomJtOTEEpGH07OZPsPYRIGzb06YHqX0-nh8xj6nPKZ34Uq0RWG2Ibg7p
+2026-04-09 15:35:18,939 [INFO] processing reaction deleted message_id=om_x100b52403b3d7cacc34d95ac01daef6 reaction_id=TVJCzbngomJtOTEEpGH07OZPsPYRIGzb06YHqX0-nh8xj6nPKZ34Uq0RWG2Ibg7p
+2026-04-09 15:45:39,687 [INFO] processing reaction added message_id=om_x100b5240d3e72084c4a6577004f0965 reaction_id=zkuvrg42MVWgN2c2g5vxtz-AchcGU5W61BU-kxAMTY3nxsxSzkj9TXJylavbVHLe
+2026-04-09 15:45:39,687 [INFO] processing reaction added message_id=om_x100b5240d3e72084c4a6577004f0965 reaction_id=zkuvrg42MVWgN2c2g5vxtz-AchcGU5W61BU-kxAMTY3nxsxSzkj9TXJylavbVHLe
+2026-04-09 15:45:39,687 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=啊
+2026-04-09 15:45:39,690 [INFO] reply text to message_id=om_x100b5240d3e72084c4a6577004f0965
+2026-04-09 15:45:43,119 [INFO] processing reaction deleted message_id=om_x100b5240d3e72084c4a6577004f0965 reaction_id=zkuvrg42MVWgN2c2g5vxtz-AchcGU5W61BU-kxAMTY3nxsxSzkj9TXJylavbVHLe
+2026-04-09 15:45:43,119 [INFO] processing reaction deleted message_id=om_x100b5240d3e72084c4a6577004f0965 reaction_id=zkuvrg42MVWgN2c2g5vxtz-AchcGU5W61BU-kxAMTY3nxsxSzkj9TXJylavbVHLe
+2026-04-09 15:50:32,121 [INFO] processing reaction added message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93 reaction_id=bLQvhgWvCCN7kxWDNCL5rcXEXI5ddnQxIucuSNvkQzBx05SWf4tYDZ7_NG5TFoiM
+2026-04-09 15:50:32,121 [INFO] processing reaction added message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93 reaction_id=bLQvhgWvCCN7kxWDNCL5rcXEXI5ddnQxIucuSNvkQzBx05SWf4tYDZ7_NG5TFoiM
+2026-04-09 15:50:32,121 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 15:50:32,124 [INFO] reply text to message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93
+2026-04-09 15:50:35,758 [INFO] processing reaction deleted message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93 reaction_id=bLQvhgWvCCN7kxWDNCL5rcXEXI5ddnQxIucuSNvkQzBx05SWf4tYDZ7_NG5TFoiM
+2026-04-09 15:50:35,758 [INFO] processing reaction deleted message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93 reaction_id=bLQvhgWvCCN7kxWDNCL5rcXEXI5ddnQxIucuSNvkQzBx05SWf4tYDZ7_NG5TFoiM
+2026-04-09 15:58:37,210 [INFO] processing reaction added message_id=om_x100b52418c5038b0c33402302036d70 reaction_id=eUlCruDdO2-uGiR44mqqC6Cnc7mkVs19WMUvnGIxgCc3EEf7otGtbBU6rXoa8H2Y
+2026-04-09 15:58:37,210 [INFO] processing reaction added message_id=om_x100b52418c5038b0c33402302036d70 reaction_id=eUlCruDdO2-uGiR44mqqC6Cnc7mkVs19WMUvnGIxgCc3EEf7otGtbBU6rXoa8H2Y
+2026-04-09 15:58:37,211 [INFO] receive file open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f file_name=实习证明测试副本.docx file_key=file_v3_0010j_443de121-a22e-4822-98b5-c91531282fcg
+2026-04-09 15:58:38,699 [ERROR] handle message receive failed: 飞书文件下载失败: status=404, body=404 page not found
+Traceback (most recent call last):
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 109, in _on_message_receive
+    service.handle_file_message(
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 125, in handle_file_message
+    result = self.create_proof_template_skill.handle_file_upload(open_id, chat_id, file_key, file_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\create_proof_template_skill.py", line 118, in handle_file_upload
+    self.feishu_client.download_file(file_key, str(local_path))
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 87, in download_file
+    raise BizException(f"飞书文件下载失败: status={response.status_code}, body={body}", 500, "FEISHU_FILE_DOWNLOAD_FAILED")
+app.core.exception.BizException: 飞书文件下载失败: status=404, body=404 page not found
+2026-04-09 15:58:38,699 [ERROR] handle message receive failed: 飞书文件下载失败: status=404, body=404 page not found
+Traceback (most recent call last):
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 109, in _on_message_receive
+    service.handle_file_message(
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 125, in handle_file_message
+    result = self.create_proof_template_skill.handle_file_upload(open_id, chat_id, file_key, file_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\create_proof_template_skill.py", line 118, in handle_file_upload
+    self.feishu_client.download_file(file_key, str(local_path))
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 87, in download_file
+    raise BizException(f"飞书文件下载失败: status={response.status_code}, body={body}", 500, "FEISHU_FILE_DOWNLOAD_FAILED")
+app.core.exception.BizException: 飞书文件下载失败: status=404, body=404 page not found
+2026-04-09 15:58:43,127 [INFO] processing reaction deleted message_id=om_x100b52418c5038b0c33402302036d70 reaction_id=eUlCruDdO2-uGiR44mqqC6Cnc7mkVs19WMUvnGIxgCc3EEf7otGtbBU6rXoa8H2Y
+2026-04-09 15:58:43,127 [INFO] processing reaction deleted message_id=om_x100b52418c5038b0c33402302036d70 reaction_id=eUlCruDdO2-uGiR44mqqC6Cnc7mkVs19WMUvnGIxgCc3EEf7otGtbBU6rXoa8H2Y
+2026-04-09 15:58:54,386 [INFO] skip duplicate message_id=om_x100b52418c5038b0c33402302036d70 reason=message_id
+2026-04-09 15:58:54,386 [INFO] skip duplicate message_id=om_x100b52418c5038b0c33402302036d70 reason=message_id
+2026-04-09 16:09:07,800 [INFO] long connection thread started
+2026-04-09 16:09:07,800 [INFO] long connection thread started
+2026-04-09 16:09:07,802 [INFO] starting feishu ws client
+2026-04-09 16:09:07,802 [INFO] starting feishu ws client
+2026-04-09 16:09:21,812 [INFO] processing reaction added message_id=om_x100b5241a420fcacc3d8cef291cecb7 reaction_id=mwkmZThwsRNPJnSlY5HnOWETg-f1NRRnHCSd3u94T0uzUul6ETD-Lx9j2AOe4cYY
+2026-04-09 16:09:21,812 [INFO] processing reaction added message_id=om_x100b5241a420fcacc3d8cef291cecb7 reaction_id=mwkmZThwsRNPJnSlY5HnOWETg-f1NRRnHCSd3u94T0uzUul6ETD-Lx9j2AOe4cYY
+2026-04-09 16:09:21,813 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 16:09:21,825 [INFO] reply text to message_id=om_x100b5241a420fcacc3d8cef291cecb7
+2026-04-09 16:09:25,376 [INFO] processing reaction deleted message_id=om_x100b5241a420fcacc3d8cef291cecb7 reaction_id=mwkmZThwsRNPJnSlY5HnOWETg-f1NRRnHCSd3u94T0uzUul6ETD-Lx9j2AOe4cYY
+2026-04-09 16:09:25,376 [INFO] processing reaction deleted message_id=om_x100b5241a420fcacc3d8cef291cecb7 reaction_id=mwkmZThwsRNPJnSlY5HnOWETg-f1NRRnHCSd3u94T0uzUul6ETD-Lx9j2AOe4cYY
+2026-04-09 16:09:40,735 [INFO] processing reaction added message_id=om_x100b5241a2d214bcc2b90c1f6da94c3 reaction_id=XpRJCCAK0NV4jrkFBgE5jv1bMhwHsf3lgDzPMNI06P6zOplXhrS7eRgcA43pSpHI
+2026-04-09 16:09:40,735 [INFO] processing reaction added message_id=om_x100b5241a2d214bcc2b90c1f6da94c3 reaction_id=XpRJCCAK0NV4jrkFBgE5jv1bMhwHsf3lgDzPMNI06P6zOplXhrS7eRgcA43pSpHI
+2026-04-09 16:09:40,736 [INFO] receive file open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f file_name=实习证明测试副本.docx file_key=file_v3_0010j_f8079764-e401-4c7e-84a9-0d6fc59d647g
+2026-04-09 16:09:42,548 [ERROR] handle message receive failed: 飞书文件下载失败: status=400, body={"code":234008,"msg":"The app is not the resource sender.","error":{"log_id":"20260409160942F86260E6F9ED0FDB8191","troubleshooter":"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260409160942F86260E6F9ED0FDB8191&code=234008&method_id=6936075528891023388"}}
+Traceback (most recent call last):
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 109, in _on_message_receive
+    service.handle_file_message(
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 125, in handle_file_message
+    result = self.create_proof_template_skill.handle_file_upload(open_id, chat_id, file_key, file_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\create_proof_template_skill.py", line 118, in handle_file_upload
+    self.feishu_client.download_file(file_key, str(local_path))
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 88, in download_file
+    response = self._get_im_file_response(file_key)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 141, in _get_im_file_response
+    raise BizException(f"飞书文件下载失败: status={response.status_code}, body={body}", 500, "FEISHU_FILE_DOWNLOAD_FAILED")
+app.core.exception.BizException: 飞书文件下载失败: status=400, body={"code":234008,"msg":"The app is not the resource sender.","error":{"log_id":"20260409160942F86260E6F9ED0FDB8191","troubleshooter":"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260409160942F86260E6F9ED0FDB8191&code=234008&method_id=6936075528891023388"}}
+2026-04-09 16:09:42,548 [ERROR] handle message receive failed: 飞书文件下载失败: status=400, body={"code":234008,"msg":"The app is not the resource sender.","error":{"log_id":"20260409160942F86260E6F9ED0FDB8191","troubleshooter":"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260409160942F86260E6F9ED0FDB8191&code=234008&method_id=6936075528891023388"}}
+Traceback (most recent call last):
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 109, in _on_message_receive
+    service.handle_file_message(
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 125, in handle_file_message
+    result = self.create_proof_template_skill.handle_file_upload(open_id, chat_id, file_key, file_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\create_proof_template_skill.py", line 118, in handle_file_upload
+    self.feishu_client.download_file(file_key, str(local_path))
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 88, in download_file
+    response = self._get_im_file_response(file_key)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 141, in _get_im_file_response
+    raise BizException(f"飞书文件下载失败: status={response.status_code}, body={body}", 500, "FEISHU_FILE_DOWNLOAD_FAILED")
+app.core.exception.BizException: 飞书文件下载失败: status=400, body={"code":234008,"msg":"The app is not the resource sender.","error":{"log_id":"20260409160942F86260E6F9ED0FDB8191","troubleshooter":"排查建议查看(Troubleshooting suggestions): https://open.feishu.cn/search?from=openapi&log_id=20260409160942F86260E6F9ED0FDB8191&code=234008&method_id=6936075528891023388"}}
+2026-04-09 16:09:46,902 [INFO] processing reaction deleted message_id=om_x100b5241a2d214bcc2b90c1f6da94c3 reaction_id=XpRJCCAK0NV4jrkFBgE5jv1bMhwHsf3lgDzPMNI06P6zOplXhrS7eRgcA43pSpHI
+2026-04-09 16:09:46,902 [INFO] processing reaction deleted message_id=om_x100b5241a2d214bcc2b90c1f6da94c3 reaction_id=XpRJCCAK0NV4jrkFBgE5jv1bMhwHsf3lgDzPMNI06P6zOplXhrS7eRgcA43pSpHI
+2026-04-09 16:09:46,904 [INFO] skip duplicate message_id=om_x100b5241a420fcacc3d8cef291cecb7 reason=message_id
+2026-04-09 16:09:46,904 [INFO] skip duplicate message_id=om_x100b5241a420fcacc3d8cef291cecb7 reason=message_id
+2026-04-09 16:09:58,331 [INFO] skip duplicate message_id=om_x100b5241a2d214bcc2b90c1f6da94c3 reason=message_id
+2026-04-09 16:09:58,331 [INFO] skip duplicate message_id=om_x100b5241a2d214bcc2b90c1f6da94c3 reason=message_id
+2026-04-09 16:13:33,569 [INFO] long connection thread started
+2026-04-09 16:13:33,569 [INFO] long connection thread started
+2026-04-09 16:13:33,571 [INFO] starting feishu ws client
+2026-04-09 16:13:33,571 [INFO] starting feishu ws client
+2026-04-09 16:14:05,195 [INFO] processing reaction added message_id=om_x100b5241b26c1898c1408d2a7de43df reaction_id=_cAkBxogMnvFZUa74NHlwLSFHpf-92lCOoEvBkmT3anSbnF32eCP2MQYih5LQJUK
+2026-04-09 16:14:05,195 [INFO] processing reaction added message_id=om_x100b5241b26c1898c1408d2a7de43df reaction_id=_cAkBxogMnvFZUa74NHlwLSFHpf-92lCOoEvBkmT3anSbnF32eCP2MQYih5LQJUK
+2026-04-09 16:14:05,196 [INFO] receive file open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f file_name=实习证明测试副本.docx file_key=file_v3_0010j_897705db-cc28-407a-a3c0-454920917a8g
+2026-04-09 16:14:07,946 [INFO] reply card to message_id=om_x100b5241b26c1898c1408d2a7de43df
+2026-04-09 16:14:11,956 [INFO] processing reaction deleted message_id=om_x100b5241b26c1898c1408d2a7de43df reaction_id=_cAkBxogMnvFZUa74NHlwLSFHpf-92lCOoEvBkmT3anSbnF32eCP2MQYih5LQJUK
+2026-04-09 16:14:11,956 [INFO] processing reaction deleted message_id=om_x100b5241b26c1898c1408d2a7de43df reaction_id=_cAkBxogMnvFZUa74NHlwLSFHpf-92lCOoEvBkmT3anSbnF32eCP2MQYih5LQJUK
+2026-04-09 16:14:22,809 [INFO] skip duplicate message_id=om_x100b5241b26c1898c1408d2a7de43df reason=message_id
+2026-04-09 16:14:22,809 [INFO] skip duplicate message_id=om_x100b5241b26c1898c1408d2a7de43df reason=message_id
+2026-04-09 16:14:45,614 [INFO] processing reaction added message_id=om_x100b5241a420fcacc3d8cef291cecb7 reaction_id=mwkmZThwsRNPJnSlY5HnOWETg-f1NRRnHCSd3u94T0uzUul6ETD-Lx9j2AOe4cYY
+2026-04-09 16:14:45,614 [INFO] processing reaction added message_id=om_x100b5241a420fcacc3d8cef291cecb7 reaction_id=mwkmZThwsRNPJnSlY5HnOWETg-f1NRRnHCSd3u94T0uzUul6ETD-Lx9j2AOe4cYY
+2026-04-09 16:14:45,614 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 16:14:45,616 [INFO] reply text to message_id=om_x100b5241a420fcacc3d8cef291cecb7
+2026-04-09 16:14:49,198 [INFO] processing reaction deleted message_id=om_x100b5241a420fcacc3d8cef291cecb7 reaction_id=mwkmZThwsRNPJnSlY5HnOWETg-f1NRRnHCSd3u94T0uzUul6ETD-Lx9j2AOe4cYY
+2026-04-09 16:14:49,198 [INFO] processing reaction deleted message_id=om_x100b5241a420fcacc3d8cef291cecb7 reaction_id=mwkmZThwsRNPJnSlY5HnOWETg-f1NRRnHCSd3u94T0uzUul6ETD-Lx9j2AOe4cYY
+2026-04-09 16:17:52,404 [INFO] processing reaction added message_id=om_x100b5242441b94b8c2d18934eb2f8ec reaction_id=VPnvMsYT2hUBvgOjOdtbtHSnWOkP7pMO6Xk6H9EMJZufESda-j0bNEabKE_8b6M5
+2026-04-09 16:17:52,404 [INFO] processing reaction added message_id=om_x100b5242441b94b8c2d18934eb2f8ec reaction_id=VPnvMsYT2hUBvgOjOdtbtHSnWOkP7pMO6Xk6H9EMJZufESda-j0bNEabKE_8b6M5
+2026-04-09 16:17:52,405 [INFO] receive file open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f file_name=实习证明测试副本.docx file_key=file_v3_0010j_64444370-5849-469f-a9ef-264b4de3190g
+2026-04-09 16:17:52,423 [INFO] reply text to message_id=om_x100b5242441b94b8c2d18934eb2f8ec
+2026-04-09 16:17:56,137 [INFO] processing reaction deleted message_id=om_x100b5242441b94b8c2d18934eb2f8ec reaction_id=VPnvMsYT2hUBvgOjOdtbtHSnWOkP7pMO6Xk6H9EMJZufESda-j0bNEabKE_8b6M5
+2026-04-09 16:17:56,137 [INFO] processing reaction deleted message_id=om_x100b5242441b94b8c2d18934eb2f8ec reaction_id=VPnvMsYT2hUBvgOjOdtbtHSnWOkP7pMO6Xk6H9EMJZufESda-j0bNEabKE_8b6M5
+2026-04-09 16:18:02,020 [INFO] receive card action action=cancel_create_proof_template application_id=None session_id=23
+2026-04-09 16:18:02,020 [INFO] handle action=cancel_create_proof_template application_id=None session_id=23 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:18:02,279 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:18:09,639 [INFO] skip duplicate message_id=om_x100b5242441b94b8c2d18934eb2f8ec reason=message_id
+2026-04-09 16:18:09,639 [INFO] skip duplicate message_id=om_x100b5242441b94b8c2d18934eb2f8ec reason=message_id
+2026-04-09 16:18:17,095 [INFO] processing reaction added message_id=om_x100b524242acfc84c337d778de0e78d reaction_id=tlwxB5weszVSDDw7orbwvPA53Mvb7b6hNx2UoSqRX7C_oOCP07vSlGp4VrEoqfbQ
+2026-04-09 16:18:17,095 [INFO] processing reaction added message_id=om_x100b524242acfc84c337d778de0e78d reaction_id=tlwxB5weszVSDDw7orbwvPA53Mvb7b6hNx2UoSqRX7C_oOCP07vSlGp4VrEoqfbQ
+2026-04-09 16:18:17,095 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好啊
+2026-04-09 16:18:17,104 [INFO] capability intent=unknown confidence=low
+2026-04-09 16:18:17,104 [INFO] reply card to message_id=om_x100b524242acfc84c337d778de0e78d
+2026-04-09 16:18:20,732 [INFO] processing reaction deleted message_id=om_x100b524242acfc84c337d778de0e78d reaction_id=tlwxB5weszVSDDw7orbwvPA53Mvb7b6hNx2UoSqRX7C_oOCP07vSlGp4VrEoqfbQ
+2026-04-09 16:18:20,732 [INFO] processing reaction deleted message_id=om_x100b524242acfc84c337d778de0e78d reaction_id=tlwxB5weszVSDDw7orbwvPA53Mvb7b6hNx2UoSqRX7C_oOCP07vSlGp4VrEoqfbQ
+2026-04-09 16:18:21,652 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 16:18:21,652 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:18:21,906 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:18:35,339 [INFO] skip duplicate message_id=om_x100b524242acfc84c337d778de0e78d reason=message_id
+2026-04-09 16:18:35,339 [INFO] skip duplicate message_id=om_x100b524242acfc84c337d778de0e78d reason=message_id
+2026-04-09 16:18:43,444 [INFO] receive card action action=choose_template_proof_type application_id=None session_id=24
+2026-04-09 16:18:43,444 [INFO] handle action=choose_template_proof_type application_id=None session_id=24 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:18:43,667 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:19:08,515 [INFO] processing reaction added message_id=om_x100b5242415524e8c2e284f6618dcff reaction_id=ZUMYuLixKBosEjKKQdv5jm-0B61tyF0xmJHvctLsS22fOHVjZihg_VIDSnX_atMc
+2026-04-09 16:19:08,515 [INFO] processing reaction added message_id=om_x100b5242415524e8c2e284f6618dcff reaction_id=ZUMYuLixKBosEjKKQdv5jm-0B61tyF0xmJHvctLsS22fOHVjZihg_VIDSnX_atMc
+2026-04-09 16:19:08,516 [INFO] receive file open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f file_name=实习证明测试副本.docx file_key=file_v3_0010j_04db74df-4985-4876-a8bd-3280aaad849g
+2026-04-09 16:19:11,560 [INFO] reply card to message_id=om_x100b5242415524e8c2e284f6618dcff
+2026-04-09 16:19:15,664 [INFO] processing reaction deleted message_id=om_x100b5242415524e8c2e284f6618dcff reaction_id=ZUMYuLixKBosEjKKQdv5jm-0B61tyF0xmJHvctLsS22fOHVjZihg_VIDSnX_atMc
+2026-04-09 16:19:15,664 [INFO] processing reaction deleted message_id=om_x100b5242415524e8c2e284f6618dcff reaction_id=ZUMYuLixKBosEjKKQdv5jm-0B61tyF0xmJHvctLsS22fOHVjZihg_VIDSnX_atMc
+2026-04-09 16:19:26,498 [INFO] skip duplicate message_id=om_x100b5242415524e8c2e284f6618dcff reason=message_id
+2026-04-09 16:19:26,498 [INFO] skip duplicate message_id=om_x100b5242415524e8c2e284f6618dcff reason=message_id
+2026-04-09 16:19:41,548 [INFO] long connection thread started
+2026-04-09 16:19:41,548 [INFO] long connection thread started
+2026-04-09 16:19:41,550 [INFO] starting feishu ws client
+2026-04-09 16:19:41,550 [INFO] starting feishu ws client
+2026-04-09 16:19:48,485 [INFO] receive card action action=cancel_create_proof_template application_id=None session_id=24
+2026-04-09 16:19:48,486 [INFO] handle action=cancel_create_proof_template application_id=None session_id=24 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:19:48,790 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:19:57,275 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 16:19:57,275 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:19:57,478 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:20:12,243 [INFO] receive card action action=choose_template_proof_type application_id=None session_id=25
+2026-04-09 16:20:12,243 [INFO] handle action=choose_template_proof_type application_id=None session_id=25 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:20:12,384 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:20:27,583 [INFO] processing reaction added message_id=om_x100b52425a45f0bcc3148719a12ee31 reaction_id=Fd6vSVXWX6vPoIeI1xLgplAZv1Cwj4b74oOsiwc4hHWVI6rsK_s7BAgPvUq34euz
+2026-04-09 16:20:27,583 [INFO] processing reaction added message_id=om_x100b52425a45f0bcc3148719a12ee31 reaction_id=Fd6vSVXWX6vPoIeI1xLgplAZv1Cwj4b74oOsiwc4hHWVI6rsK_s7BAgPvUq34euz
+2026-04-09 16:20:27,583 [INFO] receive file open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f file_name=实习证明测试副本.docx file_key=file_v3_0010j_d18ddfb9-a07e-4e54-b653-5990ea14fa8g
+2026-04-09 16:20:30,528 [INFO] reply card to message_id=om_x100b52425a45f0bcc3148719a12ee31
+2026-04-09 16:20:34,217 [INFO] processing reaction deleted message_id=om_x100b52425a45f0bcc3148719a12ee31 reaction_id=Fd6vSVXWX6vPoIeI1xLgplAZv1Cwj4b74oOsiwc4hHWVI6rsK_s7BAgPvUq34euz
+2026-04-09 16:20:34,217 [INFO] processing reaction deleted message_id=om_x100b52425a45f0bcc3148719a12ee31 reaction_id=Fd6vSVXWX6vPoIeI1xLgplAZv1Cwj4b74oOsiwc4hHWVI6rsK_s7BAgPvUq34euz
+2026-04-09 16:20:44,227 [INFO] skip duplicate message_id=om_x100b52425a45f0bcc3148719a12ee31 reason=message_id
+2026-04-09 16:20:44,227 [INFO] skip duplicate message_id=om_x100b52425a45f0bcc3148719a12ee31 reason=message_id
+2026-04-09 16:53:30,214 [INFO] long connection thread started
+2026-04-09 16:53:30,214 [INFO] long connection thread started
+2026-04-09 16:53:30,217 [INFO] starting feishu ws client
+2026-04-09 16:53:30,217 [INFO] starting feishu ws client
+2026-04-09 16:53:58,319 [INFO] receive card action action=cancel_create_proof_template application_id=None session_id=25
+2026-04-09 16:53:58,319 [INFO] handle action=cancel_create_proof_template application_id=None session_id=25 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:53:58,343 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:54:09,614 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 16:54:09,615 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:54:09,811 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:54:54,766 [INFO] receive card action action=choose_template_proof_type application_id=None session_id=26
+2026-04-09 16:54:54,767 [INFO] handle action=choose_template_proof_type application_id=None session_id=26 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:54:55,034 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 16:55:13,870 [INFO] processing reaction added message_id=om_x100b5242d8202914c2c100c49aeba17 reaction_id=RPRhuGrd5dx-D5Zw-zTNScrbHGWMCi9MfxH7nf9muHqLEDW2_XUs0asO1doVetXE
+2026-04-09 16:55:13,870 [INFO] processing reaction added message_id=om_x100b5242d8202914c2c100c49aeba17 reaction_id=RPRhuGrd5dx-D5Zw-zTNScrbHGWMCi9MfxH7nf9muHqLEDW2_XUs0asO1doVetXE
+2026-04-09 16:55:13,871 [INFO] receive file open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f file_name=实习证明测试副本.docx file_key=file_v3_0010j_cc040259-1bba-4ad4-a9eb-21025c0e160g
+2026-04-09 16:55:16,813 [INFO] reply card to message_id=om_x100b5242d8202914c2c100c49aeba17
+2026-04-09 16:55:21,025 [INFO] processing reaction deleted message_id=om_x100b5242d8202914c2c100c49aeba17 reaction_id=RPRhuGrd5dx-D5Zw-zTNScrbHGWMCi9MfxH7nf9muHqLEDW2_XUs0asO1doVetXE
+2026-04-09 16:55:21,025 [INFO] processing reaction deleted message_id=om_x100b5242d8202914c2c100c49aeba17 reaction_id=RPRhuGrd5dx-D5Zw-zTNScrbHGWMCi9MfxH7nf9muHqLEDW2_XUs0asO1doVetXE
+2026-04-09 16:55:30,821 [INFO] skip duplicate message_id=om_x100b5242d8202914c2c100c49aeba17 reason=message_id
+2026-04-09 16:55:30,821 [INFO] skip duplicate message_id=om_x100b5242d8202914c2c100c49aeba17 reason=message_id
+2026-04-09 16:59:37,851 [INFO] long connection thread started
+2026-04-09 16:59:37,851 [INFO] long connection thread started
+2026-04-09 16:59:37,854 [INFO] starting feishu ws client
+2026-04-09 16:59:37,854 [INFO] starting feishu ws client
+2026-04-09 17:08:13,920 [INFO] receive card action action=cancel_create_proof_template application_id=None session_id=26
+2026-04-09 17:08:13,920 [INFO] handle action=cancel_create_proof_template application_id=None session_id=26 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:08:14,130 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:08:23,592 [INFO] processing reaction added message_id=om_x100b5242868090e8c220648969e4612 reaction_id=hh72YH8F6IaQpo7eABnNx8OOP0PAbYOhLpggTnatoVuurdgATo5_1Qjof6Tzl7o7
+2026-04-09 17:08:23,592 [INFO] processing reaction added message_id=om_x100b5242868090e8c220648969e4612 reaction_id=hh72YH8F6IaQpo7eABnNx8OOP0PAbYOhLpggTnatoVuurdgATo5_1Qjof6Tzl7o7
+2026-04-09 17:08:23,592 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 17:08:23,600 [INFO] capability intent=unknown confidence=low
+2026-04-09 17:08:23,600 [INFO] reply card to message_id=om_x100b5242868090e8c220648969e4612
+2026-04-09 17:08:27,677 [INFO] processing reaction deleted message_id=om_x100b5242868090e8c220648969e4612 reaction_id=hh72YH8F6IaQpo7eABnNx8OOP0PAbYOhLpggTnatoVuurdgATo5_1Qjof6Tzl7o7
+2026-04-09 17:08:27,677 [INFO] processing reaction deleted message_id=om_x100b5242868090e8c220648969e4612 reaction_id=hh72YH8F6IaQpo7eABnNx8OOP0PAbYOhLpggTnatoVuurdgATo5_1Qjof6Tzl7o7
+2026-04-09 17:08:27,738 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 17:08:27,738 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:08:27,912 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:08:41,327 [INFO] processing reaction added message_id=om_x100b524287aca514c221fd5fd5ae184 reaction_id=lvjIYuylQRR8PGvfzqfmSH6j7GUV0yuEAS8X1cWT3xllGeFzVWVKPh0dgb4va3br
+2026-04-09 17:08:41,327 [INFO] processing reaction added message_id=om_x100b524287aca514c221fd5fd5ae184 reaction_id=lvjIYuylQRR8PGvfzqfmSH6j7GUV0yuEAS8X1cWT3xllGeFzVWVKPh0dgb4va3br
+2026-04-09 17:08:41,328 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职的证明材料
+2026-04-09 17:08:44,703 [INFO] reply card to message_id=om_x100b524287aca514c221fd5fd5ae184
+2026-04-09 17:08:49,004 [INFO] processing reaction deleted message_id=om_x100b524287aca514c221fd5fd5ae184 reaction_id=lvjIYuylQRR8PGvfzqfmSH6j7GUV0yuEAS8X1cWT3xllGeFzVWVKPh0dgb4va3br
+2026-04-09 17:08:49,004 [INFO] processing reaction deleted message_id=om_x100b524287aca514c221fd5fd5ae184 reaction_id=lvjIYuylQRR8PGvfzqfmSH6j7GUV0yuEAS8X1cWT3xllGeFzVWVKPh0dgb4va3br
+2026-04-09 17:08:49,007 [INFO] skip duplicate message_id=om_x100b5242868090e8c220648969e4612 reason=message_id
+2026-04-09 17:08:49,007 [INFO] skip duplicate message_id=om_x100b5242868090e8c220648969e4612 reason=message_id
+2026-04-09 17:08:55,873 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=27
+2026-04-09 17:08:55,873 [INFO] handle action=confirm_create_proof_type application_id=None session_id=27 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:08:56,207 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:08:58,900 [INFO] skip duplicate message_id=om_x100b524287aca514c221fd5fd5ae184 reason=message_id
+2026-04-09 17:08:58,900 [INFO] skip duplicate message_id=om_x100b524287aca514c221fd5fd5ae184 reason=message_id
+2026-04-09 17:09:04,011 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 17:09:04,011 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:09:04,221 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:09:12,540 [INFO] receive card action action=choose_template_proof_type application_id=None session_id=28
+2026-04-09 17:09:12,540 [INFO] handle action=choose_template_proof_type application_id=None session_id=28 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:09:12,652 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:09:19,893 [INFO] receive card action action=choose_template_proof_type application_id=None session_id=28
+2026-04-09 17:09:19,893 [INFO] handle action=choose_template_proof_type application_id=None session_id=28 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:09:20,089 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:09:36,787 [INFO] processing reaction added message_id=om_x100b52428212ccacc2b32d119be0143 reaction_id=BbLYTHxAlxEPmlK0TTuVXeBIXkQZzwt34dUKozuTovde4vBfTGsNGPgzH6Yjtmvu
+2026-04-09 17:09:36,787 [INFO] processing reaction added message_id=om_x100b52428212ccacc2b32d119be0143 reaction_id=BbLYTHxAlxEPmlK0TTuVXeBIXkQZzwt34dUKozuTovde4vBfTGsNGPgzH6Yjtmvu
+2026-04-09 17:09:36,787 [INFO] receive file open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f file_name=实习证明测试副本.docx file_key=file_v3_0010j_dc7517af-c59f-4dc3-86d8-e1f645f3bf7g
+2026-04-09 17:09:39,296 [INFO] reply card to message_id=om_x100b52428212ccacc2b32d119be0143
+2026-04-09 17:09:43,247 [INFO] processing reaction deleted message_id=om_x100b52428212ccacc2b32d119be0143 reaction_id=BbLYTHxAlxEPmlK0TTuVXeBIXkQZzwt34dUKozuTovde4vBfTGsNGPgzH6Yjtmvu
+2026-04-09 17:09:43,247 [INFO] processing reaction deleted message_id=om_x100b52428212ccacc2b32d119be0143 reaction_id=BbLYTHxAlxEPmlK0TTuVXeBIXkQZzwt34dUKozuTovde4vBfTGsNGPgzH6Yjtmvu
+2026-04-09 17:09:48,438 [INFO] receive card action action=confirm_create_proof_template application_id=None session_id=28
+2026-04-09 17:09:48,439 [INFO] handle action=confirm_create_proof_template application_id=None session_id=28 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:09:48,910 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 17:09:54,533 [INFO] skip duplicate message_id=om_x100b52428212ccacc2b32d119be0143 reason=message_id
+2026-04-09 17:09:54,533 [INFO] skip duplicate message_id=om_x100b52428212ccacc2b32d119be0143 reason=message_id

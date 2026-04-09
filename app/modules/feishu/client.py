@@ -1,6 +1,8 @@
-﻿import json
+import json
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import unquote
 
 import httpx
 
@@ -74,21 +76,20 @@ class FeishuClient:
             data = {"file_name": Path(file_path).name, "file_type": file_type}
             return self._request("POST", "/open-apis/im/v1/files", data=data, files=files)
 
-    def get_file_detail(self, file_key: str) -> dict:
-        return self._request("GET", f"/open-apis/im/v1/files/{file_key}")
+    def get_file_detail(self, file_key: str, message_id: str | None = None) -> dict:
+        response = self._get_file_response(file_key, message_id=message_id)
+        return {
+            "file_name": self._parse_downloaded_file_name(response) or "",
+            "content_type": response.headers.get("content-type", ""),
+            "content_length": response.headers.get("content-length", ""),
+        }
 
-    def download_file(self, file_key: str, target_path: str) -> Path:
-        headers = {"Authorization": f"Bearer {self.get_tenant_access_token()}"}
-        url = f"{settings.feishu_api_base}/open-apis/im/v1/files/{file_key}/download"
-        with httpx.Client(timeout=60.0) as client:
-            response = client.get(url, headers=headers)
-            if response.status_code >= 400:
-                body = response.text
-                raise BizException(f"飞书文件下载失败: status={response.status_code}, body={body}", 500, "FEISHU_FILE_DOWNLOAD_FAILED")
-            path = Path(target_path)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(response.content)
-            return path
+    def download_file(self, file_key: str, target_path: str, message_id: str | None = None) -> Path:
+        response = self._get_file_response(file_key, message_id=message_id)
+        path = Path(target_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(response.content)
+        return path
 
     def get_tenant_access_token(self) -> str:
         if settings.feishu_tenant_access_token:
@@ -129,3 +130,31 @@ class FeishuClient:
             if result.get("code") not in (0, None):
                 raise BizException(f"飞书接口调用失败: {result.get('msg')}, body={result}", 500, "FEISHU_API_ERROR")
             return result.get("data", result)
+
+    def _get_file_response(self, file_key: str, message_id: str | None = None) -> httpx.Response:
+        headers = {"Authorization": f"Bearer {self.get_tenant_access_token()}"}
+        if message_id:
+            url = f"{settings.feishu_api_base}/open-apis/im/v1/messages/{message_id}/resources/{file_key}"
+            params = {"type": "file"}
+        else:
+            url = f"{settings.feishu_api_base}/open-apis/im/v1/files/{file_key}"
+            params = None
+        with httpx.Client(timeout=60.0) as client:
+            response = client.get(url, headers=headers, params=params)
+            if response.status_code >= 400:
+                body = response.text
+                raise BizException(f"飞书文件下载失败: status={response.status_code}, body={body}", 500, "FEISHU_FILE_DOWNLOAD_FAILED")
+            return response
+
+    @staticmethod
+    def _parse_downloaded_file_name(response: httpx.Response) -> str | None:
+        content_disposition = response.headers.get("content-disposition", "")
+        if not content_disposition:
+            return None
+        utf8_match = re.search(r"filename\\*=UTF-8''([^;]+)", content_disposition, flags=re.IGNORECASE)
+        if utf8_match:
+            return Path(unquote(utf8_match.group(1))).name
+        plain_match = re.search(r'filename="?([^";]+)"?', content_disposition, flags=re.IGNORECASE)
+        if plain_match:
+            return plain_match.group(1)
+        return None

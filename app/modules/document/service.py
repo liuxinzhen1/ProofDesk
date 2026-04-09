@@ -1,4 +1,5 @@
-﻿import re
+import html
+import re
 import zipfile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED
@@ -20,7 +21,8 @@ class DocumentService:
             for item in zf.infolist():
                 if item.filename.endswith(".xml") and item.filename.startswith(SUPPORTED_XML_PREFIXES):
                     content = zf.read(item.filename).decode("utf-8")
-                    placeholders.update(PLACEHOLDER_PATTERN.findall(content))
+                    visible_text = self._xml_to_visible_text(content)
+                    placeholders.update(PLACEHOLDER_PATTERN.findall(visible_text))
         return sorted(placeholders)
 
     def preview_template_text(self, template_path: Path, max_length: int = 600) -> str:
@@ -30,10 +32,7 @@ class DocumentService:
             except KeyError:
                 return "无法读取模板正文"
 
-        text = re.sub(r"</w:p>", "\n", raw_xml)
-        text = re.sub(r"<w:br[^>]*/>", "\n", text)
-        text = re.sub(r"<[^>]+>", "", text)
-        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        text = self._xml_to_visible_text(raw_xml)
         if not text:
             return "模板正文为空"
         if len(text) > max_length:
@@ -79,3 +78,11 @@ class DocumentService:
         with zipfile.ZipFile(zip_path, "w", ZIP_DEFLATED) as zf:
             for file in files:
                 zf.write(file, arcname=file.name)
+
+    def _xml_to_visible_text(self, raw_xml: str) -> str:
+        text = re.sub(r"</w:p>", "\n", raw_xml)
+        text = re.sub(r"<w:br[^>]*/>", "\n", text)
+        text = re.sub(r"<[^>]+>", "", text)
+        text = html.unescape(text)
+        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        return text
