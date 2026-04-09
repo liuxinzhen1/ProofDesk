@@ -19,6 +19,7 @@ class CreateProofTemplateSkill:
     WAITING_PROOF_TYPE = "WAITING_PROOF_TYPE"
     WAITING_FILE_UPLOAD = "WAITING_FILE_UPLOAD"
     WAITING_CONFIRM = "WAITING_CONFIRM"
+    EXIT_KEYWORDS = {"退出", "结束"}
 
     def __init__(
         self,
@@ -37,6 +38,10 @@ class CreateProofTemplateSkill:
         session = self.session_repository.get_active(open_id, chat_id)
         if not session or session.skill_name != self.SKILL_NAME:
             return None
+
+        if (message or "").strip() in self.EXIT_KEYWORDS:
+            self.session_repository.finish(session)
+            return {"reply_type": "text", "content": "已退出创建证明模板流程。"}
 
         if session.status == self.WAITING_FILE_UPLOAD:
             return {"reply_type": "text", "content": "请上传模板文件（仅支持 .docx）。"}

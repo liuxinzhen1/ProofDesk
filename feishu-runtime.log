@@ -2602,3 +2602,35 @@ RuntimeError: This event loop is already running
 2026-04-09 15:01:53,290 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
 2026-04-09 15:02:00,643 [INFO] skip duplicate message_id=om_x100b5240a3801c80c36cbf3edf7c44f reason=message_id
 2026-04-09 15:02:00,643 [INFO] skip duplicate message_id=om_x100b5240a3801c80c36cbf3edf7c44f reason=message_id
+2026-04-09 15:05:50,172 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 15:05:50,172 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:05:50,330 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:05:53,229 [INFO] skip duplicate message_id=om_x100b5240a67ea8b4c37bcb6a6b8c66f reason=message_id
+2026-04-09 15:05:53,229 [INFO] skip duplicate message_id=om_x100b5240a67ea8b4c37bcb6a6b8c66f reason=message_id
+2026-04-09 15:06:00,213 [INFO] processing reaction added message_id=om_x100b5240b39ed4b8c3187c3f4a7d390 reaction_id=Ewv4EEZTKrM5ly_ATu6aSsLo4LIee7xoumFyTtHrctg49mL5rI0b-FMNJi3e8_EC
+2026-04-09 15:06:00,213 [INFO] processing reaction added message_id=om_x100b5240b39ed4b8c3187c3f4a7d390 reaction_id=Ewv4EEZTKrM5ly_ATu6aSsLo4LIee7xoumFyTtHrctg49mL5rI0b-FMNJi3e8_EC
+2026-04-09 15:06:00,213 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=结束
+2026-04-09 15:06:06,973 [INFO] reply text to message_id=om_x100b5240b39ed4b8c3187c3f4a7d390
+2026-04-09 15:06:10,615 [INFO] processing reaction deleted message_id=om_x100b5240b39ed4b8c3187c3f4a7d390 reaction_id=Ewv4EEZTKrM5ly_ATu6aSsLo4LIee7xoumFyTtHrctg49mL5rI0b-FMNJi3e8_EC
+2026-04-09 15:06:10,615 [INFO] processing reaction deleted message_id=om_x100b5240b39ed4b8c3187c3f4a7d390 reaction_id=Ewv4EEZTKrM5ly_ATu6aSsLo4LIee7xoumFyTtHrctg49mL5rI0b-FMNJi3e8_EC
+2026-04-09 15:06:17,445 [INFO] skip duplicate message_id=om_x100b5240b39ed4b8c3187c3f4a7d390 reason=message_id
+2026-04-09 15:06:17,445 [INFO] skip duplicate message_id=om_x100b5240b39ed4b8c3187c3f4a7d390 reason=message_id
+2026-04-09 15:06:35,839 [INFO] long connection thread started
+2026-04-09 15:06:35,839 [INFO] long connection thread started
+2026-04-09 15:06:35,842 [INFO] starting feishu ws client
+2026-04-09 15:06:35,842 [INFO] starting feishu ws client
+2026-04-09 15:06:46,969 [INFO] processing reaction added message_id=om_x100b52414efa2c80c34ae7f2cdff743 reaction_id=9EvOZWnh931erFu23YxdEKv-XFWSMV3_kQFQ8KfQMTssMpk_O6fN2Q8p10OexYuF
+2026-04-09 15:06:46,969 [INFO] processing reaction added message_id=om_x100b52414efa2c80c34ae7f2cdff743 reaction_id=9EvOZWnh931erFu23YxdEKv-XFWSMV3_kQFQ8KfQMTssMpk_O6fN2Q8p10OexYuF
+2026-04-09 15:06:46,970 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=结束
+2026-04-09 15:06:47,226 [INFO] reply text to message_id=om_x100b52414efa2c80c34ae7f2cdff743
+2026-04-09 15:06:51,383 [INFO] processing reaction deleted message_id=om_x100b52414efa2c80c34ae7f2cdff743 reaction_id=9EvOZWnh931erFu23YxdEKv-XFWSMV3_kQFQ8KfQMTssMpk_O6fN2Q8p10OexYuF
+2026-04-09 15:06:51,383 [INFO] processing reaction deleted message_id=om_x100b52414efa2c80c34ae7f2cdff743 reaction_id=9EvOZWnh931erFu23YxdEKv-XFWSMV3_kQFQ8KfQMTssMpk_O6fN2Q8p10OexYuF
+2026-04-09 15:06:55,574 [INFO] processing reaction added message_id=om_x100b52414e0958b0c11a3a42ba1aeb7 reaction_id=TJRE2-r1sS4AIvlRqbuEP3QT1ix7kROrv2uuUqiLhLEH5mR0SiG6bvL1tjhUf8Ig
+2026-04-09 15:06:55,574 [INFO] processing reaction added message_id=om_x100b52414e0958b0c11a3a42ba1aeb7 reaction_id=TJRE2-r1sS4AIvlRqbuEP3QT1ix7kROrv2uuUqiLhLEH5mR0SiG6bvL1tjhUf8Ig
+2026-04-09 15:06:55,574 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 15:06:55,581 [INFO] capability intent=unknown confidence=low
+2026-04-09 15:06:55,581 [INFO] reply card to message_id=om_x100b52414e0958b0c11a3a42ba1aeb7
+2026-04-09 15:06:59,665 [INFO] processing reaction deleted message_id=om_x100b52414e0958b0c11a3a42ba1aeb7 reaction_id=TJRE2-r1sS4AIvlRqbuEP3QT1ix7kROrv2uuUqiLhLEH5mR0SiG6bvL1tjhUf8Ig
+2026-04-09 15:06:59,665 [INFO] processing reaction deleted message_id=om_x100b52414e0958b0c11a3a42ba1aeb7 reaction_id=TJRE2-r1sS4AIvlRqbuEP3QT1ix7kROrv2uuUqiLhLEH5mR0SiG6bvL1tjhUf8Ig
+2026-04-09 15:07:04,386 [INFO] skip duplicate message_id=om_x100b52414efa2c80c34ae7f2cdff743 reason=message_id
+2026-04-09 15:07:04,386 [INFO] skip duplicate message_id=om_x100b52414efa2c80c34ae7f2cdff743 reason=message_id

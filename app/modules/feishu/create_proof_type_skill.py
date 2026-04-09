@@ -11,6 +11,7 @@ from app.modules.skill_runtime.loader import RuntimeSkillLoader
 
 class CreateProofTypeSkill:
     SKILL_NAME = "create-proof-type"
+    EXIT_KEYWORDS = {"退出", "结束"}
 
     def __init__(self, db: Session, proof_type_service: ProofTypeService, ai_service: AIService):
         self.db = db
@@ -35,6 +36,13 @@ class CreateProofTypeSkill:
         session = self.session_repository.get_active(open_id, chat_id)
         if not session or session.skill_name != self.SKILL_NAME:
             return None
+
+        if (message or "").strip() in self.EXIT_KEYWORDS:
+            self.session_repository.finish(session)
+            return {
+                "reply_type": "text",
+                "content": "已退出创建证明类型流程。",
+            }
 
         if session.status == self.waiting_name_status:
             context = self.session_repository.load_context(session)
