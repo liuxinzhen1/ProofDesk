@@ -74,6 +74,22 @@ class FeishuClient:
             data = {"file_name": Path(file_path).name, "file_type": file_type}
             return self._request("POST", "/open-apis/im/v1/files", data=data, files=files)
 
+    def get_file_detail(self, file_key: str) -> dict:
+        return self._request("GET", f"/open-apis/im/v1/files/{file_key}")
+
+    def download_file(self, file_key: str, target_path: str) -> Path:
+        headers = {"Authorization": f"Bearer {self.get_tenant_access_token()}"}
+        url = f"{settings.feishu_api_base}/open-apis/im/v1/files/{file_key}/download"
+        with httpx.Client(timeout=60.0) as client:
+            response = client.get(url, headers=headers)
+            if response.status_code >= 400:
+                body = response.text
+                raise BizException(f"飞书文件下载失败: status={response.status_code}, body={body}", 500, "FEISHU_FILE_DOWNLOAD_FAILED")
+            path = Path(target_path)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(response.content)
+            return path
+
     def get_tenant_access_token(self) -> str:
         if settings.feishu_tenant_access_token:
             return settings.feishu_tenant_access_token

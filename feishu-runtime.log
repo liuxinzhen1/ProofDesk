@@ -2261,3 +2261,344 @@ sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed
 2026-04-02 18:39:35,460 [INFO] reply card to message_id=om_x100b53d7ce06f8a0c43b65fcade0d68
 2026-04-02 18:39:39,983 [INFO] processing reaction deleted message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
 2026-04-02 18:39:39,983 [INFO] processing reaction deleted message_id=om_x100b53d7ce06f8a0c43b65fcade0d68 reaction_id=f2JtIls6JgrESyPw4NmaMlCD3fr6XNYJQ5o5qzuKuZ6VB4Alp2S7aNV0RylcWDPz
+2026-04-09 14:29:45,696 [INFO] long connection thread started
+2026-04-09 14:29:45,696 [INFO] long connection thread started
+2026-04-09 14:29:56,192 [INFO] starting feishu ws client
+2026-04-09 14:29:56,192 [INFO] starting feishu ws client
+2026-04-09 14:30:10,335 [INFO] processing reaction added message_id=om_x100b52403b3d7cacc34d95ac01daef6 reaction_id=TVJCzbngomJtOTEEpGH07OZPsPYRIGzb06YHqX0-nh8xj6nPKZ34Uq0RWG2Ibg7p
+2026-04-09 14:30:10,335 [INFO] processing reaction added message_id=om_x100b52403b3d7cacc34d95ac01daef6 reaction_id=TVJCzbngomJtOTEEpGH07OZPsPYRIGzb06YHqX0-nh8xj6nPKZ34Uq0RWG2Ibg7p
+2026-04-09 14:30:10,335 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 14:30:10,355 [INFO] capability intent=unknown confidence=low
+2026-04-09 14:30:10,355 [INFO] reply card to message_id=om_x100b52403b3d7cacc34d95ac01daef6
+2026-04-09 14:30:15,185 [INFO] processing reaction deleted message_id=om_x100b52403b3d7cacc34d95ac01daef6 reaction_id=TVJCzbngomJtOTEEpGH07OZPsPYRIGzb06YHqX0-nh8xj6nPKZ34Uq0RWG2Ibg7p
+2026-04-09 14:30:15,185 [INFO] processing reaction deleted message_id=om_x100b52403b3d7cacc34d95ac01daef6 reaction_id=TVJCzbngomJtOTEEpGH07OZPsPYRIGzb06YHqX0-nh8xj6nPKZ34Uq0RWG2Ibg7p
+2026-04-09 14:30:17,834 [INFO] processing reaction added message_id=om_x100b524039d060bcc38d3c9ede74938 reaction_id=Fi8gvTUgMU8fxO2nUhp9lkT-U7bbCWS4pwsSX09EaE3WicOsJHgi9UNZZ4FzqUV7
+2026-04-09 14:30:17,834 [INFO] processing reaction added message_id=om_x100b524039d060bcc38d3c9ede74938 reaction_id=Fi8gvTUgMU8fxO2nUhp9lkT-U7bbCWS4pwsSX09EaE3WicOsJHgi9UNZZ4FzqUV7
+2026-04-09 14:30:17,834 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好‘
+2026-04-09 14:30:17,846 [INFO] capability intent=unknown confidence=low
+2026-04-09 14:30:17,846 [INFO] reply card to message_id=om_x100b524039d060bcc38d3c9ede74938
+2026-04-09 14:30:22,946 [INFO] processing reaction deleted message_id=om_x100b524039d060bcc38d3c9ede74938 reaction_id=Fi8gvTUgMU8fxO2nUhp9lkT-U7bbCWS4pwsSX09EaE3WicOsJHgi9UNZZ4FzqUV7
+2026-04-09 14:30:22,946 [INFO] processing reaction deleted message_id=om_x100b524039d060bcc38d3c9ede74938 reaction_id=Fi8gvTUgMU8fxO2nUhp9lkT-U7bbCWS4pwsSX09EaE3WicOsJHgi9UNZZ4FzqUV7
+2026-04-09 14:30:22,954 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 14:30:22,954 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:30:23,111 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:30:25,926 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 14:30:25,926 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:30:26,309 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:30:30,473 [INFO] skip duplicate message_id=om_x100b524039d060bcc38d3c9ede74938 reason=message_id
+2026-04-09 14:30:30,473 [INFO] skip duplicate message_id=om_x100b524039d060bcc38d3c9ede74938 reason=message_id
+2026-04-09 14:30:40,284 [INFO] processing reaction added message_id=om_x100b524036054cf0c4d65625a5aa2cd reaction_id=aszNDMmadPMSBG6ZXrnslHjuZFEjejUrpCeLASl189y41Sc8JCH2KJ7HvvB1aU4d
+2026-04-09 14:30:40,284 [INFO] processing reaction added message_id=om_x100b524036054cf0c4d65625a5aa2cd reaction_id=aszNDMmadPMSBG6ZXrnslHjuZFEjejUrpCeLASl189y41Sc8JCH2KJ7HvvB1aU4d
+2026-04-09 14:30:40,284 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职证明
+2026-04-09 14:30:44,187 [INFO] reply card to message_id=om_x100b524036054cf0c4d65625a5aa2cd
+2026-04-09 14:30:48,770 [INFO] processing reaction deleted message_id=om_x100b524036054cf0c4d65625a5aa2cd reaction_id=aszNDMmadPMSBG6ZXrnslHjuZFEjejUrpCeLASl189y41Sc8JCH2KJ7HvvB1aU4d
+2026-04-09 14:30:48,770 [INFO] processing reaction deleted message_id=om_x100b524036054cf0c4d65625a5aa2cd reaction_id=aszNDMmadPMSBG6ZXrnslHjuZFEjejUrpCeLASl189y41Sc8JCH2KJ7HvvB1aU4d
+2026-04-09 14:30:50,129 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=16
+2026-04-09 14:30:50,130 [INFO] handle action=cancel_create_proof_type application_id=None session_id=16 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:30:50,280 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:30:58,322 [INFO] skip duplicate message_id=om_x100b524036054cf0c4d65625a5aa2cd reason=message_id
+2026-04-09 14:30:58,322 [INFO] skip duplicate message_id=om_x100b524036054cf0c4d65625a5aa2cd reason=message_id
+2026-04-09 14:31:02,966 [INFO] processing reaction added message_id=om_x100b524034f4e480c2dcf1d5f625859 reaction_id=NA1-tKLduPEpFxqoJLhbyyqNdSGhdi-_IO7OG1E95xCNi974U8TTwKs7nn0Jst0D
+2026-04-09 14:31:02,966 [INFO] processing reaction added message_id=om_x100b524034f4e480c2dcf1d5f625859 reaction_id=NA1-tKLduPEpFxqoJLhbyyqNdSGhdi-_IO7OG1E95xCNi974U8TTwKs7nn0Jst0D
+2026-04-09 14:31:02,966 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 14:31:02,975 [INFO] capability intent=unknown confidence=low
+2026-04-09 14:31:02,975 [INFO] reply card to message_id=om_x100b524034f4e480c2dcf1d5f625859
+2026-04-09 14:31:07,537 [INFO] processing reaction deleted message_id=om_x100b524034f4e480c2dcf1d5f625859 reaction_id=NA1-tKLduPEpFxqoJLhbyyqNdSGhdi-_IO7OG1E95xCNi974U8TTwKs7nn0Jst0D
+2026-04-09 14:31:07,537 [INFO] processing reaction deleted message_id=om_x100b524034f4e480c2dcf1d5f625859 reaction_id=NA1-tKLduPEpFxqoJLhbyyqNdSGhdi-_IO7OG1E95xCNi974U8TTwKs7nn0Jst0D
+2026-04-09 14:31:19,437 [INFO] skip duplicate message_id=om_x100b524034f4e480c2dcf1d5f625859 reason=message_id
+2026-04-09 14:31:19,437 [INFO] skip duplicate message_id=om_x100b524034f4e480c2dcf1d5f625859 reason=message_id
+2026-04-09 14:34:10,471 [INFO] processing reaction added message_id=om_x100b52403cfb38a8c1159887ae9cd07 reaction_id=ORwPE2rW-wLi_llaCxNyP4aM-W--dypdm7jt9jMabznWlJ2FKtQIn9VioQRTe_IC
+2026-04-09 14:34:10,471 [INFO] processing reaction added message_id=om_x100b52403cfb38a8c1159887ae9cd07 reaction_id=ORwPE2rW-wLi_llaCxNyP4aM-W--dypdm7jt9jMabznWlJ2FKtQIn9VioQRTe_IC
+2026-04-09 14:34:10,471 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 14:34:10,472 [INFO] capability intent=unknown confidence=low
+2026-04-09 14:34:10,472 [INFO] reply card to message_id=om_x100b52403cfb38a8c1159887ae9cd07
+2026-04-09 14:34:15,226 [INFO] processing reaction deleted message_id=om_x100b52403cfb38a8c1159887ae9cd07 reaction_id=ORwPE2rW-wLi_llaCxNyP4aM-W--dypdm7jt9jMabznWlJ2FKtQIn9VioQRTe_IC
+2026-04-09 14:34:15,226 [INFO] processing reaction deleted message_id=om_x100b52403cfb38a8c1159887ae9cd07 reaction_id=ORwPE2rW-wLi_llaCxNyP4aM-W--dypdm7jt9jMabznWlJ2FKtQIn9VioQRTe_IC
+2026-04-09 14:34:39,564 [INFO] processing reaction added message_id=om_x100b52403ac93c88c384e05c95b8c90 reaction_id=8b1w4Vij9W1QAjt-w338fHjqjqUpDGYcHKOSKHCYHwvOGdOsWq2Ko5J-em0Da74u
+2026-04-09 14:34:39,564 [INFO] processing reaction added message_id=om_x100b52403ac93c88c384e05c95b8c90 reaction_id=8b1w4Vij9W1QAjt-w338fHjqjqUpDGYcHKOSKHCYHwvOGdOsWq2Ko5J-em0Da74u
+2026-04-09 14:34:39,564 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=啊啊
+2026-04-09 14:34:39,591 [INFO] capability intent=unknown confidence=low
+2026-04-09 14:34:39,591 [INFO] reply card to message_id=om_x100b52403ac93c88c384e05c95b8c90
+2026-04-09 14:34:45,501 [INFO] processing reaction deleted message_id=om_x100b52403ac93c88c384e05c95b8c90 reaction_id=8b1w4Vij9W1QAjt-w338fHjqjqUpDGYcHKOSKHCYHwvOGdOsWq2Ko5J-em0Da74u
+2026-04-09 14:34:45,501 [INFO] processing reaction deleted message_id=om_x100b52403ac93c88c384e05c95b8c90 reaction_id=8b1w4Vij9W1QAjt-w338fHjqjqUpDGYcHKOSKHCYHwvOGdOsWq2Ko5J-em0Da74u
+2026-04-09 14:42:35,276 [INFO] receive message open_id=ou_test chat_id=oc_test content=??????
+2026-04-09 14:42:35,281 [INFO] capability intent=unknown confidence=low
+2026-04-09 14:42:35,282 [INFO] reply card to chat_id=oc_test
+2026-04-09 14:42:36,416 [ERROR] dispatch reply failed: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 319, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 29, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 115, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 123, in _request
+    headers["Authorization"] = f"Bearer {self.get_tenant_access_token()}"
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 100, in get_tenant_access_token
+    response = self._request(
+               ^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 125, in _request
+    response = client.request(method, f"{settings.feishu_api_base}{path}", headers=headers, json=json, data=data, files=files)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+2026-04-09 14:44:34,649 [INFO] long connection thread started
+2026-04-09 14:44:34,649 [INFO] long connection thread started
+2026-04-09 14:44:44,096 [INFO] starting feishu ws client
+2026-04-09 14:44:44,096 [INFO] starting feishu ws client
+2026-04-09 14:46:38,963 [INFO] long connection thread started
+2026-04-09 14:46:38,963 [INFO] long connection thread started
+2026-04-09 14:46:47,469 [INFO] starting feishu ws client
+2026-04-09 14:46:47,469 [INFO] starting feishu ws client
+2026-04-09 14:47:41,543 [INFO] processing reaction added message_id=om_x100b5240f6536c84c2e48282bfbb264 reaction_id=aSlNKA7Q4KUqApbyDluquLh7aGMKzqcemcanrlpmvnknFdm4msaiSuU89kC-fmOd
+2026-04-09 14:47:41,543 [INFO] processing reaction added message_id=om_x100b5240f6536c84c2e48282bfbb264 reaction_id=aSlNKA7Q4KUqApbyDluquLh7aGMKzqcemcanrlpmvnknFdm4msaiSuU89kC-fmOd
+2026-04-09 14:47:41,543 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 14:47:41,562 [INFO] capability intent=unknown confidence=low
+2026-04-09 14:47:41,562 [INFO] reply card to message_id=om_x100b5240f6536c84c2e48282bfbb264
+2026-04-09 14:47:46,088 [INFO] processing reaction deleted message_id=om_x100b5240f6536c84c2e48282bfbb264 reaction_id=aSlNKA7Q4KUqApbyDluquLh7aGMKzqcemcanrlpmvnknFdm4msaiSuU89kC-fmOd
+2026-04-09 14:47:46,088 [INFO] processing reaction deleted message_id=om_x100b5240f6536c84c2e48282bfbb264 reaction_id=aSlNKA7Q4KUqApbyDluquLh7aGMKzqcemcanrlpmvnknFdm4msaiSuU89kC-fmOd
+2026-04-09 14:47:47,235 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 14:47:47,236 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:47:47,407 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:47:57,545 [INFO] processing reaction added message_id=om_x100b5240f76a2564c1083fe95b64c03 reaction_id=V8HKcn_YRsbpDe5e82mIh8AVAa0CjNH0oruZBiDEUh1-Xd8MVKBQSxrsyAjFlJsJ
+2026-04-09 14:47:57,545 [INFO] processing reaction added message_id=om_x100b5240f76a2564c1083fe95b64c03 reaction_id=V8HKcn_YRsbpDe5e82mIh8AVAa0CjNH0oruZBiDEUh1-Xd8MVKBQSxrsyAjFlJsJ
+2026-04-09 14:47:57,545 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职证明2
+2026-04-09 14:48:01,195 [INFO] reply card to message_id=om_x100b5240f76a2564c1083fe95b64c03
+2026-04-09 14:48:05,032 [INFO] processing reaction deleted message_id=om_x100b5240f76a2564c1083fe95b64c03 reaction_id=V8HKcn_YRsbpDe5e82mIh8AVAa0CjNH0oruZBiDEUh1-Xd8MVKBQSxrsyAjFlJsJ
+2026-04-09 14:48:05,032 [INFO] processing reaction deleted message_id=om_x100b5240f76a2564c1083fe95b64c03 reaction_id=V8HKcn_YRsbpDe5e82mIh8AVAa0CjNH0oruZBiDEUh1-Xd8MVKBQSxrsyAjFlJsJ
+2026-04-09 14:48:05,034 [INFO] skip duplicate message_id=om_x100b5240f6536c84c2e48282bfbb264 reason=message_id
+2026-04-09 14:48:05,034 [INFO] skip duplicate message_id=om_x100b5240f6536c84c2e48282bfbb264 reason=message_id
+2026-04-09 14:48:05,630 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=17
+2026-04-09 14:48:05,630 [INFO] handle action=cancel_create_proof_type application_id=None session_id=17 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:48:05,805 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:48:14,513 [INFO] skip duplicate message_id=om_x100b5240f76a2564c1083fe95b64c03 reason=message_id
+2026-04-09 14:48:14,513 [INFO] skip duplicate message_id=om_x100b5240f76a2564c1083fe95b64c03 reason=message_id
+2026-04-09 14:48:25,550 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=17
+2026-04-09 14:48:25,550 [INFO] handle action=cancel_create_proof_type application_id=None session_id=17 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:48:25,552 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:50:27,469 [INFO] processing reaction added message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93 reaction_id=bLQvhgWvCCN7kxWDNCL5rcXEXI5ddnQxIucuSNvkQzBx05SWf4tYDZ7_NG5TFoiM
+2026-04-09 14:50:27,469 [INFO] processing reaction added message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93 reaction_id=bLQvhgWvCCN7kxWDNCL5rcXEXI5ddnQxIucuSNvkQzBx05SWf4tYDZ7_NG5TFoiM
+2026-04-09 14:50:27,470 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 14:50:27,472 [INFO] capability intent=unknown confidence=low
+2026-04-09 14:50:27,472 [INFO] reply card to message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93
+2026-04-09 14:50:31,949 [INFO] processing reaction deleted message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93 reaction_id=bLQvhgWvCCN7kxWDNCL5rcXEXI5ddnQxIucuSNvkQzBx05SWf4tYDZ7_NG5TFoiM
+2026-04-09 14:50:31,949 [INFO] processing reaction deleted message_id=om_x100b5240e18b18f0c2d7dc8f75f7f93 reaction_id=bLQvhgWvCCN7kxWDNCL5rcXEXI5ddnQxIucuSNvkQzBx05SWf4tYDZ7_NG5TFoiM
+2026-04-09 14:51:32,004 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 14:51:32,004 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:51:32,242 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:51:42,443 [INFO] processing reaction added message_id=om_x100b5240897994ecc3825de3ba261f9 reaction_id=wbLIQsonSvI5qpy0iKqVU_aqkdhIA9cvuwS3vIsn3H4zEyLEuVo1mUf6n40ZZnLd
+2026-04-09 14:51:42,443 [INFO] processing reaction added message_id=om_x100b5240897994ecc3825de3ba261f9 reaction_id=wbLIQsonSvI5qpy0iKqVU_aqkdhIA9cvuwS3vIsn3H4zEyLEuVo1mUf6n40ZZnLd
+2026-04-09 14:51:42,444 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职证明
+2026-04-09 14:51:45,953 [INFO] reply card to message_id=om_x100b5240897994ecc3825de3ba261f9
+2026-04-09 14:51:50,155 [INFO] processing reaction deleted message_id=om_x100b5240897994ecc3825de3ba261f9 reaction_id=wbLIQsonSvI5qpy0iKqVU_aqkdhIA9cvuwS3vIsn3H4zEyLEuVo1mUf6n40ZZnLd
+2026-04-09 14:51:50,155 [INFO] processing reaction deleted message_id=om_x100b5240897994ecc3825de3ba261f9 reaction_id=wbLIQsonSvI5qpy0iKqVU_aqkdhIA9cvuwS3vIsn3H4zEyLEuVo1mUf6n40ZZnLd
+2026-04-09 14:51:51,132 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=18
+2026-04-09 14:51:51,132 [INFO] handle action=cancel_create_proof_type application_id=None session_id=18 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:51:51,265 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:51:59,640 [INFO] skip duplicate message_id=om_x100b5240897994ecc3825de3ba261f9 reason=message_id
+2026-04-09 14:51:59,640 [INFO] skip duplicate message_id=om_x100b5240897994ecc3825de3ba261f9 reason=message_id
+2026-04-09 14:53:02,557 [INFO] skip duplicate message_id=om_x100b5240f6536c84c2e48282bfbb264 reason=message_id
+2026-04-09 14:53:02,557 [INFO] skip duplicate message_id=om_x100b5240f6536c84c2e48282bfbb264 reason=message_id
+2026-04-09 14:56:01,636 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=18
+2026-04-09 14:56:01,637 [INFO] handle action=cancel_create_proof_type application_id=None session_id=18 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:56:01,638 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 14:56:32,870 [INFO] long connection thread started
+2026-04-09 14:56:32,870 [INFO] long connection thread started
+2026-04-09 14:56:32,872 [INFO] starting feishu ws client
+2026-04-09 14:56:32,872 [INFO] starting feishu ws client
+2026-04-09 14:56:32,873 [ERROR] feishu ws runner crashed: This event loop is already running
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 114, in start
+    loop.run_until_complete(self._connect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 65, in _run
+    client.start()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 120, in start
+    loop.run_until_complete(self._disconnect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+2026-04-09 14:56:32,873 [ERROR] feishu ws runner crashed: This event loop is already running
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 114, in start
+    loop.run_until_complete(self._connect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 65, in _run
+    client.start()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 120, in start
+    loop.run_until_complete(self._disconnect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+2026-04-09 14:56:54,502 [INFO] long connection thread started
+2026-04-09 14:56:54,502 [INFO] long connection thread started
+2026-04-09 14:56:54,504 [INFO] starting feishu ws client
+2026-04-09 14:56:54,504 [INFO] starting feishu ws client
+2026-04-09 14:56:54,505 [ERROR] feishu ws runner crashed: This event loop is already running
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 114, in start
+    loop.run_until_complete(self._connect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 65, in _run
+    client.start()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 120, in start
+    loop.run_until_complete(self._disconnect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+2026-04-09 14:56:54,505 [ERROR] feishu ws runner crashed: This event loop is already running
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 114, in start
+    loop.run_until_complete(self._connect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "\\?\D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 65, in _run
+    client.start()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\lark_oapi\ws\client.py", line 120, in start
+    loop.run_until_complete(self._disconnect())
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 667, in run_until_complete
+    self._check_running()
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 626, in _check_running
+    raise RuntimeError('This event loop is already running')
+RuntimeError: This event loop is already running
+2026-04-09 15:00:19,336 [INFO] long connection thread started
+2026-04-09 15:00:19,336 [INFO] long connection thread started
+2026-04-09 15:00:19,338 [INFO] starting feishu ws client
+2026-04-09 15:00:19,338 [INFO] starting feishu ws client
+2026-04-09 15:00:30,727 [INFO] processing reaction added message_id=om_x100b5240a67ea8b4c37bcb6a6b8c66f reaction_id=UdKy38zog8_KjbcTrAzJuZffWjyqFIRDo3aJJ3kK02njUN-umrVqk-XjZb8_lCM0
+2026-04-09 15:00:30,727 [INFO] processing reaction added message_id=om_x100b5240a67ea8b4c37bcb6a6b8c66f reaction_id=UdKy38zog8_KjbcTrAzJuZffWjyqFIRDo3aJJ3kK02njUN-umrVqk-XjZb8_lCM0
+2026-04-09 15:00:30,728 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 15:00:30,740 [INFO] capability intent=unknown confidence=low
+2026-04-09 15:00:30,740 [INFO] reply card to message_id=om_x100b5240a67ea8b4c37bcb6a6b8c66f
+2026-04-09 15:00:34,686 [INFO] processing reaction deleted message_id=om_x100b5240a67ea8b4c37bcb6a6b8c66f reaction_id=UdKy38zog8_KjbcTrAzJuZffWjyqFIRDo3aJJ3kK02njUN-umrVqk-XjZb8_lCM0
+2026-04-09 15:00:34,686 [INFO] processing reaction deleted message_id=om_x100b5240a67ea8b4c37bcb6a6b8c66f reaction_id=UdKy38zog8_KjbcTrAzJuZffWjyqFIRDo3aJJ3kK02njUN-umrVqk-XjZb8_lCM0
+2026-04-09 15:00:35,382 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 15:00:35,382 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:00:36,662 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:00:48,553 [INFO] processing reaction added message_id=om_x100b5240a71480bcc4e950ee5472ecd reaction_id=C0IHbLcRm3TB_t6o3Vsd19xOkmqtYqv6FdYJ1SZyn_rozQ-So5FdKlAu51ds2cX4
+2026-04-09 15:00:48,553 [INFO] processing reaction added message_id=om_x100b5240a71480bcc4e950ee5472ecd reaction_id=C0IHbLcRm3TB_t6o3Vsd19xOkmqtYqv6FdYJ1SZyn_rozQ-So5FdKlAu51ds2cX4
+2026-04-09 15:00:48,553 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职证明
+2026-04-09 15:00:51,896 [INFO] reply card to message_id=om_x100b5240a71480bcc4e950ee5472ecd
+2026-04-09 15:00:55,958 [INFO] processing reaction deleted message_id=om_x100b5240a71480bcc4e950ee5472ecd reaction_id=C0IHbLcRm3TB_t6o3Vsd19xOkmqtYqv6FdYJ1SZyn_rozQ-So5FdKlAu51ds2cX4
+2026-04-09 15:00:55,958 [INFO] processing reaction deleted message_id=om_x100b5240a71480bcc4e950ee5472ecd reaction_id=C0IHbLcRm3TB_t6o3Vsd19xOkmqtYqv6FdYJ1SZyn_rozQ-So5FdKlAu51ds2cX4
+2026-04-09 15:00:55,959 [INFO] skip duplicate message_id=om_x100b5240a67ea8b4c37bcb6a6b8c66f reason=message_id
+2026-04-09 15:00:55,959 [INFO] skip duplicate message_id=om_x100b5240a67ea8b4c37bcb6a6b8c66f reason=message_id
+2026-04-09 15:00:56,648 [INFO] receive card action action=cancel_create_proof_type application_id=None session_id=19
+2026-04-09 15:00:56,648 [INFO] handle action=cancel_create_proof_type application_id=None session_id=19 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:00:56,789 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:01:05,504 [INFO] skip duplicate message_id=om_x100b5240a71480bcc4e950ee5472ecd reason=message_id
+2026-04-09 15:01:05,504 [INFO] skip duplicate message_id=om_x100b5240a71480bcc4e950ee5472ecd reason=message_id
+2026-04-09 15:01:20,778 [INFO] processing reaction added message_id=om_x100b5240a517808cc3806455fa6fecb reaction_id=9lfx4LfE4S4H2SbcuDjcXkK1CFE7tONu0lTdxwA-uya4DO7HZbBnyXj3Ay8GLxlg
+2026-04-09 15:01:20,778 [INFO] processing reaction added message_id=om_x100b5240a517808cc3806455fa6fecb reaction_id=9lfx4LfE4S4H2SbcuDjcXkK1CFE7tONu0lTdxwA-uya4DO7HZbBnyXj3Ay8GLxlg
+2026-04-09 15:01:20,778 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-09 15:01:20,785 [INFO] capability intent=unknown confidence=low
+2026-04-09 15:01:20,785 [INFO] reply card to message_id=om_x100b5240a517808cc3806455fa6fecb
+2026-04-09 15:01:24,943 [INFO] processing reaction deleted message_id=om_x100b5240a517808cc3806455fa6fecb reaction_id=9lfx4LfE4S4H2SbcuDjcXkK1CFE7tONu0lTdxwA-uya4DO7HZbBnyXj3Ay8GLxlg
+2026-04-09 15:01:24,943 [INFO] processing reaction deleted message_id=om_x100b5240a517808cc3806455fa6fecb reaction_id=9lfx4LfE4S4H2SbcuDjcXkK1CFE7tONu0lTdxwA-uya4DO7HZbBnyXj3Ay8GLxlg
+2026-04-09 15:01:25,420 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-09 15:01:25,420 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:01:26,205 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:01:37,556 [INFO] skip duplicate message_id=om_x100b5240a517808cc3806455fa6fecb reason=message_id
+2026-04-09 15:01:37,556 [INFO] skip duplicate message_id=om_x100b5240a517808cc3806455fa6fecb reason=message_id
+2026-04-09 15:01:43,981 [INFO] processing reaction added message_id=om_x100b5240a3801c80c36cbf3edf7c44f reaction_id=lXH5jFZWNj9A4TUEu7ZfuTRWBvIQNanIOcziA5iwU-NKLSCuKCeQ44ROPIHfqLXM
+2026-04-09 15:01:43,981 [INFO] processing reaction added message_id=om_x100b5240a3801c80c36cbf3edf7c44f reaction_id=lXH5jFZWNj9A4TUEu7ZfuTRWBvIQNanIOcziA5iwU-NKLSCuKCeQ44ROPIHfqLXM
+2026-04-09 15:01:43,982 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=离职证明
+2026-04-09 15:01:47,130 [INFO] reply card to message_id=om_x100b5240a3801c80c36cbf3edf7c44f
+2026-04-09 15:01:50,946 [INFO] processing reaction deleted message_id=om_x100b5240a3801c80c36cbf3edf7c44f reaction_id=lXH5jFZWNj9A4TUEu7ZfuTRWBvIQNanIOcziA5iwU-NKLSCuKCeQ44ROPIHfqLXM
+2026-04-09 15:01:50,946 [INFO] processing reaction deleted message_id=om_x100b5240a3801c80c36cbf3edf7c44f reaction_id=lXH5jFZWNj9A4TUEu7ZfuTRWBvIQNanIOcziA5iwU-NKLSCuKCeQ44ROPIHfqLXM
+2026-04-09 15:01:53,014 [INFO] receive card action action=confirm_create_proof_type application_id=None session_id=20
+2026-04-09 15:01:53,015 [INFO] handle action=confirm_create_proof_type application_id=None session_id=20 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:01:53,290 [INFO] reply text to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-09 15:02:00,643 [INFO] skip duplicate message_id=om_x100b5240a3801c80c36cbf3edf7c44f reason=message_id
+2026-04-09 15:02:00,643 [INFO] skip duplicate message_id=om_x100b5240a3801c80c36cbf3edf7c44f reason=message_id

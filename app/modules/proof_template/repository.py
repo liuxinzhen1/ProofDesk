@@ -17,6 +17,13 @@ class ProofTemplateRepository:
     def get_by_id(self, entity_id: int) -> ProofTemplate | None:
         return self.db.get(ProofTemplate, entity_id)
 
+    def get_by_name_and_type(self, name: str, proof_type_id: int) -> ProofTemplate | None:
+        stmt = select(ProofTemplate).where(
+            ProofTemplate.name == name,
+            ProofTemplate.proof_type_id == proof_type_id,
+        )
+        return self.db.scalar(stmt)
+
     def list_by_proof_type(self, proof_type_id: int) -> list[ProofTemplate]:
         stmt = select(ProofTemplate).where(ProofTemplate.proof_type_id == proof_type_id, ProofTemplate.status == "ENABLED").order_by(ProofTemplate.id.desc())
         return list(self.db.scalars(stmt).all())

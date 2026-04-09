@@ -20,19 +20,32 @@ class ProofTemplateService:
         self.document_service = document_service
 
     def create(self, dto: ProofTemplateCreateDTO, file: UploadFile) -> ProofTemplateVO:
-        if not self.proof_type_repository.get_by_id(dto.proof_type_id):
-            raise BizException("绑定的证明类型不存在", error_code="PROOF_TYPE_NOT_FOUND")
         if not file.filename or not file.filename.lower().endswith(".docx"):
             raise BizException("仅支持上传 .docx 模板", error_code="TEMPLATE_FILE_INVALID")
 
+        temp_path = settings.template_storage_path / f"_upload_{dto.proof_type_id}_{file.filename}"
+        temp_path.parent.mkdir(parents=True, exist_ok=True)
+        with temp_path.open("wb") as output:
+            shutil.copyfileobj(file.file, output)
+        return self.create_from_local_file(dto, temp_path)
+
+    def create_from_local_file(self, dto: ProofTemplateCreateDTO, source_path: Path) -> ProofTemplateVO:
+        if not self.proof_type_repository.get_by_id(dto.proof_type_id):
+            raise BizException("绑定的证明类型不存在", error_code="PROOF_TYPE_NOT_FOUND")
+        if source_path.suffix.lower() != ".docx":
+            raise BizException("仅支持上传 .docx 模板", error_code="TEMPLATE_FILE_INVALID")
+
+        normalized_name = dto.name.strip()
+        if self.repository.get_by_name_and_type(normalized_name, dto.proof_type_id):
+            raise BizException("同一证明类型下模板名称不能重复", error_code="TEMPLATE_NAME_DUPLICATE")
+
         code = self._generate_code(dto.proof_type_id, dto.name)
         target = settings.template_storage_path / f"{code}.docx"
-        with target.open("wb") as output:
-            shutil.copyfileobj(file.file, output)
+        shutil.copyfile(source_path, target)
 
         entity = ProofTemplate(
             code=code,
-            name=dto.name.strip(),
+            name=normalized_name,
             proof_type_id=dto.proof_type_id,
             status=dto.status,
             original_file_path=str(target),

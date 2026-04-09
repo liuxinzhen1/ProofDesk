@@ -211,18 +211,103 @@
                     {"tag": "markdown", "content": status_desc},
                     {"tag": "markdown", "content": f"**\u8bc6\u522b\u7ed3\u679c**\uff1a{proof_type_name or '-'}"},
                     {
+                        "tag": "column_set",
+                        "columns": [
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "text": {"tag": "plain_text", "content": "\u786e\u8ba4\u521b\u5efa"},
+                                        "type": "default",
+                                        "disabled": True,
+                                        "value": {"action": "noop"},
+                                    }
+                                ],
+                            },
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "text": {"tag": "plain_text", "content": "\u53d6\u6d88\u672c\u6b21"},
+                                        "type": "default",
+                                        "disabled": True,
+                                        "value": {"action": "noop"},
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                ]
+            },
+        }
+
+    @staticmethod
+    def select_proof_type_for_template_card(session_id: int, proof_types: list[dict]) -> dict:
+        options = [{"text": {"tag": "plain_text", "content": item["name"]}, "value": str(item["id"])} for item in proof_types]
+        return {
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True, "update_multi": True},
+            "header": {
+                "template": "green",
+                "title": {"tag": "plain_text", "content": "创建证明模板"},
+                "subtitle": {"tag": "plain_text", "content": "第 1 步：选择证明类型"},
+            },
+            "body": {
+                "elements": [
+                    {"tag": "markdown", "content": "请先选择模板要绑定的证明类型。"},
+                    {
+                        "tag": "select_static",
+                        "placeholder": {"tag": "plain_text", "content": "选择证明类型"},
+                        "options": options,
+                        "value": {"action": "choose_template_proof_type", "session_id": session_id},
+                    },
+                ]
+            },
+        }
+
+    @staticmethod
+    def confirm_create_proof_template_card(
+        session_id: int,
+        proof_type_name: str,
+        default_template_name: str,
+        fields: list[str],
+        preview_text: str,
+        file_name: str,
+    ) -> dict:
+        fields_text = "\n".join([f"- {field}" for field in fields]) if fields else "- 未识别到变量"
+        return {
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True, "update_multi": True},
+            "header": {
+                "template": "green",
+                "title": {"tag": "plain_text", "content": "确认创建模板"},
+                "subtitle": {"tag": "plain_text", "content": "第 2 步：确认并保存"},
+            },
+            "body": {
+                "elements": [
+                    {"tag": "markdown", "content": f"**证明类型**：{proof_type_name}\n**上传文件**：{file_name}"},
+                    {
                         "tag": "form",
-                        "name": "proof_type_form_processed",
+                        "name": "create_template_confirm_form",
                         "elements": [
                             {
                                 "tag": "input",
-                                "name": "proof_type_name",
-                                "label": {"tag": "plain_text", "content": "\u8bc1\u660e\u7c7b\u578b\u540d\u79f0"},
+                                "name": "template_name",
+                                "label": {"tag": "plain_text", "content": "模板名称"},
                                 "label_position": "top",
-                                "value": proof_type_name or "",
-                                "placeholder": {"tag": "plain_text", "content": "\u8bf7\u8f93\u5165\u8bc1\u660e\u7c7b\u578b\u540d\u79f0"},
-                                "disabled": True,
+                                "value": default_template_name,
+                                "placeholder": {"tag": "plain_text", "content": "请输入模板名称"},
                             },
+                            {"tag": "markdown", "content": "**识别到的变量**"},
+                            {"tag": "markdown", "content": fields_text},
+                            {"tag": "markdown", "content": "**模板正文预览**"},
+                            {"tag": "markdown", "content": preview_text or "模板正文为空"},
                             {
                                 "tag": "column_set",
                                 "columns": [
@@ -233,10 +318,10 @@
                                         "elements": [
                                             {
                                                 "tag": "button",
-                                                "text": {"tag": "plain_text", "content": "\u786e\u8ba4\u521b\u5efa"},
-                                                "type": "default",
-                                                "disabled": True,
-                                                "value": {"action": "noop"},
+                                                "text": {"tag": "plain_text", "content": "确认保存"},
+                                                "type": "primary",
+                                                "action_type": "form_submit",
+                                                "value": {"action": "confirm_create_proof_template", "session_id": session_id},
                                             }
                                         ],
                                     },
@@ -247,13 +332,67 @@
                                         "elements": [
                                             {
                                                 "tag": "button",
-                                                "text": {"tag": "plain_text", "content": "\u53d6\u6d88\u672c\u6b21"},
+                                                "text": {"tag": "plain_text", "content": "取消"},
                                                 "type": "default",
-                                                "disabled": True,
-                                                "value": {"action": "noop"},
+                                                "value": {"action": "cancel_create_proof_template", "session_id": session_id},
                                             }
                                         ],
                                     },
+                                ],
+                            },
+                        ],
+                    },
+                ]
+            },
+        }
+
+    @staticmethod
+    def processed_create_proof_template_card(template_name: str, status: str = "confirmed") -> dict:
+        normalized = (template_name or "-").strip() or "-"
+        is_confirmed = status == "confirmed"
+        return {
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True, "update_multi": True},
+            "header": {
+                "template": "green" if is_confirmed else "grey",
+                "title": {"tag": "plain_text", "content": "创建证明模板"},
+                "subtitle": {"tag": "plain_text", "content": "已完成" if is_confirmed else "已取消"},
+            },
+            "body": {
+                "elements": [
+                    {
+                        "tag": "markdown",
+                        "content": f"{normalized} 已创建成功" if is_confirmed else f"{normalized} 已取消创建",
+                    },
+                    {
+                        "tag": "column_set",
+                        "columns": [
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "text": {"tag": "plain_text", "content": "确认保存"},
+                                        "type": "default",
+                                        "disabled": True,
+                                        "value": {"action": "noop"},
+                                    }
+                                ],
+                            },
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "text": {"tag": "plain_text", "content": "取消"},
+                                        "type": "default",
+                                        "disabled": True,
+                                        "value": {"action": "noop"},
+                                    }
                                 ],
                             },
                         ],

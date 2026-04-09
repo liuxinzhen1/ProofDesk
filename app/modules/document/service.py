@@ -9,7 +9,7 @@ from app.core.config import settings
 from app.core.exception import BizException
 
 
-PLACEHOLDER_PATTERN = re.compile(r"\{\{\s*([a-zA-Z0-9_]+)\s*\}\}")
+PLACEHOLDER_PATTERN = re.compile(r"\{\{\s*([^{}\r\n]+?)\s*\}\}")
 SUPPORTED_XML_PREFIXES = ("word/document", "word/header", "word/footer")
 
 
@@ -22,6 +22,23 @@ class DocumentService:
                     content = zf.read(item.filename).decode("utf-8")
                     placeholders.update(PLACEHOLDER_PATTERN.findall(content))
         return sorted(placeholders)
+
+    def preview_template_text(self, template_path: Path, max_length: int = 600) -> str:
+        with zipfile.ZipFile(template_path, "r") as zf:
+            try:
+                raw_xml = zf.read("word/document.xml").decode("utf-8")
+            except KeyError:
+                return "无法读取模板正文"
+
+        text = re.sub(r"</w:p>", "\n", raw_xml)
+        text = re.sub(r"<w:br[^>]*/>", "\n", text)
+        text = re.sub(r"<[^>]+>", "", text)
+        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        if not text:
+            return "模板正文为空"
+        if len(text) > max_length:
+            return text[:max_length] + "..."
+        return text
 
     def generate_from_template(self, template_path: Path, application_no: str, data: dict) -> dict:
         required_fields = self.scan_template_fields(template_path)

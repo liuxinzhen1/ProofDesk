@@ -3,6 +3,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
+from lark_oapi.event.callback.model.p2_card_action_trigger import P2CardActionTriggerResponse
 from sqlalchemy.orm import Session
 
 from app.modules.ai.service import AIService
@@ -11,11 +12,13 @@ from app.modules.feishu.admin_service import FeishuAdminService
 from app.modules.feishu.capability_service import FeishuCapabilityService
 from app.modules.feishu.cards import FeishuCardFactory
 from app.modules.feishu.client import FeishuClient
+from app.modules.feishu.create_proof_template_skill import CreateProofTemplateSkill
 from app.modules.feishu.create_proof_type_skill import CreateProofTypeSkill
 from app.modules.feishu.intent_service import FeishuIntentService
 from app.modules.proof_application.repository import ProofApplicationRepository
 from app.modules.proof_application.service import ProofApplicationService
 from app.modules.proof_template.repository import ProofTemplateRepository
+from app.modules.proof_template.service import ProofTemplateService
 from app.modules.proof_type.repository import ProofTypeRepository
 from app.modules.proof_type.service import ProofTypeService
 
@@ -34,22 +37,27 @@ class FeishuService:
         proof_type_repository = ProofTypeRepository(db)
         template_repository = ProofTemplateRepository(db)
         proof_type_service = ProofTypeService(proof_type_repository)
+        document_service = DocumentService()
+        proof_template_service = ProofTemplateService(template_repository, proof_type_repository, document_service)
         ai_service = AIService()
         self.app_service = ProofApplicationService(
             ProofApplicationRepository(db),
             proof_type_repository,
             template_repository,
             ai_service,
-            DocumentService(),
+            document_service,
         )
         self.proof_type_repository = proof_type_repository
         self.template_repository = template_repository
         self.proof_type_service = proof_type_service
+        self.proof_template_service = proof_template_service
+        self.document_service = document_service
         self.ai_service = ai_service
         self.admin_service = FeishuAdminService(proof_type_service)
         self.intent_service = FeishuIntentService()
         self.capability_service = FeishuCapabilityService()
         self.create_proof_type_skill = CreateProofTypeSkill(db, proof_type_service, ai_service)
+        self.create_proof_template_skill = CreateProofTemplateSkill(db, proof_type_repository, proof_template_service, document_service)
         self.client = FeishuClient()
 
     def handle_message(self, open_id: str, chat_id: str, content: str, reply_message_id: str | None = None) -> dict:
@@ -59,6 +67,11 @@ class FeishuService:
         if skill_result:
             self._dispatch_reply(chat_id, skill_result, reply_message_id=reply_message_id)
             return skill_result
+
+        template_skill_result = self.create_proof_template_skill.handle_existing_session(open_id, chat_id, content)
+        if template_skill_result:
+            self._dispatch_reply(chat_id, template_skill_result, reply_message_id=reply_message_id)
+            return template_skill_result
 
         admin_result = self.admin_service.try_handle(content)
         if admin_result:
@@ -83,6 +96,11 @@ class FeishuService:
             self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
             return result
 
+        if route_result["action"] == "delegate_create_proof_template":
+            result = self.create_proof_template_skill.start_from_message(open_id, chat_id)
+            self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+            return result
+
         if route_result["action"] == "delegate_generate_proof":
             if not self.proof_type_repository.list_enabled():
                 result = {
@@ -102,6 +120,17 @@ class FeishuService:
         self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
         return result
 
+    def handle_file_message(self, open_id: str, chat_id: str, file_key: str, file_name: str, reply_message_id: str | None = None) -> dict:
+        logger.info("receive file open_id=%s chat_id=%s file_name=%s file_key=%s", open_id, chat_id, file_name, file_key)
+        result = self.create_proof_template_skill.handle_file_upload(open_id, chat_id, file_key, file_name)
+        if result:
+            self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+            return result
+
+        fallback = {"reply_type": "text", "content": "当前没有等待上传模板的会话，请先点击“创建证明模板”。"}
+        self._dispatch_reply(chat_id, fallback, reply_message_id=reply_message_id)
+        return fallback
+
     def handle_event(self, _: dict) -> dict:
         return {"message": "message events are handled by Feishu long connection in this deployment"}
 
@@ -118,11 +147,11 @@ class FeishuService:
             form_value=payload.get("form_value", {}),
         )
 
-    def handle_long_connection_card_action(self, data: Any) -> dict:
+    def handle_long_connection_card_action(self, data: Any) -> P2CardActionTriggerResponse:
         event = getattr(data, "event", None)
         if event is None:
             logger.warning("card action event empty")
-            return {"toast": {"type": "error", "content": "卡片事件为空"}}
+            return P2CardActionTriggerResponse({"toast": {"type": "error", "content": "卡片事件为空"}})
         action = getattr(event, "action", None)
         context = getattr(event, "context", None)
         operator = getattr(event, "operator", None)
@@ -137,7 +166,7 @@ class FeishuService:
             if input_value and input_name:
                 raw_form_value = {input_name: input_value}
 
-        return self._handle_action(
+        result = self._handle_action(
             action=value.get("action"),
             application_id=self._parse_int_id(value.get("application_id")),
             session_id=self._parse_int_id(value.get("session_id")),
@@ -147,6 +176,7 @@ class FeishuService:
             action_value=value,
             form_value=raw_form_value,
         )
+        return P2CardActionTriggerResponse(result or {})
 
     def _handle_action(
         self,
@@ -164,10 +194,50 @@ class FeishuService:
             capability = action_value.get("capability")
             if capability == "create_proof_type":
                 result = self.create_proof_type_skill.start_from_capability_click(open_id, chat_id)
+            elif capability == "create_proof_template":
+                result = self.create_proof_template_skill.start_from_capability_click(open_id, chat_id)
             else:
                 result = self._build_capability_reply(capability)
             self._dispatch_reply(chat_id, result)
             return {"toast": {"type": "success", "content": "已切换到对应能力"}}
+
+        if action == "choose_template_proof_type":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            selected = self._parse_int_id(self._parse_option_value(option_value))
+            if selected is None:
+                return {"toast": {"type": "warning", "content": "请选择证明类型"}}
+            result, toast_type = self.create_proof_template_skill.choose_proof_type(session_id, selected)
+            self._dispatch_reply(chat_id, result)
+            return {"toast": {"type": toast_type, "content": result.get("content", "")}}
+
+        if action == "confirm_create_proof_template":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            result, toast_type, template_name = self.create_proof_template_skill.confirm(session_id, form_value)
+            self._dispatch_reply(chat_id, result)
+            if toast_type != "success":
+                return {"toast": {"type": toast_type, "content": result.get("content", "处理完成")}}
+            return {
+                "toast": {"type": "success", "content": "模板已创建"},
+                "card": {
+                    "type": "raw",
+                    "data": FeishuCardFactory.processed_create_proof_template_card(template_name, status="confirmed"),
+                },
+            }
+
+        if action == "cancel_create_proof_template":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            result, toast_type, template_name = self.create_proof_template_skill.cancel(session_id)
+            self._dispatch_reply(chat_id, result)
+            return {
+                "toast": {"type": toast_type, "content": "已取消"},
+                "card": {
+                    "type": "raw",
+                    "data": FeishuCardFactory.processed_create_proof_template_card(template_name, status="cancelled"),
+                },
+            }
 
         if action == "confirm_create_proof_type":
             if session_id is None:
@@ -291,6 +361,19 @@ class FeishuService:
         except json.JSONDecodeError:
             return raw_content or ""
         return raw_content or ""
+
+    @staticmethod
+    def parse_message_file(raw_content: str | None) -> dict:
+        if not raw_content:
+            return {}
+        try:
+            data = json.loads(raw_content) if isinstance(raw_content, str) else raw_content
+            return {
+                "file_key": data.get("file_key", ""),
+                "file_name": data.get("file_name", ""),
+            }
+        except Exception:
+            return {}
 
     @staticmethod
     def _extract_chat_id(payload: dict) -> str:

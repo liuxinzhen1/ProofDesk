@@ -1,8 +1,11 @@
-﻿import logging
+import asyncio
+import logging
 import threading
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
+
+from lark_oapi.event.callback.model.p2_card_action_trigger import P2CardActionTriggerResponse
 
 from app.core.config import settings
 from app.core.database import SessionLocal
@@ -47,6 +50,11 @@ class FeishuLongConnectionRunner:
         try:
             import lark_oapi as lark
             import lark_oapi.ws as ws
+            import lark_oapi.ws.client as ws_client_module
+
+            thread_loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(thread_loop)
+            ws_client_module.loop = thread_loop
 
             event_handler = lark.EventDispatcherHandler.builder("", "") \
                 .register_p2_im_message_receive_v1(self._on_message_receive) \
@@ -70,19 +78,18 @@ class FeishuLongConnectionRunner:
             logger.warning("message event empty")
             return
         message = event.message
-        if getattr(message, "message_type", None) != "text":
-            logger.info("skip non-text message type=%s", getattr(message, "message_type", None))
-            return
+        message_type = getattr(message, "message_type", None)
         sender = getattr(event, "sender", None)
         sender_id = getattr(sender, "sender_id", None)
         open_id = getattr(sender_id, "open_id", None)
         chat_id = getattr(message, "chat_id", None)
         message_id = getattr(message, "message_id", None)
-        content = FeishuService.parse_message_text(getattr(message, "content", None))
+        raw_content = getattr(message, "content", None)
         if not open_id or not chat_id or not message_id:
             logger.warning("missing open_id or chat_id or message_id")
             return
-        duplicate_reason = self._get_duplicate_reason(message_id, open_id, content)
+        dedupe_content = FeishuService.parse_message_text(raw_content) if message_type == "text" else str(raw_content or "")
+        duplicate_reason = self._get_duplicate_reason(message_id, open_id, dedupe_content)
         if duplicate_reason:
             logger.info("skip duplicate message_id=%s reason=%s", message_id, duplicate_reason)
             return
@@ -94,7 +101,20 @@ class FeishuLongConnectionRunner:
             reaction = service.client.add_message_reaction(message_id)
             reaction_id = reaction.get("reaction_id")
             logger.info("processing reaction added message_id=%s reaction_id=%s", message_id, reaction_id)
-            service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+            if message_type == "text":
+                content = FeishuService.parse_message_text(raw_content)
+                service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+            elif message_type == "file":
+                file_info = FeishuService.parse_message_file(raw_content)
+                service.handle_file_message(
+                    open_id,
+                    chat_id,
+                    file_info.get("file_key", ""),
+                    file_info.get("file_name", ""),
+                    reply_message_id=message_id,
+                )
+            else:
+                logger.info("skip unsupported message type=%s", message_type)
         except Exception as exc:
             logger.exception("handle message receive failed: %s", exc)
             try:
@@ -113,14 +133,14 @@ class FeishuLongConnectionRunner:
             db.close()
 
     @staticmethod
-    def _on_card_action(data: Any) -> dict:
+    def _on_card_action(data: Any) -> P2CardActionTriggerResponse:
         db = SessionLocal()
         try:
             service = FeishuService(db)
             return service.handle_long_connection_card_action(data)
         except Exception as exc:
             logger.exception("handle card action failed: %s", exc)
-            return {"toast": {"type": "error", "content": f"系统异常: {exc}"}}
+            return P2CardActionTriggerResponse({"toast": {"type": "error", "content": f"系统异常: {exc}"}})
         finally:
             db.close()
 
