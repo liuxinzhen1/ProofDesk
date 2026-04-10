@@ -120,6 +120,14 @@ class CreateProofTemplateSkill:
         fields = self.document_service.scan_template_fields(local_path)
         preview = self.document_service.preview_template_text(local_path)
         default_template_name = Path(file_name).stem
+        preview_image_key = ""
+        try:
+            preview_dir = settings.template_storage_path / "_preview"
+            preview_path = preview_dir / f"{session.id}.png"
+            self.document_service.render_template_preview_image(local_path, preview_path, title=default_template_name)
+            preview_image_key = self.feishu_client.upload_image(str(preview_path)).get("image_key", "")
+        except Exception:
+            preview_image_key = ""
 
         context.update(
             {
@@ -129,6 +137,7 @@ class CreateProofTemplateSkill:
                 "uploaded_file_name": file_name,
                 "detected_fields": fields,
                 "preview_text": preview,
+                "preview_image_key": preview_image_key,
                 "default_template_name": default_template_name,
             }
         )
@@ -144,6 +153,7 @@ class CreateProofTemplateSkill:
                 default_template_name=default_template_name,
                 fields=fields,
                 preview_text=preview,
+                preview_image_key=preview_image_key,
                 file_name=file_name,
             ),
         }

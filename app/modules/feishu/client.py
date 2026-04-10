@@ -76,6 +76,12 @@ class FeishuClient:
             data = {"file_name": Path(file_path).name, "file_type": file_type}
             return self._request("POST", "/open-apis/im/v1/files", data=data, files=files)
 
+    def upload_image(self, image_path: str, image_type: str = "message") -> dict:
+        with open(image_path, "rb") as fp:
+            files = {"image": (Path(image_path).name, fp)}
+            data = {"image_type": image_type}
+            return self._request("POST", "/open-apis/im/v1/images", data=data, files=files)
+
     def get_file_detail(self, file_key: str, message_id: str | None = None) -> dict:
         response = self._get_file_response(file_key, message_id=message_id)
         return {

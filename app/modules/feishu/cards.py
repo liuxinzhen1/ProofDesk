@@ -278,9 +278,74 @@
         default_template_name: str,
         fields: list[str],
         preview_text: str,
+        preview_image_key: str,
         file_name: str,
     ) -> dict:
-        fields_text = "\n".join([f"- {field}" for field in fields]) if fields else "- 未识别到变量"
+        elements = [
+            {"tag": "markdown", "content": f"**证明类型**：{proof_type_name}\n**上传文件**：{file_name}"},
+        ]
+        if preview_image_key:
+            elements.extend(
+                [
+                    {"tag": "markdown", "content": "**模板可视化预览**"},
+                    {
+                        "tag": "img",
+                        "img_key": preview_image_key,
+                        "alt": {"tag": "plain_text", "content": "模板预览图"},
+                    },
+                ]
+            )
+        elements.append(
+            {
+                "tag": "form",
+                "name": "create_template_confirm_form",
+                "elements": [
+                    {
+                        "tag": "input",
+                        "name": "template_name",
+                        "label": {"tag": "plain_text", "content": "模板名称"},
+                        "label_position": "top",
+                        "value": default_template_name,
+                        "default_value": default_template_name,
+                        "placeholder": {"tag": "plain_text", "content": "请输入模板名称"},
+                    },
+                    {
+                        "tag": "column_set",
+                        "columns": [
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "name": "confirm_create_proof_template",
+                                        "text": {"tag": "plain_text", "content": "确认保存"},
+                                        "type": "primary",
+                                        "action_type": "form_submit",
+                                        "value": {"action": "confirm_create_proof_template", "session_id": session_id},
+                                    }
+                                ],
+                            },
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "name": "cancel_create_proof_template",
+                                        "text": {"tag": "plain_text", "content": "取消"},
+                                        "type": "default",
+                                        "value": {"action": "cancel_create_proof_template", "session_id": session_id},
+                                    }
+                                ],
+                            },
+                        ],
+                    },
+                ],
+            }
+        )
         return {
             "schema": "2.0",
             "config": {"wide_screen_mode": True, "update_multi": True},
@@ -289,64 +354,7 @@
                 "title": {"tag": "plain_text", "content": "确认创建模板"},
                 "subtitle": {"tag": "plain_text", "content": "第 2 步：确认并保存"},
             },
-            "body": {
-                "elements": [
-                    {"tag": "markdown", "content": f"**证明类型**：{proof_type_name}\n**上传文件**：{file_name}"},
-                    {"tag": "markdown", "content": "**识别到的变量**"},
-                    {"tag": "markdown", "content": fields_text},
-                    {"tag": "markdown", "content": "**模板正文预览**"},
-                    {"tag": "markdown", "content": preview_text or "模板正文为空"},
-                    {
-                        "tag": "form",
-                        "name": "create_template_confirm_form",
-                        "elements": [
-                            {
-                                "tag": "input",
-                                "name": "template_name",
-                                "label": {"tag": "plain_text", "content": "模板名称"},
-                                "label_position": "top",
-                                "value": default_template_name,
-                                "default_value": default_template_name,
-                                "placeholder": {"tag": "plain_text", "content": "请输入模板名称"},
-                            },
-                            {
-                                "tag": "column_set",
-                                "columns": [
-                                    {
-                                        "tag": "column",
-                                        "width": "weighted",
-                                        "weight": 1,
-                                        "elements": [
-                                            {
-                                                "tag": "button",
-                                                "name": "confirm_create_proof_template",
-                                                "text": {"tag": "plain_text", "content": "确认保存"},
-                                                "type": "primary",
-                                                "action_type": "form_submit",
-                                                "value": {"action": "confirm_create_proof_template", "session_id": session_id},
-                                            }
-                                        ],
-                                    },
-                                    {
-                                        "tag": "column",
-                                        "width": "weighted",
-                                        "weight": 1,
-                                        "elements": [
-                                            {
-                                                "tag": "button",
-                                                "name": "cancel_create_proof_template",
-                                                "text": {"tag": "plain_text", "content": "取消"},
-                                                "type": "default",
-                                                "value": {"action": "cancel_create_proof_template", "session_id": session_id},
-                                            }
-                                        ],
-                                    },
-                                ],
-                            },
-                        ],
-                    },
-                ]
-            },
+            "body": {"elements": elements},
         }
 
     @staticmethod
