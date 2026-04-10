@@ -44,7 +44,7 @@ class CreateProofTemplateSkill:
             return {"reply_type": "text", "content": "已退出创建证明模板流程。"}
 
         if session.status == self.WAITING_FILE_UPLOAD:
-            return {"reply_type": "text", "content": "请上传模板文件（仅支持 .docx）。"}
+            return {"reply_type": "text", "content": "请上传模板文件（支持 .doc / .docx）。"}
 
         if session.status == self.WAITING_CONFIRM:
             return {"reply_type": "text", "content": "请在上一张确认卡片上点击确认保存或取消。"}
@@ -90,7 +90,7 @@ class CreateProofTemplateSkill:
         self.session_repository.save(session)
 
         return (
-            {"reply_type": "text", "content": f"已选择【{proof_type.name}】。请上传 Word 模板（.docx）。"},
+            {"reply_type": "text", "content": f"已选择【{proof_type.name}】。请上传 Word 模板（.doc / .docx）。"},
             "success",
         )
 
@@ -103,41 +103,61 @@ class CreateProofTemplateSkill:
             detail = self.feishu_client.get_file_detail(file_key, message_id=message_id)
             file_name = detail.get("file_name", "")
 
-        if not file_name.lower().endswith(".docx"):
-            return {"reply_type": "text", "content": "仅支持 .docx 文件，请重新上传。"}
+        if Path(file_name).suffix.lower() not in {".doc", ".docx"}:
+            return {"reply_type": "text", "content": "仅支持 .doc 或 .docx 文件，请重新上传。"}
 
         context = self.session_repository.load_context(session)
         proof_type_id = context.get("proof_type_id")
         proof_type_name = context.get("proof_type_name", "")
         if not proof_type_id:
-            return {"reply_type": "text", "content": "会话上下文缺失证明类型，请重新发起创建模板。"}
+            return {"reply_type": "text", "content": "会话上下文缺少证明类型，请重新发起创建模板。"}
 
         incoming_dir = settings.template_storage_path / "_incoming"
         incoming_dir.mkdir(parents=True, exist_ok=True)
         local_path = incoming_dir / f"{session.id}_{Path(file_name).name}"
         self.feishu_client.download_file(file_key, str(local_path), message_id=message_id)
+        working_template_path = self.document_service.ensure_docx_template(
+            local_path,
+            incoming_dir / f"{session.id}_{Path(file_name).stem}.docx",
+        )
 
-        fields = self.document_service.scan_template_fields(local_path)
-        preview = self.document_service.preview_template_text(local_path)
+        fields = self.document_service.scan_template_fields(working_template_path)
+        preview = self.document_service.preview_template_text(working_template_path)
         default_template_name = Path(file_name).stem
         preview_image_key = ""
+        preview_image_keys: list[str] = []
         try:
             preview_dir = settings.template_storage_path / "_preview"
-            preview_path = preview_dir / f"{session.id}.png"
-            self.document_service.render_template_preview_image(local_path, preview_path, title=default_template_name)
-            preview_image_key = self.feishu_client.upload_image(str(preview_path)).get("image_key", "")
+            preview_paths = self.document_service.render_template_preview_images(
+                local_path,
+                preview_dir,
+                str(session.id),
+                title=default_template_name,
+                fields=fields,
+                fallback_template_path=working_template_path,
+                max_pages=10,
+            )
+            for preview_path in preview_paths:
+                image_key = self.feishu_client.upload_image(str(preview_path)).get("image_key", "")
+                if image_key:
+                    preview_image_keys.append(image_key)
+            preview_image_key = preview_image_keys[0] if preview_image_keys else ""
         except Exception:
             preview_image_key = ""
+            preview_image_keys = []
 
         context.update(
             {
                 "proof_type_id": int(proof_type_id),
                 "proof_type_name": proof_type_name,
                 "uploaded_file_path": str(local_path),
+                "uploaded_working_file_path": str(working_template_path),
                 "uploaded_file_name": file_name,
                 "detected_fields": fields,
                 "preview_text": preview,
                 "preview_image_key": preview_image_key,
+                "preview_image_keys": preview_image_keys,
+                "preview_page_index": 0,
                 "default_template_name": default_template_name,
             }
         )
@@ -154,9 +174,47 @@ class CreateProofTemplateSkill:
                 fields=fields,
                 preview_text=preview,
                 preview_image_key=preview_image_key,
+                preview_image_keys=preview_image_keys,
+                current_preview_page=0,
                 file_name=file_name,
             ),
         }
+
+    def preview_page(self, session_id: int, page_index: int, form_value: dict | None = None) -> tuple[dict, str]:
+        session = self.session_repository.get_by_id(session_id)
+        if not session or session.skill_name != self.SKILL_NAME or session.status != self.WAITING_CONFIRM:
+            return ({"reply_type": "text", "content": "当前模板确认卡片已失效，请重新发起创建模板。"}, "warning")
+
+        context = self.session_repository.load_context(session)
+        image_keys = context.get("preview_image_keys") or ([context.get("preview_image_key")] if context.get("preview_image_key") else [])
+        if not image_keys:
+            return ({"reply_type": "text", "content": "当前模板没有可翻页的预览图。"}, "warning")
+
+        if form_value and form_value.get("template_name"):
+            context["default_template_name"] = form_value.get("template_name")
+
+        current_page = max(0, min(int(page_index), len(image_keys) - 1))
+        context["preview_page_index"] = current_page
+        session.context_json = self.session_repository.dump_context(context)
+        self.session_repository.save(session)
+
+        return (
+            {
+                "reply_type": "card",
+                "content": FeishuCardFactory.confirm_create_proof_template_card(
+                    session_id=session.id,
+                    proof_type_name=context.get("proof_type_name", ""),
+                    default_template_name=context.get("default_template_name", ""),
+                    fields=context.get("detected_fields", []),
+                    preview_text=context.get("preview_text", ""),
+                    preview_image_key=image_keys[current_page],
+                    preview_image_keys=image_keys,
+                    current_preview_page=current_page,
+                    file_name=context.get("uploaded_file_name", ""),
+                ),
+            },
+            "success",
+        )
 
     def confirm(self, session_id: int, form_value: dict) -> tuple[dict, str, str]:
         session = self.session_repository.get_by_id(session_id)
@@ -171,6 +229,7 @@ class CreateProofTemplateSkill:
         source_path = context.get("uploaded_file_path")
         proof_type_id = context.get("proof_type_id")
         proof_type_name = context.get("proof_type_name", "")
+        detected_fields = context.get("detected_fields", [])
         if not source_path or not proof_type_id:
             return ({"reply_type": "text", "content": "会话上下文不完整，请重新发起创建模板。"}, "error", "")
 
@@ -178,6 +237,7 @@ class CreateProofTemplateSkill:
             template = self.proof_template_service.create_from_local_file(
                 ProofTemplateCreateDTO(name=template_name, proof_type_id=int(proof_type_id), status="ENABLED"),
                 Path(source_path),
+                detected_fields=detected_fields,
             )
         except BizException as exc:
             return ({"reply_type": "text", "content": f"模板保存失败：{exc.message}"}, "error", template_name)

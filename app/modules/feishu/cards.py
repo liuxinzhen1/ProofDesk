@@ -1,4 +1,4 @@
-﻿class FeishuCardFactory:
+class FeishuCardFactory:
     @staticmethod
     def capability_chooser_card() -> dict:
         return {
@@ -280,21 +280,70 @@
         preview_text: str,
         preview_image_key: str,
         file_name: str,
+        preview_image_keys: list[str] | None = None,
+        current_preview_page: int = 0,
     ) -> dict:
+        image_keys = preview_image_keys or ([preview_image_key] if preview_image_key else [])
+        total_pages = len(image_keys)
+        current_preview_page = max(0, min(current_preview_page, total_pages - 1)) if total_pages else 0
         elements = [
             {"tag": "markdown", "content": f"**证明类型**：{proof_type_name}\n**上传文件**：{file_name}"},
         ]
-        if preview_image_key:
+        if image_keys:
             elements.extend(
                 [
-                    {"tag": "markdown", "content": "**模板可视化预览**"},
+                    {"tag": "markdown", "content": f"**模板可视化预览**  ·  第 {current_preview_page + 1} / {total_pages} 页"},
                     {
                         "tag": "img",
-                        "img_key": preview_image_key,
+                        "img_key": image_keys[current_preview_page],
                         "alt": {"tag": "plain_text", "content": "模板预览图"},
                     },
                 ]
             )
+            if total_pages > 1:
+                elements.append(
+                    {
+                        "tag": "column_set",
+                        "columns": [
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "text": {"tag": "plain_text", "content": "上一页"},
+                                        "type": "primary",
+                                        "disabled": current_preview_page <= 0,
+                                        "value": {
+                                            "action": "template_preview_page",
+                                            "session_id": session_id,
+                                            "page_index": current_preview_page - 1,
+                                        },
+                                    }
+                                ],
+                            },
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "text": {"tag": "plain_text", "content": "下一页"},
+                                        "type": "primary",
+                                        "disabled": current_preview_page >= total_pages - 1,
+                                        "value": {
+                                            "action": "template_preview_page",
+                                            "session_id": session_id,
+                                            "page_index": current_preview_page + 1,
+                                        },
+                                    }
+                                ],
+                            },
+                        ],
+                    }
+                )
         elements.append(
             {
                 "tag": "form",
@@ -539,3 +588,4 @@
                 }
             ],
         }
+

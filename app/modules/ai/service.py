@@ -1,4 +1,4 @@
-﻿import json
+import json
 import re
 
 import httpx
@@ -176,3 +176,4 @@ class AIService:
                 if candidate and candidate not in blacklist:
                     return candidate
         return None
+

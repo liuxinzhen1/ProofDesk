@@ -13,3 +13,4 @@ class AIExtractionResult(BaseModel):
     proof_type_name: str | None = None
     target_employee_name: str | None = None
     fields: dict[str, Any] = Field(default_factory=dict)
+

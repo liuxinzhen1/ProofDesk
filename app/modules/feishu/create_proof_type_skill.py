@@ -156,7 +156,7 @@ class CreateProofTypeSkill:
     def cancel(self, session_id: int) -> tuple[dict, str]:
         session = self.session_repository.get_by_id(session_id)
         if not session or session.skill_name != self.SKILL_NAME or session.status == "DONE":
-            return ({"reply_type": "text", "content": "????????"}, "warning")
+            return ({"reply_type": "text", "content": "当前会话已结束。"}, "warning")
         self.session_repository.finish(session)
         return ({"reply_type": "text", "content": self.runtime_skill.definition.messages.cancel_message}, "warning")
 

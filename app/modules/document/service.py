@@ -21,10 +21,25 @@ PREVIEW_FONT_PATHS = [
     Path("C:/Windows/Fonts/simhei.ttf"),
     Path("C:/Windows/Fonts/simsun.ttc"),
 ]
+SUPPORTED_TEMPLATE_SUFFIXES = {".doc", ".docx"}
 
 
 class DocumentService:
+    def ensure_docx_template(self, source_path: Path, output_path: Path | None = None) -> Path:
+        suffix = source_path.suffix.lower()
+        if suffix == ".docx":
+            return source_path
+        if suffix != ".doc":
+            raise BizException("仅支持上传 .doc 或 .docx 模板", error_code="TEMPLATE_FILE_INVALID")
+
+        target_path = output_path or source_path.with_suffix(".docx")
+        return self._convert_doc_to_docx(source_path, target_path)
+
     def scan_template_fields(self, template_path: Path) -> list[str]:
+        template_path = self.ensure_docx_template(
+            template_path,
+            settings.template_storage_path / "_converted" / f"{template_path.stem}.docx",
+        )
         placeholders: set[str] = set()
         with zipfile.ZipFile(template_path, "r") as zf:
             for item in zf.infolist():
@@ -35,6 +50,10 @@ class DocumentService:
         return sorted(placeholders)
 
     def preview_template_text(self, template_path: Path, max_length: int = 600) -> str:
+        template_path = self.ensure_docx_template(
+            template_path,
+            settings.template_storage_path / "_converted" / f"{template_path.stem}.docx",
+        )
         raw_xml = self._read_document_xml(template_path)
         text = self._xml_to_visible_text(raw_xml)
         if not text:
@@ -43,11 +62,40 @@ class DocumentService:
             return text[:max_length] + "..."
         return text
 
-    def render_template_preview_image(self, template_path: Path, output_path: Path, title: str = "模板预览") -> Path:
+    def render_template_preview_image(
+        self,
+        template_path: Path,
+        output_path: Path,
+        title: str = "模板预览",
+        fields: list[str] | None = None,
+        fallback_template_path: Path | None = None,
+    ) -> Path:
         try:
-            return self._render_exact_preview_image(template_path, output_path)
+            return self._render_exact_preview_image(template_path, output_path, fields=fields)
         except Exception:
-            return self._render_fallback_preview_image(template_path, output_path, title=title)
+            return self._render_fallback_preview_image(fallback_template_path or template_path, output_path, title=title)
+
+    def render_template_preview_images(
+        self,
+        template_path: Path,
+        output_dir: Path,
+        file_stem: str,
+        title: str = "模板预览",
+        fields: list[str] | None = None,
+        fallback_template_path: Path | None = None,
+        max_pages: int = 10,
+    ) -> list[Path]:
+        try:
+            return self._render_exact_preview_images(
+                template_path,
+                output_dir,
+                file_stem,
+                fields=fields,
+                max_pages=max_pages,
+            )
+        except Exception:
+            fallback_path = output_dir / f"{file_stem}_1.png"
+            return [self._render_fallback_preview_image(fallback_template_path or template_path, fallback_path, title=title)]
 
     def generate_from_template(self, template_path: Path, application_no: str, data: dict) -> dict:
         required_fields = self.scan_template_fields(template_path)
@@ -57,12 +105,18 @@ class DocumentService:
 
         generated_dir = settings.generated_storage_path / application_no
         generated_dir.mkdir(parents=True, exist_ok=True)
-        word_path = generated_dir / f"{application_no}.docx"
+        source_suffix = template_path.suffix.lower()
+        word_suffix = ".doc" if source_suffix == ".doc" else ".docx"
+        word_path = generated_dir / f"{application_no}{word_suffix}"
         pdf_path = generated_dir / f"{application_no}.pdf"
         zip_path = settings.export_storage_path / f"{application_no}.zip"
 
-        self._replace_docx_content(template_path, word_path, data)
-        self._convert_pdf(word_path, pdf_path)
+        if source_suffix == ".doc":
+            self._replace_word_content(template_path, word_path, data)
+            self._export_word_to_pdf(word_path, pdf_path)
+        else:
+            self._replace_docx_content(template_path, word_path, data)
+            self._convert_pdf(word_path, pdf_path)
         self._zip_files(zip_path, [word_path, pdf_path])
         return {"word_path": word_path, "pdf_path": pdf_path, "zip_path": zip_path}
 
@@ -77,6 +131,80 @@ class DocumentService:
                             text = re.sub(r"\{\{\s*" + re.escape(key) + r"\s*\}\}", str(value), text)
                         content = text.encode("utf-8")
                     dest.writestr(item, content)
+
+    def _replace_word_content(self, source_path: Path, output_path: Path, data: dict) -> None:
+        source = source_path.resolve()
+        target = output_path.resolve()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            target.unlink()
+
+        pythoncom = None
+        word = None
+        try:
+            import pythoncom
+            import win32com.client
+
+            pythoncom.CoInitialize()
+            word = win32com.client.DispatchEx("Word.Application")
+            word.Visible = False
+            word.DisplayAlerts = 0
+            try:
+                doc = word.Documents.Open(str(source), ReadOnly=False, ConfirmConversions=False)
+                try:
+                    for key, value in data.items():
+                        for placeholder in self._placeholder_variants(str(key)):
+                            self._replace_word_placeholder(doc, placeholder, str(value))
+
+                    file_format = 0 if target.suffix.lower() == ".doc" else 16
+                    doc.SaveAs2(str(target), FileFormat=file_format)
+                finally:
+                    doc.Close(False)
+            finally:
+                if word is not None:
+                    word.Quit()
+                if pythoncom is not None:
+                    pythoncom.CoUninitialize()
+        except Exception as exc:
+            raise BizException(f"Word 妯℃澘濉厖澶辫触: {exc}", error_code="WORD_TEMPLATE_FILL_FAILED") from exc
+
+        if not target.exists():
+            raise BizException("Word 妯℃澘濉厖澶辫触锛屾湭鐢熸垚鏂囦欢", error_code="WORD_TEMPLATE_FILL_FAILED")
+
+    def _replace_word_placeholder(self, doc, placeholder: str, value: str) -> None:
+        for story_type in range(1, 18):
+            try:
+                story_range = doc.StoryRanges(story_type)
+            except Exception:
+                continue
+            while story_range is not None:
+                self._replace_word_range(story_range, placeholder, value)
+                try:
+                    story_range = story_range.NextStoryRange
+                except Exception:
+                    story_range = None
+
+    def _replace_word_range(self, story_range, placeholder: str, value: str) -> None:
+        finder = story_range.Find
+        finder.ClearFormatting()
+        finder.Replacement.ClearFormatting()
+        finder.Text = placeholder
+        finder.Replacement.Text = value
+        finder.Forward = True
+        finder.Wrap = 1
+        finder.Format = False
+        finder.MatchCase = False
+        finder.MatchWholeWord = False
+        finder.MatchWildcards = False
+        finder.Execute(Replace=2)
+
+    def _placeholder_variants(self, field: str) -> list[str]:
+        return [
+            f"{{{{{field}}}}}",
+            f"{{{{ {field} }}}}",
+            f"{{{{{field} }}}}",
+            f"{{{{ {field}}}}}",
+        ]
 
     def _convert_pdf(self, word_path: Path, pdf_path: Path) -> None:
         try:
@@ -96,38 +224,132 @@ class DocumentService:
             except KeyError:
                 raise BizException("无法读取模板正文", error_code="DOCUMENT_BODY_NOT_FOUND")
 
-    def _render_exact_preview_image(self, template_path: Path, output_path: Path) -> Path:
-        output_path.parent.mkdir(parents=True, exist_ok=True)
+    def _convert_doc_to_docx(self, source_path: Path, target_path: Path) -> Path:
+        source = source_path.resolve()
+        target = target_path.resolve()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            target.unlink()
+        pythoncom = None
+        word = None
+        try:
+            import pythoncom
+            import win32com.client
+
+            pythoncom.CoInitialize()
+            word = win32com.client.DispatchEx("Word.Application")
+            word.Visible = False
+            word.DisplayAlerts = 0
+            try:
+                doc = word.Documents.Open(str(source), ReadOnly=True, ConfirmConversions=False)
+                try:
+                    # 16 is wdFormatXMLDocument, the standard .docx format.
+                    doc.SaveAs2(str(target), FileFormat=16)
+                finally:
+                    doc.Close(False)
+            finally:
+                if word is not None:
+                    word.Quit()
+                if pythoncom is not None:
+                    pythoncom.CoUninitialize()
+        except Exception as exc:
+            raise BizException(f".doc 模板转换失败，请确认服务器可正常调用 Microsoft Word: {exc}", error_code="DOC_CONVERT_FAILED") from exc
+
+        if not target.exists():
+            raise BizException(".doc 模板转换失败，未生成 .docx 文件", error_code="DOC_CONVERT_FAILED")
+        return target
+
+    def _export_word_to_pdf(self, source_path: Path, pdf_path: Path) -> Path:
+        source = source_path.resolve()
+        target = pdf_path.resolve()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            target.unlink()
+        pythoncom = None
+        word = None
+        try:
+            import pythoncom
+            import win32com.client
+
+            pythoncom.CoInitialize()
+            word = win32com.client.Dispatch("Word.Application")
+            word.Visible = False
+            word.DisplayAlerts = 0
+            try:
+                doc = word.Documents.Open(str(source), ReadOnly=True, ConfirmConversions=False)
+                try:
+                    doc.ExportAsFixedFormat(OutputFileName=str(target), ExportFormat=17)
+                finally:
+                    doc.Close(False)
+            finally:
+                if word is not None:
+                    word.Quit()
+                if pythoncom is not None:
+                    pythoncom.CoUninitialize()
+        except Exception as exc:
+            raise BizException(f"模板预览 PDF 生成失败: {exc}", error_code="DOCUMENT_PREVIEW_PDF_FAILED") from exc
+        if not target.exists():
+            raise BizException("模板预览 PDF 生成失败", error_code="DOCUMENT_PREVIEW_PDF_FAILED")
+        return target
+
+    def _render_exact_preview_image(self, template_path: Path, output_path: Path, fields: list[str] | None = None) -> Path:
+        generated = self._render_exact_preview_images(
+            template_path,
+            output_path.parent,
+            output_path.stem,
+            fields=fields,
+            max_pages=1,
+        )
+        first_page = generated[0]
+        if first_page != output_path:
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            first_page.replace(output_path)
+        return output_path
+
+    def _render_exact_preview_images(
+        self,
+        template_path: Path,
+        output_dir: Path,
+        file_stem: str,
+        fields: list[str] | None = None,
+        max_pages: int = 10,
+    ) -> list[Path]:
+        output_dir.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="proofdesk_preview_") as temp_dir:
             pdf_path = Path(temp_dir) / f"{template_path.stem}.pdf"
-            convert(str(template_path), str(pdf_path))
-            if not pdf_path.exists():
-                raise BizException("模板预览 PDF 生成失败", error_code="DOCUMENT_PREVIEW_PDF_FAILED")
+            self._export_word_to_pdf(template_path, pdf_path)
 
             doc = fitz.open(pdf_path)
             try:
                 if doc.page_count == 0:
                     raise BizException("模板预览 PDF 为空", error_code="DOCUMENT_PREVIEW_PDF_EMPTY")
-                page = doc[0]
                 zoom = 2.0
                 matrix = fitz.Matrix(zoom, zoom)
-                pix = page.get_pixmap(matrix=matrix, alpha=False)
-                image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-                draw = ImageDraw.Draw(image)
                 font = self._load_font(22)
+                preview_fields = fields or self.scan_template_fields(template_path)
+                output_paths: list[Path] = []
 
-                for field in self.scan_template_fields(template_path):
-                    placeholder = f"{{{{{field}}}}}"
-                    rects = page.search_for(placeholder)
-                    for rect in rects:
-                        x0 = rect.x0 * zoom
-                        y0 = rect.y0 * zoom
-                        x1 = rect.x1 * zoom
-                        y1 = rect.y1 * zoom
-                        self._draw_placeholder_overlay(draw, font, field, x0, y0, x1, y1)
+                for page_index in range(min(doc.page_count, max_pages)):
+                    page = doc[page_index]
+                    pix = page.get_pixmap(matrix=matrix, alpha=False)
+                    image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
+                    draw = ImageDraw.Draw(image)
 
-                image.save(output_path, format="PNG")
-                return output_path
+                    for field in preview_fields:
+                        placeholder = f"{{{{{field}}}}}"
+                        rects = page.search_for(placeholder)
+                        for rect in rects:
+                            x0 = rect.x0 * zoom
+                            y0 = rect.y0 * zoom
+                            x1 = rect.x1 * zoom
+                            y1 = rect.y1 * zoom
+                            self._draw_placeholder_overlay(draw, font, field, x0, y0, x1, y1)
+
+                    output_path = output_dir / f"{file_stem}_{page_index + 1}.png"
+                    image.save(output_path, format="PNG")
+                    output_paths.append(output_path)
+
+                return output_paths
             finally:
                 doc.close()
 

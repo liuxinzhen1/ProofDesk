@@ -157,7 +157,7 @@ class FeishuService:
         event = getattr(data, "event", None)
         if event is None:
             logger.warning("card action event empty")
-            return P2CardActionTriggerResponse({"toast": {"type": "error", "content": "卡片事件为空"}})
+            return P2CardActionTriggerResponse({"toast": {"type": "error", "content": "鍗＄墖浜嬩欢涓虹┖"}})
         action = getattr(event, "action", None)
         context = getattr(event, "context", None)
         operator = getattr(event, "operator", None)
@@ -217,19 +217,29 @@ class FeishuService:
             self._dispatch_reply(chat_id, result)
             return {"toast": {"type": toast_type, "content": result.get("content", "")}}
 
+        if action == "template_preview_page":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            page_index = self._parse_int_id(action_value.get("page_index"))
+            if page_index is None:
+                return {"toast": {"type": "warning", "content": "预览页码无效"}}
+            result, toast_type = self.create_proof_template_skill.preview_page(session_id, page_index, form_value)
+            if result.get("reply_type") != "card":
+                return {"toast": {"type": toast_type, "content": result.get("content", "处理完成")}}
+            return {
+                "toast": {"type": toast_type, "content": "已切换预览页"},
+                "card": {"type": "raw", "data": result["content"]},
+            }
+
         if action == "confirm_create_proof_template":
             if session_id is None:
                 return {"toast": {"type": "error", "content": "缺少会话标识"}}
             result, toast_type, template_name = self.create_proof_template_skill.confirm(session_id, form_value)
-            self._dispatch_reply(chat_id, result)
             if toast_type != "success":
                 return {"toast": {"type": toast_type, "content": result.get("content", "处理完成")}}
             return {
                 "toast": {"type": "success", "content": "模板已创建"},
-                "card": {
-                    "type": "raw",
-                    "data": FeishuCardFactory.processed_create_proof_template_card(template_name, status="confirmed"),
-                },
+                "card": {"type": "raw", "data": FeishuCardFactory.processed_create_proof_template_card(template_name, status="confirmed")},
             }
 
         if action == "cancel_create_proof_template":
@@ -239,10 +249,7 @@ class FeishuService:
             self._dispatch_reply(chat_id, result)
             return {
                 "toast": {"type": toast_type, "content": "已取消"},
-                "card": {
-                    "type": "raw",
-                    "data": FeishuCardFactory.processed_create_proof_template_card(template_name, status="cancelled"),
-                },
+                "card": {"type": "raw", "data": FeishuCardFactory.processed_create_proof_template_card(template_name, status="cancelled")},
             }
 
         if action == "confirm_create_proof_type":
@@ -253,10 +260,7 @@ class FeishuService:
             self._dispatch_reply(chat_id, result)
             return {
                 "toast": {"type": toast_type, "content": "创建证明类型已处理" if toast_type == "success" else result.get("content", "处理完成")},
-                "card": {
-                    "type": "raw",
-                    "data": FeishuCardFactory.processed_create_proof_type_card(proof_type_name, status="confirmed"),
-                },
+                "card": {"type": "raw", "data": FeishuCardFactory.processed_create_proof_type_card(proof_type_name, status="confirmed")},
             }
 
         if action == "cancel_create_proof_type":
@@ -267,10 +271,7 @@ class FeishuService:
             self._dispatch_reply(chat_id, result)
             return {
                 "toast": {"type": toast_type, "content": "已取消"},
-                "card": {
-                    "type": "raw",
-                    "data": FeishuCardFactory.processed_create_proof_type_card(proof_type_name, status="cancelled"),
-                },
+                "card": {"type": "raw", "data": FeishuCardFactory.processed_create_proof_type_card(proof_type_name, status="cancelled")},
             }
 
         if action == "select_proof_type":
@@ -312,7 +313,6 @@ class FeishuService:
             return {"toast": {"type": "warning", "content": "申请已取消"}}
 
         return {"toast": {"type": "info", "content": "未处理的交互动作"}}
-
     def _dispatch_reply(self, chat_id: str, result: dict, reply_message_id: str | None = None) -> None:
         if not chat_id and not reply_message_id:
             logger.warning("skip dispatch because chat_id and reply_message_id are both empty")
@@ -409,27 +409,12 @@ class FeishuService:
     @staticmethod
     def _build_capability_reply(capability: str | None) -> dict:
         if capability == "create_proof_type":
-            return {
-                "reply_type": "text",
-                "content": "请问需要创建的证明类型的名字是什么？",
-            }
+            return {"reply_type": "text", "content": "请问需要创建的证明类型的名字是什么？"}
         if capability == "create_proof_template":
-            return {
-                "reply_type": "text",
-                "content": "你现在要创建证明模板。下一步我们单独把“模板创建流程”收敛好，这里先作为模板创建入口。",
-            }
+            return {"reply_type": "text", "content": "你现在要创建证明模板，请先选择证明类型并上传 Word 模板。"}
         if capability == "query_proof_template":
-            return {
-                "reply_type": "text",
-                "content": "你现在要查询证明模板。下一步我们单独把“模板查询流程”收敛好，这里先作为模板查询入口。",
-            }
+            return {"reply_type": "text", "content": "你现在要查询证明模板。"}
         if capability == "generate_proof":
-            return {
-                "reply_type": "text",
-                "content": "你现在要生成证明文件。你可以直接说：我要开在职证明",
-            }
-        return {
-            "reply_type": "card",
-            "content": FeishuCardFactory.capability_chooser_card(),
-        }
+            return {"reply_type": "text", "content": "你现在要生成证明文件。你可以直接说：我要开在职证明。"}
+        return {"reply_type": "card", "content": FeishuCardFactory.capability_chooser_card()}
 
