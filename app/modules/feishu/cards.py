@@ -282,6 +282,8 @@ class FeishuCardFactory:
         file_name: str,
         preview_image_keys: list[str] | None = None,
         current_preview_page: int = 0,
+        inferred_fields: list[str] | None = None,
+        inferred_replacements: list[dict] | None = None,
     ) -> dict:
         image_keys = preview_image_keys or ([preview_image_key] if preview_image_key else [])
         total_pages = len(image_keys)
@@ -344,6 +346,34 @@ class FeishuCardFactory:
                         ],
                     }
                 )
+        else:
+            elements.append(
+                {
+                    "tag": "markdown",
+                    "content": "> 棰勮鏆傛椂涓嶅彲鐢ㄣ€傚彲鍏堢偣鍑讳笅鏂圭殑`涓嬭浇澶勭悊鍚庢ā鏉?`鏌ョ湅褰撳墠澶勭悊缁撴灉銆?",
+                }
+            )
+        if inferred_replacements:
+            replacement_lines = []
+            for item in inferred_replacements[:12]:
+                name = item.get("name", "")
+                original_text = item.get("original_text", "")
+                if name and original_text:
+                    replacement_lines.append(f"- {original_text} → {{{{{name}}}}}")
+            if replacement_lines:
+                elements.append(
+                    {
+                        "tag": "markdown",
+                        "content": "**AI 已转换变量**\n" + "\n".join(replacement_lines),
+                    }
+                )
+        elif inferred_fields:
+            elements.append(
+                {
+                    "tag": "markdown",
+                    "content": "**AI 识别变量**：" + "、".join(inferred_fields),
+                }
+            )
         elements.append(
             {
                 "tag": "form",
@@ -373,6 +403,20 @@ class FeishuCardFactory:
                                         "type": "primary",
                                         "action_type": "form_submit",
                                         "value": {"action": "confirm_create_proof_template", "session_id": session_id},
+                                    }
+                                ],
+                            },
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "name": "download_processed_template",
+                                        "text": {"tag": "plain_text", "content": "下载处理后模板"},
+                                        "type": "default",
+                                        "value": {"action": "download_processed_template", "session_id": session_id},
                                     }
                                 ],
                             },

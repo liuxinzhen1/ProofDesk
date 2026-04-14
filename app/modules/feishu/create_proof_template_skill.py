@@ -1,9 +1,11 @@
+import re
 from pathlib import Path
 
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.exception import BizException
+from app.modules.ai.service import AIService
 from app.modules.document.service import DocumentService
 from app.modules.feishu.cards import FeishuCardFactory
 from app.modules.feishu.client import FeishuClient
@@ -27,10 +29,12 @@ class CreateProofTemplateSkill:
         proof_type_repository: ProofTypeRepository,
         proof_template_service: ProofTemplateService,
         document_service: DocumentService,
+        ai_service: AIService,
     ):
         self.proof_type_repository = proof_type_repository
         self.proof_template_service = proof_template_service
         self.document_service = document_service
+        self.ai_service = ai_service
         self.session_repository = FeishuSessionRepository(db)
         self.feishu_client = FeishuClient()
 
@@ -44,7 +48,7 @@ class CreateProofTemplateSkill:
             return {"reply_type": "text", "content": "已退出创建证明模板流程。"}
 
         if session.status == self.WAITING_FILE_UPLOAD:
-            return {"reply_type": "text", "content": "请上传模板文件（支持 .doc / .docx）。"}
+            return {"reply_type": "text", "content": "请上传 .docx 模板文件。"}
 
         if session.status == self.WAITING_CONFIRM:
             return {"reply_type": "text", "content": "请在上一张确认卡片上点击确认保存或取消。"}
@@ -90,7 +94,7 @@ class CreateProofTemplateSkill:
         self.session_repository.save(session)
 
         return (
-            {"reply_type": "text", "content": f"已选择【{proof_type.name}】。请上传 Word 模板（.doc / .docx）。"},
+            {"reply_type": "text", "content": f"已选择【{proof_type.name}】。请上传 .docx Word 模板。"},
             "success",
         )
 
@@ -103,8 +107,8 @@ class CreateProofTemplateSkill:
             detail = self.feishu_client.get_file_detail(file_key, message_id=message_id)
             file_name = detail.get("file_name", "")
 
-        if Path(file_name).suffix.lower() not in {".doc", ".docx"}:
-            return {"reply_type": "text", "content": "仅支持 .doc 或 .docx 文件，请重新上传。"}
+        if Path(file_name).suffix.lower() != ".docx":
+            return {"reply_type": "text", "content": "仅支持上传 .docx 文件，请重新上传。"}
 
         context = self.session_repository.load_context(session)
         proof_type_id = context.get("proof_type_id")
@@ -116,6 +120,8 @@ class CreateProofTemplateSkill:
         incoming_dir.mkdir(parents=True, exist_ok=True)
         local_path = incoming_dir / f"{session.id}_{Path(file_name).name}"
         self.feishu_client.download_file(file_key, str(local_path), message_id=message_id)
+        original_uploaded_path = local_path
+        original_suffix = original_uploaded_path.suffix.lower()
         working_template_path = self.document_service.ensure_docx_template(
             local_path,
             incoming_dir / f"{session.id}_{Path(file_name).stem}.docx",
@@ -123,18 +129,51 @@ class CreateProofTemplateSkill:
 
         fields = self.document_service.scan_template_fields(working_template_path)
         preview = self.document_service.preview_template_text(working_template_path)
+        ai_replacements: list[dict] = []
+        inferred_fields: list[str] = []
+        delivery_file_path = working_template_path if original_suffix == ".doc" else local_path
+        if not fields:
+            ai_replacements = self._extract_template_replacements_with_ai(preview, proof_type_name, file_name)
+            if not ai_replacements:
+                return {"reply_type": "text", "content": "未识别到可替换变量。请在模板中补充明确的变量值，或使用 {{变量名}} 占位符后重新上传。"}
+            placeholder_source_path = working_template_path if original_suffix == ".doc" else original_uploaded_path
+            placeholderized_path = incoming_dir / f"{session.id}_{Path(file_name).stem}_placeholderized.docx"
+            if original_suffix == ".doc":
+                local_path = self.document_service.replace_docx_texts_with_placeholders_preserve_xml(
+                    placeholder_source_path,
+                    placeholderized_path,
+                    ai_replacements,
+                )
+            else:
+                local_path = self.document_service.replace_texts_with_placeholders(
+                    placeholder_source_path,
+                    placeholderized_path,
+                    ai_replacements,
+                )
+            delivery_file_path = local_path
+            working_template_path = local_path
+            fields = self.document_service.scan_template_fields(working_template_path)
+            if not fields:
+                return {"reply_type": "text", "content": "AI 已识别变量，但未能在 Word 中完成占位符替换。请检查模板原文是否清晰，或手动使用 {{变量名}} 后重新上传。"}
+            preview = self.document_service.preview_template_text(working_template_path)
+            inferred_fields = fields
         default_template_name = Path(file_name).stem
         preview_image_key = ""
         preview_image_keys: list[str] = []
+        field_occurrence_map = self.document_service.count_template_field_occurrences(working_template_path, fields)
         try:
             preview_dir = settings.template_storage_path / "_preview"
+            preview_template_path = Path(delivery_file_path)
             preview_paths = self.document_service.render_template_preview_images(
-                local_path,
+                preview_template_path,
                 preview_dir,
                 str(session.id),
                 title=default_template_name,
                 fields=fields,
-                fallback_template_path=working_template_path,
+                field_occurrence_map=field_occurrence_map,
+                replacement_hints=ai_replacements,
+                overlay_template_path=original_uploaded_path if ai_replacements else None,
+                fallback_template_path=preview_template_path,
                 max_pages=10,
             )
             for preview_path in preview_paths:
@@ -151,9 +190,13 @@ class CreateProofTemplateSkill:
                 "proof_type_id": int(proof_type_id),
                 "proof_type_name": proof_type_name,
                 "uploaded_file_path": str(local_path),
+                "uploaded_delivery_file_path": str(delivery_file_path),
                 "uploaded_working_file_path": str(working_template_path),
+                "uploaded_original_file_path": str(original_uploaded_path),
                 "uploaded_file_name": file_name,
                 "detected_fields": fields,
+                "inferred_fields": inferred_fields,
+                "ai_replacements": ai_replacements,
                 "preview_text": preview,
                 "preview_image_key": preview_image_key,
                 "preview_image_keys": preview_image_keys,
@@ -176,6 +219,8 @@ class CreateProofTemplateSkill:
                 preview_image_key=preview_image_key,
                 preview_image_keys=preview_image_keys,
                 current_preview_page=0,
+                inferred_fields=inferred_fields,
+                inferred_replacements=ai_replacements,
                 file_name=file_name,
             ),
         }
@@ -210,6 +255,8 @@ class CreateProofTemplateSkill:
                     preview_image_key=image_keys[current_page],
                     preview_image_keys=image_keys,
                     current_preview_page=current_page,
+                    inferred_fields=context.get("inferred_fields", []),
+                    inferred_replacements=context.get("ai_replacements", []),
                     file_name=context.get("uploaded_file_name", ""),
                 ),
             },
@@ -226,7 +273,7 @@ class CreateProofTemplateSkill:
         if not template_name:
             return ({"reply_type": "text", "content": "模板名称不能为空。"}, "error", "")
 
-        source_path = context.get("uploaded_file_path")
+        source_path = context.get("uploaded_delivery_file_path") or context.get("uploaded_file_path")
         proof_type_id = context.get("proof_type_id")
         proof_type_name = context.get("proof_type_name", "")
         detected_fields = context.get("detected_fields", [])
@@ -249,6 +296,19 @@ class CreateProofTemplateSkill:
             template_name,
         )
 
+    def get_processed_template_path(self, session_id: int) -> Path:
+        session = self.session_repository.get_by_id(session_id)
+        if not session or session.skill_name != self.SKILL_NAME or session.status != self.WAITING_CONFIRM:
+            raise BizException("当前模板确认卡片已失效，请重新上传模板。")
+        context = self.session_repository.load_context(session)
+        file_path = context.get("uploaded_delivery_file_path") or context.get("uploaded_file_path") or context.get("uploaded_working_file_path")
+        if not file_path:
+            raise BizException("当前会话中没有可下载的模板文件，请重新上传模板。")
+        path = Path(file_path)
+        if not path.exists():
+            raise BizException("处理后的模板文件不存在，请重新上传模板。")
+        return path
+
     def cancel(self, session_id: int) -> tuple[dict, str, str]:
         session = self.session_repository.get_by_id(session_id)
         if not session or session.skill_name != self.SKILL_NAME or session.status == "DONE":
@@ -257,6 +317,137 @@ class CreateProofTemplateSkill:
         template_name = context.get("default_template_name", "")
         self.session_repository.finish(session)
         return ({"reply_type": "text", "content": "已取消本次模板创建。"}, "warning", template_name)
+
+    def _extract_template_replacements_with_ai(self, template_text: str, proof_type_name: str, file_name: str) -> list[dict]:
+        normalized_template_text = self._normalize_template_text_for_ai(template_text)
+        prompt = (
+            "你是企业证明 Word 模板的变量识别器。"
+            "当前模板没有使用 {{变量}} 占位符，需要你从模板正文中识别后续生成证明时需要替换的原文值。"
+            "你必须返回每个变量的中文变量名、原文值、占位符和定位提示。"
+            "变量名称必须是简洁中文，例如：姓名、身份证号、公司名称、岗位、入职日期、离职日期、证明用途、开具日期、薪资金额、收件单位。"
+            "不要返回英文变量名、重复项、空值、明显异常值、固定标题、固定条款、标点或整句正文。"
+            "original_text 必须是模板正文中真实存在、需要被替换成变量的具体原文值。"
+            "placeholder 必须等于 {{中文变量名}}。"
+            "occurrence_hint 必须包含 original_text 附近的一小段原文，便于系统确认位置。"
+            "请只返回 JSON："
+            "{\"replacements\":[{\"name\":\"姓名\",\"original_text\":\"张三\",\"placeholder\":\"{{姓名}}\",\"occurrence_hint\":\"兹证明张三同志\"}]}。"
+            f"证明类型：{proof_type_name or '未知'}\n"
+            f"文件名：{file_name or '未知'}\n"
+            f"模板正文：{normalized_template_text[:4000]}"
+        )
+        result = self.ai_service._call_json(prompt)
+        items = result.get("replacements", []) if isinstance(result, dict) else []
+        replacements: list[dict] = []
+        seen: set[tuple[str, str]] = set()
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            name = self._clean_ai_text(item.get("name"))
+            original_text = str(item.get("original_text") or "").strip()
+            occurrence_hint = str(item.get("occurrence_hint") or "").strip()
+            if not name or not original_text:
+                continue
+            key = (name, original_text)
+            if key in seen:
+                continue
+            seen.add(key)
+            replacements.append(
+                {
+                    "name": name,
+                    "original_text": original_text,
+                    "placeholder": f"{{{{{name}}}}}",
+                    "occurrence_hint": occurrence_hint,
+                }
+            )
+        if replacements:
+            return replacements[:30]
+        return self._fallback_extract_template_replacements(normalized_template_text)[:30]
+
+    def _normalize_template_text_for_ai(self, template_text: str) -> str:
+        text = (template_text or "").replace("\xa0", " ").replace("\u3000", " ")
+        text = re.sub(r"[ \t]+", " ", text)
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        return text.strip()
+
+    def _fallback_extract_template_replacements(self, template_text: str) -> list[dict]:
+        text = self._normalize_template_text_for_ai(template_text)
+        replacements: list[dict] = []
+        seen: set[tuple[str, str]] = set()
+
+        def add(name: str, original_text: str, occurrence_hint: str = "") -> None:
+            value = (original_text or "").strip()
+            if not value:
+                return
+            key = (name, value)
+            if key in seen:
+                return
+            seen.add(key)
+            replacements.append(
+                {
+                    "name": name,
+                    "original_text": value,
+                    "placeholder": f"{{{{{name}}}}}",
+                    "occurrence_hint": (occurrence_hint or value).strip(),
+                }
+            )
+
+        person_match = re.search(r"兹证明\s*([^\s（(，,。；;：:\n]{2,20})\s*[（(]", text)
+        if person_match:
+            add("姓名", person_match.group(1), person_match.group(0))
+
+        id_match = re.search(r"(?:身份证号码|身份证号|证件号码|证件号)[:：]?\s*([0-9Xx]{15,18})", text)
+        if id_match:
+            add("身份证号", id_match.group(1), id_match.group(0))
+
+        position_match = re.search(r"(?:担任|任)\s*(.+?)\s*(?:职务|岗位)", text)
+        if position_match:
+            add("岗位", position_match.group(1), position_match.group(0))
+
+        company_name_label = re.search(r"单位名称[:：]\s*(.+?)(?:\n|单位地址[:：]|单位电话[:：]|经办人[:：]|$)", text)
+        if company_name_label:
+            add("公司名称", company_name_label.group(1), company_name_label.group(0))
+        else:
+            company_name_inline = re.search(r"(?:加入|于|在)\s*([^\n，。；;]{4,40}?公司)", text)
+            if company_name_inline:
+                add("公司名称", company_name_inline.group(1), company_name_inline.group(0))
+
+        address_match = re.search(r"单位地址[:：]\s*(.+?)(?:\n|单位电话[:：]|经办人[:：]|$)", text)
+        if address_match:
+            add("单位地址", address_match.group(1), address_match.group(0))
+
+        phone_match = re.search(r"单位电话[:：]\s*([-0-9 ]{7,20})", text)
+        if phone_match:
+            add("单位电话", phone_match.group(1), phone_match.group(0))
+
+        handler_match = re.search(r"经办人[:：]\s*([^\s，。；;：:\n]{2,20})", text)
+        if handler_match:
+            add("经办人", handler_match.group(1), handler_match.group(0))
+
+        income_match = re.search(r"平均月收入为人民币\s*([0-9,]+(?:\.[0-9]+)?)\s*元", text)
+        if income_match:
+            add("薪资金额", income_match.group(1), income_match.group(0))
+
+        income_upper_match = re.search(r"大写[:：]?\s*人民币\s*([^\n。；;）)]{2,30})", text)
+        if income_upper_match:
+            add("薪资金额大写", income_upper_match.group(1), income_upper_match.group(0))
+
+        date_matches = list(re.finditer(r"(20\d{2}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日)", text))
+        if date_matches:
+            add("开具日期", date_matches[-1].group(1), self._hint_window(text, date_matches[-1].start(), date_matches[-1].end()))
+            if len(date_matches) >= 2:
+                add("入职日期", date_matches[0].group(1), self._hint_window(text, date_matches[0].start(), date_matches[0].end()))
+            if len(date_matches) >= 3:
+                add("离职日期", date_matches[1].group(1), self._hint_window(text, date_matches[1].start(), date_matches[1].end()))
+
+        return replacements
+
+    def _hint_window(self, text: str, start: int, end: int, radius: int = 20) -> str:
+        left = max(0, start - radius)
+        right = min(len(text), end + radius)
+        return text[left:right].strip()
+
+    def _clean_ai_text(self, value: object) -> str:
+        return "".join(ch for ch in str(value or "").strip() if ch not in "{}<>《》[]【】（）()：:，,。；; \t\r\n")
 
     def _enabled_proof_types(self) -> list[dict]:
         items = self.proof_type_repository.list_enabled()

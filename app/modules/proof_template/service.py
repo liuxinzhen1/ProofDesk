@@ -20,8 +20,8 @@ class ProofTemplateService:
         self.document_service = document_service
 
     def create(self, dto: ProofTemplateCreateDTO, file: UploadFile) -> ProofTemplateVO:
-        if not file.filename or Path(file.filename).suffix.lower() not in {".doc", ".docx"}:
-            raise BizException("仅支持上传 .doc 或 .docx 模板", error_code="TEMPLATE_FILE_INVALID")
+        if not file.filename or Path(file.filename).suffix.lower() != ".docx":
+            raise BizException("仅支持上传 .docx 模板", error_code="TEMPLATE_FILE_INVALID")
 
         temp_path = settings.template_storage_path / f"_upload_{dto.proof_type_id}_{file.filename}"
         temp_path.parent.mkdir(parents=True, exist_ok=True)
@@ -34,8 +34,8 @@ class ProofTemplateService:
             raise BizException("绑定的证明类型不存在", error_code="PROOF_TYPE_NOT_FOUND")
         source_path = Path(source_path)
         source_suffix = source_path.suffix.lower()
-        if source_suffix not in {".doc", ".docx"}:
-            raise BizException("仅支持上传 .doc 或 .docx 模板", error_code="TEMPLATE_FILE_INVALID")
+        if source_suffix != ".docx":
+            raise BizException("仅支持上传 .docx 模板", error_code="TEMPLATE_FILE_INVALID")
 
         normalized_name = dto.name.strip()
         if self.repository.get_by_name_and_type(normalized_name, dto.proof_type_id):

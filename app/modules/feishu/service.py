@@ -1,6 +1,7 @@
 import json
 import logging
 from pathlib import Path
+import threading
 from typing import Any
 
 from lark_oapi.event.callback.model.p2_card_action_trigger import P2CardActionTriggerResponse
@@ -57,7 +58,7 @@ class FeishuService:
         self.intent_service = FeishuIntentService()
         self.capability_service = FeishuCapabilityService()
         self.create_proof_type_skill = CreateProofTypeSkill(db, proof_type_service, ai_service)
-        self.create_proof_template_skill = CreateProofTemplateSkill(db, proof_type_repository, proof_template_service, document_service)
+        self.create_proof_template_skill = CreateProofTemplateSkill(db, proof_type_repository, proof_template_service, document_service, ai_service)
         self.client = FeishuClient()
 
     def handle_message(self, open_id: str, chat_id: str, content: str, reply_message_id: str | None = None) -> dict:
@@ -204,7 +205,7 @@ class FeishuService:
                 result = self.create_proof_template_skill.start_from_capability_click(open_id, chat_id)
             else:
                 result = self._build_capability_reply(capability)
-            self._dispatch_reply(chat_id, result)
+            self._dispatch_reply_async(chat_id, result)
             return {"toast": {"type": "success", "content": "已切换到对应能力"}}
 
         if action == "choose_template_proof_type":
@@ -214,7 +215,7 @@ class FeishuService:
             if selected is None:
                 return {"toast": {"type": "warning", "content": "请选择证明类型"}}
             result, toast_type = self.create_proof_template_skill.choose_proof_type(session_id, selected)
-            self._dispatch_reply(chat_id, result)
+            self._dispatch_reply_async(chat_id, result)
             return {"toast": {"type": toast_type, "content": result.get("content", "")}}
 
         if action == "template_preview_page":
@@ -231,6 +232,20 @@ class FeishuService:
                 "card": {"type": "raw", "data": result["content"]},
             }
 
+        if action == "download_processed_template":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            try:
+                template_path = self.create_proof_template_skill.get_processed_template_path(session_id)
+                threading.Thread(
+                    target=self._send_processed_template_file,
+                    args=(chat_id, str(template_path)),
+                    daemon=True,
+                ).start()
+                return {"toast": {"type": "success", "content": "正在发送处理后模板文件"}}
+            except BizException as exc:
+                return {"toast": {"type": "error", "content": exc.message}}
+
         if action == "confirm_create_proof_template":
             if session_id is None:
                 return {"toast": {"type": "error", "content": "缺少会话标识"}}
@@ -246,7 +261,7 @@ class FeishuService:
             if session_id is None:
                 return {"toast": {"type": "error", "content": "缺少会话标识"}}
             result, toast_type, template_name = self.create_proof_template_skill.cancel(session_id)
-            self._dispatch_reply(chat_id, result)
+            self._dispatch_reply_async(chat_id, result)
             return {
                 "toast": {"type": toast_type, "content": "已取消"},
                 "card": {"type": "raw", "data": FeishuCardFactory.processed_create_proof_template_card(template_name, status="cancelled")},
@@ -257,7 +272,7 @@ class FeishuService:
                 return {"toast": {"type": "error", "content": "缺少会话标识"}}
             proof_type_name = (form_value.get("proof_type_name") or "").strip()
             result, toast_type = self.create_proof_type_skill.confirm(session_id, form_value)
-            self._dispatch_reply(chat_id, result)
+            self._dispatch_reply_async(chat_id, result)
             return {
                 "toast": {"type": toast_type, "content": "创建证明类型已处理" if toast_type == "success" else result.get("content", "处理完成")},
                 "card": {"type": "raw", "data": FeishuCardFactory.processed_create_proof_type_card(proof_type_name, status="confirmed")},
@@ -268,7 +283,7 @@ class FeishuService:
                 return {"toast": {"type": "error", "content": "缺少会话标识"}}
             proof_type_name = (form_value.get("proof_type_name") or "").strip()
             result, toast_type = self.create_proof_type_skill.cancel(session_id)
-            self._dispatch_reply(chat_id, result)
+            self._dispatch_reply_async(chat_id, result)
             return {
                 "toast": {"type": toast_type, "content": "已取消"},
                 "card": {"type": "raw", "data": FeishuCardFactory.processed_create_proof_type_card(proof_type_name, status="cancelled")},
@@ -279,7 +294,7 @@ class FeishuService:
                 return {"toast": {"type": "error", "content": "缺少申请单标识"}}
             selected = self._parse_option_value(option_value)
             result = self.app_service.select_proof_type(application_id, int(selected))
-            self._dispatch_reply(chat_id, result)
+            self._dispatch_reply_async(chat_id, result)
             return {"toast": {"type": "success", "content": "已选择证明类型"}}
 
         if action == "select_template":
@@ -287,32 +302,41 @@ class FeishuService:
                 return {"toast": {"type": "error", "content": "缺少申请单标识"}}
             selected = self._parse_option_value(option_value)
             result = self.app_service.select_template(application_id, int(selected))
-            self._dispatch_reply(chat_id, result)
+            self._dispatch_reply_async(chat_id, result)
             return {"toast": {"type": "success", "content": "已选择模板"}}
 
         if action == "fill_fields":
             if application_id is None:
                 return {"toast": {"type": "error", "content": "缺少申请单标识"}}
             result = self.app_service.fill_fields(application_id, form_value)
-            self._dispatch_reply(chat_id, result)
+            self._dispatch_reply_async(chat_id, result)
             return {"toast": {"type": "success", "content": "信息已提交"}}
 
         if action == "confirm_generate":
             if application_id is None:
                 return {"toast": {"type": "error", "content": "缺少申请单标识"}}
             application = self.app_service.confirm_generate(application_id)
-            self._send_generate_result(chat_id, application_id, application.application_no, application.generated_zip_path)
-            return {"toast": {"type": "success", "content": "证明已生成并回传"}}
+            threading.Thread(
+                target=self._send_generate_result,
+                args=(chat_id, application_id, application.application_no, application.generated_zip_path),
+                daemon=True,
+            ).start()
+            return {"toast": {"type": "success", "content": "开始生成并回传证明"}}
 
         if action == "cancel_application":
             if application_id is None:
                 return {"toast": {"type": "error", "content": "缺少申请单标识"}}
             application = self.app_service.cancel(application_id)
             if chat_id:
-                self.client.reply_text(chat_id, f"申请单 {application.application_no} 已取消")
+                threading.Thread(
+                    target=self.client.reply_text,
+                    args=(chat_id, f"申请单 {application.application_no} 已取消"),
+                    daemon=True,
+                ).start()
             return {"toast": {"type": "warning", "content": "申请已取消"}}
 
         return {"toast": {"type": "info", "content": "未处理的交互动作"}}
+
     def _dispatch_reply(self, chat_id: str, result: dict, reply_message_id: str | None = None) -> None:
         if not chat_id and not reply_message_id:
             logger.warning("skip dispatch because chat_id and reply_message_id are both empty")
@@ -335,6 +359,13 @@ class FeishuService:
         except Exception as exc:
             logger.exception("dispatch reply failed: %s", exc)
             raise
+
+    def _dispatch_reply_async(self, chat_id: str, result: dict, reply_message_id: str | None = None) -> None:
+        threading.Thread(
+            target=self._dispatch_reply,
+            args=(chat_id, result, reply_message_id),
+            daemon=True,
+        ).start()
 
     def _send_generate_result(self, chat_id: str, application_id: int, application_no: str, zip_path: str | None) -> None:
         if not chat_id:
@@ -405,6 +436,21 @@ class FeishuService:
             return int(value)
         except (TypeError, ValueError):
             return None
+
+    def _send_processed_template_file(self, chat_id: str, template_path: str) -> None:
+        try:
+            upload = self.client.upload_file(template_path)
+            file_key = upload.get("file_key")
+            if not file_key:
+                self.client.reply_text(chat_id, "处理后的模板上传失败，请稍后重试。")
+                return
+            self.client.reply_file(chat_id, file_key)
+        except Exception as exc:
+            logger.exception("send processed template file failed: %s", exc)
+            try:
+                self.client.reply_text(chat_id, f"处理后的模板发送失败：{exc}")
+            except Exception:
+                logger.exception("send processed template failure text failed")
 
     @staticmethod
     def _build_capability_reply(capability: str | None) -> dict:
