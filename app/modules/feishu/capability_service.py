@@ -17,13 +17,7 @@
             return {"action": "delegate_create_proof_template"}
 
         if capability == "query_proof_template":
-            return {
-                "action": "reply_text",
-                "result": {
-                    "reply_type": "text",
-                    "content": "你现在要的是“查询证明模板”。这一层入口已经接好了，下一步我会按你的要求单独收敛模板查询流程。",
-                },
-            }
+            return {"action": "delegate_query_proof_template"}
 
         if capability == "generate_proof":
             return {"action": "delegate_generate_proof"}

@@ -4941,3 +4941,180 @@ zipfile.BadZipFile: File is not a zip file
 2026-04-14 10:14:47,928 [INFO] handle action=confirm_create_proof_template application_id=None session_id=89 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
 2026-04-14 10:19:04,118 [INFO] skip duplicate message_id=om_x100b52ee6386d0bcc3c7e2811d20182 reason=message_id
 2026-04-14 10:19:04,118 [INFO] skip duplicate message_id=om_x100b52ee6386d0bcc3c7e2811d20182 reason=message_id
+2026-04-14 14:28:34,760 [INFO] receive message open_id=smoke-open chat_id=smoke-chat content=??????
+2026-04-14 14:28:34,820 [INFO] capability intent=unknown confidence=low
+2026-04-14 14:28:34,820 [INFO] reply card to chat_id=smoke-chat
+2026-04-14 14:28:36,505 [ERROR] dispatch reply failed: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+Traceback (most recent call last):
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 101, in handle_request
+    raise exc
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 78, in handle_request
+    stream = self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_sync\connection.py", line 124, in _connect
+    stream = self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_backends\sync.py", line 207, in connect_tcp
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 421, in _dispatch_reply
+    self.client.reply_card(chat_id, result["content"])
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 31, in reply_card
+    return self._post_message(payload, receive_id_type or settings.feishu_receive_id_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 122, in _post_message
+    return self._request("POST", f"/open-apis/im/v1/messages?receive_id_type={receive_id_type}", json=payload)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 130, in _request
+    headers["Authorization"] = f"Bearer {self.get_tenant_access_token()}"
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 107, in get_tenant_access_token
+    response = self._request(
+               ^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\client.py", line 132, in _request
+    response = client.request(method, f"{settings.feishu_api_base}{path}", headers=headers, json=json, data=data, files=files)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "C:\Users\lx\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。
+2026-04-14 14:29:48,407 [INFO] long connection thread started
+2026-04-14 14:29:48,407 [INFO] long connection thread started
+2026-04-14 14:29:48,412 [INFO] starting feishu ws client
+2026-04-14 14:29:48,412 [INFO] starting feishu ws client
+2026-04-14 14:30:17,049 [INFO] processing reaction added message_id=om_x100b52e9a1a880b4c4fd250a59eace8 reaction_id=kL_TWZm_LC1QEl64nodV4X85to3SkuGBDXN2uBrUhIVTR1LyENA3mW7QPLQ3TsU0
+2026-04-14 14:30:17,049 [INFO] processing reaction added message_id=om_x100b52e9a1a880b4c4fd250a59eace8 reaction_id=kL_TWZm_LC1QEl64nodV4X85to3SkuGBDXN2uBrUhIVTR1LyENA3mW7QPLQ3TsU0
+2026-04-14 14:30:17,049 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-14 14:30:17,063 [INFO] capability intent=unknown confidence=low
+2026-04-14 14:30:17,063 [INFO] reply card to message_id=om_x100b52e9a1a880b4c4fd250a59eace8
+2026-04-14 14:30:21,393 [INFO] processing reaction deleted message_id=om_x100b52e9a1a880b4c4fd250a59eace8 reaction_id=kL_TWZm_LC1QEl64nodV4X85to3SkuGBDXN2uBrUhIVTR1LyENA3mW7QPLQ3TsU0
+2026-04-14 14:30:21,393 [INFO] processing reaction deleted message_id=om_x100b52e9a1a880b4c4fd250a59eace8 reaction_id=kL_TWZm_LC1QEl64nodV4X85to3SkuGBDXN2uBrUhIVTR1LyENA3mW7QPLQ3TsU0
+2026-04-14 14:30:22,113 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-14 14:30:22,113 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:30:48,793 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:30:48,798 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-14 14:30:48,798 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:30:53,621 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:30:53,622 [INFO] skip duplicate message_id=om_x100b52e9a1a880b4c4fd250a59eace8 reason=message_id
+2026-04-14 14:30:53,622 [INFO] skip duplicate message_id=om_x100b52e9a1a880b4c4fd250a59eace8 reason=message_id
+2026-04-14 14:30:53,629 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-14 14:30:53,629 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:30:53,895 [INFO] reply card to chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:31:54,117 [INFO] processing reaction added message_id=om_x100b52e9bbb82cb0c2ea6c8a6c6b169 reaction_id=SBYjU6AWxoyoNJx4RJC8nIBIzTkXiag7XkHeIRjkJNU8BWt2I5d_0AMXQiQWvUSA
+2026-04-14 14:31:54,117 [INFO] processing reaction added message_id=om_x100b52e9bbb82cb0c2ea6c8a6c6b169 reaction_id=SBYjU6AWxoyoNJx4RJC8nIBIzTkXiag7XkHeIRjkJNU8BWt2I5d_0AMXQiQWvUSA
+2026-04-14 14:31:54,118 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=结束
+2026-04-14 14:31:54,265 [INFO] reply text to message_id=om_x100b52e9bbb82cb0c2ea6c8a6c6b169
+2026-04-14 14:31:59,406 [INFO] processing reaction deleted message_id=om_x100b52e9bbb82cb0c2ea6c8a6c6b169 reaction_id=SBYjU6AWxoyoNJx4RJC8nIBIzTkXiag7XkHeIRjkJNU8BWt2I5d_0AMXQiQWvUSA
+2026-04-14 14:31:59,406 [INFO] processing reaction deleted message_id=om_x100b52e9bbb82cb0c2ea6c8a6c6b169 reaction_id=SBYjU6AWxoyoNJx4RJC8nIBIzTkXiag7XkHeIRjkJNU8BWt2I5d_0AMXQiQWvUSA
+2026-04-14 14:32:10,562 [INFO] skip duplicate message_id=om_x100b52e9bbb82cb0c2ea6c8a6c6b169 reason=message_id
+2026-04-14 14:32:10,562 [INFO] skip duplicate message_id=om_x100b52e9bbb82cb0c2ea6c8a6c6b169 reason=message_id
+2026-04-14 14:32:10,675 [INFO] receive card action action=query_template_open_preview application_id=None session_id=92
+2026-04-14 14:32:10,675 [INFO] handle action=query_template_open_preview application_id=None session_id=92 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:32:15,051 [INFO] receive card action action=query_template_open_preview application_id=None session_id=92
+2026-04-14 14:32:15,051 [INFO] handle action=query_template_open_preview application_id=None session_id=92 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:32:23,176 [INFO] receive card action action=query_template_download application_id=None session_id=92
+2026-04-14 14:32:23,176 [INFO] handle action=query_template_download application_id=None session_id=92 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:32:23,178 [ERROR] handle card action failed: name 'BizException' is not defined
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 309, in _handle_action
+    template_path = self.query_proof_template_skill.get_download_path(session_id, template_id)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\query_proof_template_skill.py", line 99, in get_download_path
+    raise BizException("当前查询卡片已失效，请重新进入查询证明模板。")
+app.core.exception.BizException: 当前查询卡片已失效，请重新进入查询证明模板。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 140, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 188, in handle_long_connection_card_action
+    result = self._handle_action(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 316, in _handle_action
+    except BizException as exc:
+           ^^^^^^^^^^^^
+NameError: name 'BizException' is not defined. Did you mean: 'BaseException'?
+2026-04-14 14:32:23,178 [ERROR] handle card action failed: name 'BizException' is not defined
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 309, in _handle_action
+    template_path = self.query_proof_template_skill.get_download_path(session_id, template_id)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\query_proof_template_skill.py", line 99, in get_download_path
+    raise BizException("当前查询卡片已失效，请重新进入查询证明模板。")
+app.core.exception.BizException: 当前查询卡片已失效，请重新进入查询证明模板。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\test_codex\ProofDesk\app\modules\feishu\long_connection.py", line 140, in _on_card_action
+    return service.handle_long_connection_card_action(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 188, in handle_long_connection_card_action
+    result = self._handle_action(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "D:\test_codex\ProofDesk\app\modules\feishu\service.py", line 316, in _handle_action
+    except BizException as exc:
+           ^^^^^^^^^^^^
+NameError: name 'BizException' is not defined. Did you mean: 'BaseException'?
+2026-04-14 14:35:37,561 [INFO] skip duplicate message_id=om_x100b52e9a1a880b4c4fd250a59eace8 reason=message_id
+2026-04-14 14:35:37,561 [INFO] skip duplicate message_id=om_x100b52e9a1a880b4c4fd250a59eace8 reason=message_id
+2026-04-14 14:36:58,489 [INFO] long connection thread started
+2026-04-14 14:36:58,489 [INFO] long connection thread started
+2026-04-14 14:36:58,493 [INFO] starting feishu ws client
+2026-04-14 14:36:58,493 [INFO] starting feishu ws client
+2026-04-14 14:37:16,875 [INFO] processing reaction added message_id=om_x100b52ea476484a4c3fd6daba5f0c3a reaction_id=kglC0RSK52zc1YLxcC38UphTIuxE9ldokR9zul5JPVsc2JJuyVbq01iwHTtzQkfS
+2026-04-14 14:37:16,875 [INFO] processing reaction added message_id=om_x100b52ea476484a4c3fd6daba5f0c3a reaction_id=kglC0RSK52zc1YLxcC38UphTIuxE9ldokR9zul5JPVsc2JJuyVbq01iwHTtzQkfS
+2026-04-14 14:37:16,875 [INFO] receive message open_id=ou_fd2e4b51f529519903dc294f3d055b72 chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f content=你好
+2026-04-14 14:37:16,889 [INFO] capability intent=unknown confidence=low
+2026-04-14 14:37:16,889 [INFO] reply card to message_id=om_x100b52ea476484a4c3fd6daba5f0c3a
+2026-04-14 14:37:20,641 [INFO] processing reaction deleted message_id=om_x100b52ea476484a4c3fd6daba5f0c3a reaction_id=kglC0RSK52zc1YLxcC38UphTIuxE9ldokR9zul5JPVsc2JJuyVbq01iwHTtzQkfS
+2026-04-14 14:37:20,641 [INFO] processing reaction deleted message_id=om_x100b52ea476484a4c3fd6daba5f0c3a reaction_id=kglC0RSK52zc1YLxcC38UphTIuxE9ldokR9zul5JPVsc2JJuyVbq01iwHTtzQkfS
+2026-04-14 14:37:23,238 [INFO] receive card action action=choose_capability application_id=None session_id=None
+2026-04-14 14:37:23,239 [INFO] handle action=choose_capability application_id=None session_id=None chat_id=oc_63fe54fb83d6d6db99a05e4a3d21da6f
+2026-04-14 14:37:27,678 [INFO] reply card to message_id=om_x100b52ea47254c8cb4b9604e4ea5aa2
+2026-04-14 14:37:33,666 [INFO] skip duplicate message_id=om_x100b52ea476484a4c3fd6daba5f0c3a reason=message_id
+2026-04-14 14:37:33,666 [INFO] skip duplicate message_id=om_x100b52ea476484a4c3fd6daba5f0c3a reason=message_id
+2026-04-14 14:40:43,129 [INFO] long connection thread started
+2026-04-14 14:40:43,129 [INFO] long connection thread started
+2026-04-14 14:40:43,132 [INFO] starting feishu ws client
+2026-04-14 14:40:43,132 [INFO] starting feishu ws client

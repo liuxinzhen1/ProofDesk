@@ -505,6 +505,266 @@ class FeishuCardFactory:
             },
         }
 
+    @staticmethod
+    def query_proof_template_browser_card(
+        session_id: int,
+        proof_types: list[dict],
+        selected_proof_type_id: int,
+        templates: list,
+        thumbnail_keys: dict[int, str],
+    ) -> dict:
+        options = [{"text": {"tag": "plain_text", "content": item["name"]}, "value": str(item["id"])} for item in proof_types]
+        selected_type_name = next((item["name"] for item in proof_types if item["id"] == selected_proof_type_id), "")
+        body_elements: list[dict] = [
+            {
+                "tag": "column_set",
+                "columns": [
+                    {
+                        "tag": "column",
+                        "width": "weighted",
+                        "weight": 3,
+                        "elements": [
+                            {"tag": "markdown", "content": f"**当前证明类型**：{selected_type_name or '-'}"},
+                            {"tag": "markdown", "content": f"共 {len(templates)} 个可用模板"},
+                        ],
+                    },
+                    {
+                        "tag": "column",
+                        "width": "weighted",
+                        "weight": 2,
+                        "elements": [
+                            {
+                                "tag": "select_static",
+                                "placeholder": {"tag": "plain_text", "content": "切换证明类型"},
+                                "options": options,
+                                "initial_option": str(selected_proof_type_id),
+                                "value": {"action": "query_template_choose_type", "session_id": session_id},
+                            }
+                        ],
+                    },
+                ],
+            },
+            {"tag": "hr"},
+        ]
+
+        if not templates:
+            body_elements.append(
+                {
+                    "tag": "markdown",
+                    "content": "> 当前证明类型下还没有启用中的模板。",
+                }
+            )
+        else:
+            for index in range(0, len(templates), 2):
+                row = templates[index : index + 2]
+                columns: list[dict] = []
+                for template in row:
+                    field_preview = "、".join(template.fields[:4]) if getattr(template, "fields", None) else "-"
+                    extra_fields = max(len(getattr(template, "fields", [])) - 4, 0)
+                    field_line = field_preview + (f" 等 +{extra_fields}" if extra_fields else "")
+                    image_key = thumbnail_keys.get(template.id, "")
+                    elements = []
+                    if image_key:
+                        elements.append(
+                            {
+                                "tag": "img",
+                                "img_key": image_key,
+                                "alt": {"tag": "plain_text", "content": template.name},
+                                "preview": True,
+                                "scale_type": "crop_center",
+                            }
+                        )
+                    elements.extend(
+                        [
+                            {"tag": "markdown", "content": f"**{template.name}**"},
+                            {"tag": "markdown", "content": f"变量：{len(getattr(template, 'fields', []))} 个"},
+                            {"tag": "markdown", "content": f"字段：{field_line}"},
+                            {
+                                "tag": "column_set",
+                                "columns": [
+                                    {
+                                        "tag": "column",
+                                        "width": "weighted",
+                                        "weight": 1,
+                                        "elements": [
+                                            {
+                                                "tag": "button",
+                                                "text": {"tag": "plain_text", "content": "打开预览"},
+                                                "type": "primary",
+                                                "value": {
+                                                    "action": "query_template_open_preview",
+                                                    "session_id": session_id,
+                                                    "template_id": template.id,
+                                                },
+                                            }
+                                        ],
+                                    },
+                                    {
+                                        "tag": "column",
+                                        "width": "weighted",
+                                        "weight": 1,
+                                        "elements": [
+                                            {
+                                                "tag": "button",
+                                                "text": {"tag": "plain_text", "content": "下载模板"},
+                                                "type": "default",
+                                                "value": {
+                                                    "action": "query_template_download",
+                                                    "session_id": session_id,
+                                                    "template_id": template.id,
+                                                },
+                                            }
+                                        ],
+                                    },
+                                ],
+                            },
+                        ]
+                    )
+                    columns.append(
+                        {
+                            "tag": "column",
+                            "width": "weighted",
+                            "weight": 1,
+                            "elements": elements,
+                        }
+                    )
+                if len(columns) == 1:
+                    columns.append(
+                        {
+                            "tag": "column",
+                            "width": "weighted",
+                            "weight": 1,
+                            "elements": [{"tag": "markdown", "content": " "}],
+                        }
+                    )
+                body_elements.append({"tag": "column_set", "columns": columns})
+                if index + 2 < len(templates):
+                    body_elements.append({"tag": "hr"})
+
+        return {
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True, "update_multi": True},
+            "header": {
+                "template": "green",
+                "title": {"tag": "plain_text", "content": "查询证明模板"},
+                "subtitle": {"tag": "plain_text", "content": "按证明类型浏览模板，支持预览与下载"},
+            },
+            "body": {"elements": body_elements},
+        }
+
+    @staticmethod
+    def query_proof_template_preview_card(session_id: int, template, image_keys: list[str], current_page: int = 0) -> dict:
+        total_pages = len(image_keys)
+        current_page = max(0, min(current_page, total_pages - 1)) if total_pages else 0
+        field_line = "、".join(template.fields[:8]) if getattr(template, "fields", None) else "-"
+        elements: list[dict] = [
+            {"tag": "markdown", "content": f"**模板名称**：{template.name}"},
+            {"tag": "markdown", "content": f"**变量字段**：{field_line}"},
+        ]
+        if image_keys:
+            elements.extend(
+                [
+                    {"tag": "markdown", "content": f"**模板预览** · 第 {current_page + 1} / {total_pages} 页"},
+                    {
+                        "tag": "img",
+                        "img_key": image_keys[current_page],
+                        "alt": {"tag": "plain_text", "content": template.name},
+                        "preview": True,
+                    },
+                ]
+            )
+            if total_pages > 1:
+                elements.append(
+                    {
+                        "tag": "column_set",
+                        "columns": [
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "text": {"tag": "plain_text", "content": "上一页"},
+                                        "type": "default",
+                                        "disabled": current_page <= 0,
+                                        "value": {
+                                            "action": "query_template_preview_page",
+                                            "session_id": session_id,
+                                            "page_index": current_page - 1,
+                                        },
+                                    }
+                                ],
+                            },
+                            {
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 1,
+                                "elements": [
+                                    {
+                                        "tag": "button",
+                                        "text": {"tag": "plain_text", "content": "下一页"},
+                                        "type": "default",
+                                        "disabled": current_page >= total_pages - 1,
+                                        "value": {
+                                            "action": "query_template_preview_page",
+                                            "session_id": session_id,
+                                            "page_index": current_page + 1,
+                                        },
+                                    }
+                                ],
+                            },
+                        ],
+                    }
+                )
+        else:
+            elements.append({"tag": "markdown", "content": "> 当前模板暂无可用预览图。"})
+
+        elements.append(
+            {
+                "tag": "column_set",
+                "columns": [
+                    {
+                        "tag": "column",
+                        "width": "weighted",
+                        "weight": 1,
+                        "elements": [
+                            {
+                                "tag": "button",
+                                "text": {"tag": "plain_text", "content": "下载模板"},
+                                "type": "primary",
+                                "value": {"action": "query_template_download", "session_id": session_id, "template_id": template.id},
+                            }
+                        ],
+                    },
+                    {
+                        "tag": "column",
+                        "width": "weighted",
+                        "weight": 1,
+                        "elements": [
+                            {
+                                "tag": "button",
+                                "text": {"tag": "plain_text", "content": "返回列表"},
+                                "type": "default",
+                                "value": {"action": "query_template_back_to_list", "session_id": session_id},
+                            }
+                        ],
+                    },
+                ],
+            }
+        )
+
+        return {
+            "schema": "2.0",
+            "config": {"wide_screen_mode": True, "update_multi": True},
+            "header": {
+                "template": "green",
+                "title": {"tag": "plain_text", "content": "模板预览"},
+                "subtitle": {"tag": "plain_text", "content": "查看模板缩略图并下载处理后模板"},
+            },
+            "body": {"elements": elements},
+        }
+
 
     @staticmethod
     def select_proof_type_card(application_id: int, proof_types: list[dict]) -> dict:

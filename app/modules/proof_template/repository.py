@@ -1,4 +1,6 @@
-﻿from sqlalchemy import delete, func, select
+import json
+
+from sqlalchemy import delete, func, select, text
 from sqlalchemy.orm import Session
 
 from app.modules.proof_template.entity import ProofTemplate, ProofTemplateField
@@ -7,6 +9,7 @@ from app.modules.proof_template.entity import ProofTemplate, ProofTemplateField
 class ProofTemplateRepository:
     def __init__(self, db: Session):
         self.db = db
+        self._ensure_schema()
 
     def save(self, entity: ProofTemplate) -> ProofTemplate:
         self.db.add(entity)
@@ -25,7 +28,11 @@ class ProofTemplateRepository:
         return self.db.scalar(stmt)
 
     def list_by_proof_type(self, proof_type_id: int) -> list[ProofTemplate]:
-        stmt = select(ProofTemplate).where(ProofTemplate.proof_type_id == proof_type_id, ProofTemplate.status == "ENABLED").order_by(ProofTemplate.id.desc())
+        stmt = (
+            select(ProofTemplate)
+            .where(ProofTemplate.proof_type_id == proof_type_id, ProofTemplate.status == "ENABLED")
+            .order_by(ProofTemplate.id.desc())
+        )
         return list(self.db.scalars(stmt).all())
 
     def list_page(self, page: int, page_size: int, proof_type_id: int | None, status: str | None, name: str | None) -> tuple[list[ProofTemplate], int]:
@@ -51,3 +58,30 @@ class ProofTemplateRepository:
     def get_fields(self, template_id: int) -> list[str]:
         stmt = select(ProofTemplateField.field_name).where(ProofTemplateField.template_id == template_id).order_by(ProofTemplateField.field_name.asc())
         return list(self.db.scalars(stmt).all())
+
+    @staticmethod
+    def load_preview_images(entity: ProofTemplate) -> list[str]:
+        raw = getattr(entity, "preview_images_json", "[]") or "[]"
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            return []
+        return [str(item) for item in data if item]
+
+    @staticmethod
+    def dump_preview_images(paths: list[str]) -> str:
+        return json.dumps([str(item) for item in paths if item], ensure_ascii=False)
+
+    def _ensure_schema(self) -> None:
+        rows = self.db.execute(text("PRAGMA table_info(proof_template)")).fetchall()
+        columns = {row[1] for row in rows}
+        statements: list[str] = []
+        if "processed_file_path" not in columns:
+            statements.append("ALTER TABLE proof_template ADD COLUMN processed_file_path VARCHAR(255)")
+        if "preview_images_json" not in columns:
+            statements.append("ALTER TABLE proof_template ADD COLUMN preview_images_json TEXT NOT NULL DEFAULT '[]'")
+        if not statements:
+            return
+        for statement in statements:
+            self.db.execute(text(statement))
+        self.db.commit()

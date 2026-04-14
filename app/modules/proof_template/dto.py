@@ -1,4 +1,4 @@
-﻿from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field
 
 from app.modules.common.schemas import ORMModel
 
@@ -33,4 +33,6 @@ class ProofTemplateVO(ORMModel):
     proof_type_id: int
     status: str
     original_file_path: str
+    processed_file_path: str | None = None
+    preview_image_paths: list[str] = []
     fields: list[str] = []

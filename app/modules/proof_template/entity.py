@@ -1,4 +1,4 @@
-﻿from sqlalchemy import ForeignKey, String, UniqueConstraint
+from sqlalchemy import ForeignKey, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -14,6 +14,8 @@ class ProofTemplate(Base, TimestampMixin):
     proof_type_id: Mapped[int] = mapped_column(ForeignKey("proof_type.id"), nullable=False)
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="ENABLED")
     original_file_path: Mapped[str] = mapped_column(String(255), nullable=False)
+    processed_file_path: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    preview_images_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
 
 
 class ProofTemplateField(Base, TimestampMixin):

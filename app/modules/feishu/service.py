@@ -7,6 +7,7 @@ from typing import Any
 from lark_oapi.event.callback.model.p2_card_action_trigger import P2CardActionTriggerResponse
 from sqlalchemy.orm import Session
 
+from app.core.exception import BizException
 from app.modules.ai.service import AIService
 from app.modules.document.service import DocumentService
 from app.modules.feishu.admin_service import FeishuAdminService
@@ -16,6 +17,7 @@ from app.modules.feishu.client import FeishuClient
 from app.modules.feishu.create_proof_template_skill import CreateProofTemplateSkill
 from app.modules.feishu.create_proof_type_skill import CreateProofTypeSkill
 from app.modules.feishu.intent_service import FeishuIntentService
+from app.modules.feishu.query_proof_template_skill import QueryProofTemplateSkill
 from app.modules.proof_application.repository import ProofApplicationRepository
 from app.modules.proof_application.service import ProofApplicationService
 from app.modules.proof_template.repository import ProofTemplateRepository
@@ -59,6 +61,7 @@ class FeishuService:
         self.capability_service = FeishuCapabilityService()
         self.create_proof_type_skill = CreateProofTypeSkill(db, proof_type_service, ai_service)
         self.create_proof_template_skill = CreateProofTemplateSkill(db, proof_type_repository, proof_template_service, document_service, ai_service)
+        self.query_proof_template_skill = QueryProofTemplateSkill(db, proof_type_repository, proof_template_service)
         self.client = FeishuClient()
 
     def handle_message(self, open_id: str, chat_id: str, content: str, reply_message_id: str | None = None) -> dict:
@@ -73,6 +76,11 @@ class FeishuService:
         if template_skill_result:
             self._dispatch_reply(chat_id, template_skill_result, reply_message_id=reply_message_id)
             return template_skill_result
+
+        query_skill_result = self.query_proof_template_skill.handle_existing_session(open_id, chat_id, content)
+        if query_skill_result:
+            self._dispatch_reply(chat_id, query_skill_result, reply_message_id=reply_message_id)
+            return query_skill_result
 
         admin_result = self.admin_service.try_handle(content)
         if admin_result:
@@ -99,6 +107,11 @@ class FeishuService:
 
         if route_result["action"] == "delegate_create_proof_template":
             result = self.create_proof_template_skill.start_from_message(open_id, chat_id)
+            self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+            return result
+
+        if route_result["action"] == "delegate_query_proof_template":
+            result = self.query_proof_template_skill.start_from_message(open_id, chat_id)
             self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
             return result
 
@@ -149,6 +162,7 @@ class FeishuService:
             session_id=self._parse_int_id(action_payload.get("value", {}).get("session_id")),
             open_id=self._extract_open_id(payload),
             chat_id=self._extract_chat_id(payload),
+            reply_message_id=self._extract_reply_message_id(payload),
             option_value=action_payload.get("option"),
             action_value=action_payload.get("value", {}),
             form_value=payload.get("form_value", {}),
@@ -179,6 +193,7 @@ class FeishuService:
             session_id=self._parse_int_id(value.get("session_id")),
             open_id=getattr(operator_id, "open_id", "") if operator_id else "",
             chat_id=getattr(context, "open_chat_id", "") if context else "",
+            reply_message_id=getattr(context, "open_message_id", "") if context else "",
             option_value=getattr(action, "option", None),
             action_value=value,
             form_value=raw_form_value,
@@ -192,6 +207,7 @@ class FeishuService:
         session_id: int | None,
         open_id: str,
         chat_id: str,
+        reply_message_id: str,
         option_value: Any,
         action_value: dict,
         form_value: dict,
@@ -201,11 +217,20 @@ class FeishuService:
             capability = action_value.get("capability")
             if capability == "create_proof_type":
                 result = self.create_proof_type_skill.start_from_capability_click(open_id, chat_id)
+                self._dispatch_reply_async(chat_id, result, reply_message_id=reply_message_id or None)
             elif capability == "create_proof_template":
                 result = self.create_proof_template_skill.start_from_capability_click(open_id, chat_id)
+                self._dispatch_reply_async(chat_id, result, reply_message_id=reply_message_id or None)
+            elif capability == "query_proof_template":
+                self._run_reply_builder_async(
+                    chat_id,
+                    lambda: self.query_proof_template_skill.start_from_capability_click(open_id, chat_id),
+                    reply_message_id=reply_message_id or None,
+                )
+                return {"toast": {"type": "success", "content": "正在加载模板目录"}}
             else:
                 result = self._build_capability_reply(capability)
-            self._dispatch_reply_async(chat_id, result)
+                self._dispatch_reply_async(chat_id, result, reply_message_id=reply_message_id or None)
             return {"toast": {"type": "success", "content": "已切换到对应能力"}}
 
         if action == "choose_template_proof_type":
@@ -243,6 +268,70 @@ class FeishuService:
                     daemon=True,
                 ).start()
                 return {"toast": {"type": "success", "content": "正在发送处理后模板文件"}}
+            except BizException as exc:
+                return {"toast": {"type": "error", "content": exc.message}}
+
+        if action == "query_template_choose_type":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            selected = self._parse_int_id(self._parse_option_value(option_value))
+            if selected is None:
+                return {"toast": {"type": "warning", "content": "请选择证明类型"}}
+            self._run_reply_builder_async(
+                chat_id,
+                lambda: self.query_proof_template_skill.choose_proof_type(session_id, selected)[0],
+                reply_message_id=reply_message_id or None,
+            )
+            return {"toast": {"type": "success", "content": "正在切换证明类型"}}
+
+        if action == "query_template_open_preview":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            template_id = self._parse_int_id(action_value.get("template_id"))
+            if template_id is None:
+                return {"toast": {"type": "warning", "content": "模板标识无效"}}
+            self._run_reply_builder_async(
+                chat_id,
+                lambda: self.query_proof_template_skill.open_template_preview(session_id, template_id)[0],
+                reply_message_id=reply_message_id or None,
+            )
+            return {"toast": {"type": "success", "content": "正在打开模板预览"}}
+
+        if action == "query_template_preview_page":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            page_index = self._parse_int_id(action_value.get("page_index"))
+            if page_index is None:
+                return {"toast": {"type": "warning", "content": "预览页码无效"}}
+            self._run_reply_builder_async(
+                chat_id,
+                lambda: self.query_proof_template_skill.preview_template_page(session_id, page_index)[0],
+                reply_message_id=reply_message_id or None,
+            )
+            return {"toast": {"type": "success", "content": "正在切换预览页"}}
+
+        if action == "query_template_back_to_list":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            self._run_reply_builder_async(
+                chat_id,
+                lambda: self.query_proof_template_skill.back_to_template_list(session_id)[0],
+                reply_message_id=reply_message_id or None,
+            )
+            return {"toast": {"type": "success", "content": "正在返回模板列表"}}
+
+        if action == "query_template_download":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            template_id = self._parse_int_id(action_value.get("template_id"))
+            try:
+                template_path = self.query_proof_template_skill.get_download_path(session_id, template_id)
+                threading.Thread(
+                    target=self._send_processed_template_file,
+                    args=(chat_id, str(template_path)),
+                    daemon=True,
+                ).start()
+                return {"toast": {"type": "success", "content": "正在发送模板文件"}}
             except BizException as exc:
                 return {"toast": {"type": "error", "content": exc.message}}
 
@@ -367,6 +456,17 @@ class FeishuService:
             daemon=True,
         ).start()
 
+    def _run_reply_builder_async(self, chat_id: str, builder, reply_message_id: str | None = None) -> None:
+        def worker() -> None:
+            try:
+                result = builder()
+            except Exception as exc:
+                logger.exception("async reply builder failed: %s", exc)
+                result = {"reply_type": "text", "content": f"处理失败：{exc}"}
+            self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+
+        threading.Thread(target=worker, daemon=True).start()
+
     def _send_generate_result(self, chat_id: str, application_id: int, application_no: str, zip_path: str | None) -> None:
         if not chat_id:
             logger.warning("skip generate result because chat_id empty")
@@ -421,6 +521,11 @@ class FeishuService:
         operator = payload.get("operator", {}) or {}
         operator_id = operator.get("operator_id", {}) or {}
         return operator_id.get("open_id") or payload.get("open_id") or ""
+
+    @staticmethod
+    def _extract_reply_message_id(payload: dict) -> str:
+        context = payload.get("context", {}) or {}
+        return context.get("open_message_id") or payload.get("open_message_id") or payload.get("message_id") or ""
 
     @staticmethod
     def _parse_option_value(option_value: Any) -> str:

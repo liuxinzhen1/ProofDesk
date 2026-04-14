@@ -160,6 +160,7 @@ class CreateProofTemplateSkill:
         default_template_name = Path(file_name).stem
         preview_image_key = ""
         preview_image_keys: list[str] = []
+        preview_image_paths: list[str] = []
         field_occurrence_map = self.document_service.count_template_field_occurrences(working_template_path, fields)
         try:
             preview_dir = settings.template_storage_path / "_preview"
@@ -176,6 +177,7 @@ class CreateProofTemplateSkill:
                 fallback_template_path=preview_template_path,
                 max_pages=10,
             )
+            preview_image_paths = [str(path) for path in preview_paths]
             for preview_path in preview_paths:
                 image_key = self.feishu_client.upload_image(str(preview_path)).get("image_key", "")
                 if image_key:
@@ -184,6 +186,7 @@ class CreateProofTemplateSkill:
         except Exception:
             preview_image_key = ""
             preview_image_keys = []
+            preview_image_paths = []
 
         context.update(
             {
@@ -200,6 +203,7 @@ class CreateProofTemplateSkill:
                 "preview_text": preview,
                 "preview_image_key": preview_image_key,
                 "preview_image_keys": preview_image_keys,
+                "preview_image_paths": preview_image_paths,
                 "preview_page_index": 0,
                 "default_template_name": default_template_name,
             }
@@ -285,6 +289,8 @@ class CreateProofTemplateSkill:
                 ProofTemplateCreateDTO(name=template_name, proof_type_id=int(proof_type_id), status="ENABLED"),
                 Path(source_path),
                 detected_fields=detected_fields,
+                preview_image_paths=context.get("preview_image_paths", []),
+                processed_file_path=str(source_path),
             )
         except BizException as exc:
             return ({"reply_type": "text", "content": f"模板保存失败：{exc.message}"}, "error", template_name)
