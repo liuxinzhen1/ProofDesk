@@ -59,6 +59,18 @@ class FeishuClient:
         }
         return self._reply_message(message_id, payload)
 
+    def delayed_update_card(self, token: str, card: dict, open_ids: list[str] | None = None) -> dict:
+        payload = {"token": token, "card": card}
+        if open_ids:
+            payload["card"] = {"open_ids": open_ids, **card}
+        return self._request("POST", "/open-apis/interactive/v1/card/update", json=payload)
+
+    def update_message_card(self, message_id: str, card: dict) -> dict:
+        payload = {
+            "content": json.dumps(card, ensure_ascii=False),
+        }
+        return self._request("PATCH", f"/open-apis/im/v1/messages/{message_id}", json=payload)
+
     def add_message_reaction(self, message_id: str, emoji_type: str | None = None) -> dict:
         payload = {
             "reaction_type": {

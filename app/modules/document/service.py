@@ -163,11 +163,21 @@ class DocumentService:
 
         if source_suffix == ".doc":
             self._replace_word_content(template_path, word_path, data)
-            self._export_word_to_pdf(word_path, pdf_path)
         else:
             self._replace_docx_content(template_path, word_path, data)
-            self._convert_pdf(word_path, pdf_path)
-        self._zip_files(zip_path, [word_path, pdf_path])
+        try:
+            if source_suffix == ".doc":
+                self._export_word_to_pdf(word_path, pdf_path)
+            else:
+                self._convert_pdf(word_path, pdf_path)
+        except BizException as exc:
+            if exc.error_code != "PDF_CONVERT_FAILED":
+                raise
+            pdf_path = None
+        archive_files = [word_path]
+        if pdf_path and pdf_path.exists():
+            archive_files.append(pdf_path)
+        self._zip_files(zip_path, archive_files)
         return {"word_path": word_path, "pdf_path": pdf_path, "zip_path": zip_path}
 
     @staticmethod

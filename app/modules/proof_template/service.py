@@ -147,6 +147,45 @@ class ProofTemplateService:
         self.repository.save(entity)
         return preview_paths
 
+    def get_preview_images(self, entity_id: int) -> list[str]:
+        entity = self.repository.get_by_id(entity_id)
+        if not entity:
+            raise BizException("模板不存在", 404, "TEMPLATE_NOT_FOUND")
+        return [path for path in self.repository.load_preview_images(entity) if Path(path).exists()]
+
+    def ensure_cover_preview_image(self, entity_id: int) -> list[str]:
+        entity = self.repository.get_by_id(entity_id)
+        if not entity:
+            raise BizException("模板不存在", 404, "TEMPLATE_NOT_FOUND")
+
+        preview_paths = [path for path in self.repository.load_preview_images(entity) if Path(path).exists()]
+        if preview_paths:
+            return preview_paths
+
+        preview_dir = settings.template_storage_path / "_query_preview"
+        fields = self.repository.get_fields(entity.id)
+        if not fields:
+            fields = self.document_service.scan_template_fields(Path(entity.original_file_path))
+            self.repository.replace_fields(entity.id, fields)
+
+        output_path = preview_dir / f"{entity.code}_1.png"
+        try:
+            generated = self.document_service.render_template_preview_image(
+                Path(entity.original_file_path),
+                output_path,
+                title=entity.name,
+                fields=fields,
+                field_occurrence_map=self.document_service.count_template_field_occurrences(Path(entity.original_file_path), fields),
+                fallback_template_path=Path(entity.original_file_path),
+            )
+        except Exception:
+            return []
+
+        preview_paths = [str(generated)] if generated and Path(generated).exists() else []
+        entity.preview_images_json = self.repository.dump_preview_images(preview_paths)
+        self.repository.save(entity)
+        return preview_paths
+
     def _to_vo(self, entity: ProofTemplate) -> ProofTemplateVO:
         return ProofTemplateVO.model_validate(entity).model_copy(
             update={

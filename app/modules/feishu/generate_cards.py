@@ -11,8 +11,7 @@ class GenerateProofCardFactory:
         template_name: str,
         application_no: str,
         document_name: str,
-        filled_fields: dict,
-        missing_fields: list[str],
+        field_entries: list[dict],
         ask_text: str,
         image_keys: list[str] | None = None,
         current_page: int = 0,
@@ -21,49 +20,19 @@ class GenerateProofCardFactory:
         template_options = [{"text": {"tag": "plain_text", "content": item.name}, "value": str(item.id)} for item in templates]
         image_keys = image_keys or []
         current_page = max(0, min(current_page, len(image_keys) - 1)) if image_keys else 0
-        progress_total = len(filled_fields) + len(missing_fields)
-        progress_text = f"{len(filled_fields)}/{progress_total}" if progress_total else "0/0"
+        filled_count = sum(1 for item in field_entries if not item.get("is_missing"))
+        missing_count = sum(1 for item in field_entries if item.get("is_missing"))
+        progress_total = len(field_entries)
+        progress_text = f"{filled_count}/{progress_total}" if progress_total else "0/0"
 
-        form_elements = [
-            {
-                "tag": "input",
-                "name": "document_name",
-                "label": {"tag": "plain_text", "content": "证明文件名称"},
-                "label_position": "top",
-                "placeholder": {"tag": "plain_text", "content": "请输入最终文件名称"},
-                "value": document_name,
-                "default_value": document_name,
-            }
-        ]
-
-        for field_name, value in sorted(filled_fields.items()):
-            form_elements.append(
-                {
-                    "tag": "input",
-                    "name": f"field__{field_name}",
-                    "label": {"tag": "plain_text", "content": f"{field_name} · 已填写"},
-                    "label_position": "top",
-                    "placeholder": {"tag": "plain_text", "content": f"请输入 {field_name}"},
-                    "value": str(value),
-                    "default_value": str(value),
-                }
-            )
-
-        for field_name in missing_fields:
-            form_elements.append(
-                {
-                    "tag": "input",
-                    "name": f"field__{field_name}",
-                    "label": {"tag": "plain_text", "content": f"{field_name} · 待补充"},
-                    "label_position": "top",
-                    "placeholder": {"tag": "plain_text", "content": f"请输入 {field_name}"},
-                    "value": "",
-                    "default_value": "",
-                }
-            )
+        field_columns: list[dict] = []
+        for item in field_entries:
+            field_name = str(item.get("label") or "")
+            field_value = "" if item.get("value") in (None, "") else str(item.get("value"))
+            display_value = field_value or "待补充"
+            field_columns.append(GenerateProofCardFactory._field_column(field_name, display_value, bool(field_value)))
 
         body_elements = [
-            {"tag": "markdown", "content": "请直接发送自然语言补充信息，我会继续识别并同步到卡片中。"},
             {
                 "tag": "column_set",
                 "columns": [
@@ -87,6 +56,7 @@ class GenerateProofCardFactory:
                                 "tag": "select_static",
                                 "placeholder": {"tag": "plain_text", "content": "选择证明类型"},
                                 "options": proof_type_options,
+                                "initial_option": str(selected_proof_type_id) if selected_proof_type_id is not None else "",
                                 "value": {"action": "generate_proof_choose_type", "session_id": session_id, "application_id": application_id},
                             }
                         ],
@@ -100,6 +70,7 @@ class GenerateProofCardFactory:
                                 "tag": "select_static",
                                 "placeholder": {"tag": "plain_text", "content": "选择模板"},
                                 "options": template_options,
+                                "initial_option": str(selected_template_id) if selected_template_id is not None else "",
                                 "value": {"action": "generate_proof_choose_template", "session_id": session_id, "application_id": application_id},
                             }
                         ],
@@ -154,26 +125,21 @@ class GenerateProofCardFactory:
         body_elements.extend(
             [
                 {"tag": "hr"},
+                GenerateProofCardFactory._progress_block(filled_count, missing_count, progress_text),
+            ]
+        )
+
+        if field_columns:
+            body_elements.extend(GenerateProofCardFactory._field_rows(field_columns))
+
+        body_elements.extend(
+            [
+                {"tag": "hr"},
                 {
                     "tag": "column_set",
                     "columns": [
-                        GenerateProofCardFactory._metric_column("已填写", str(len(filled_fields))),
-                        GenerateProofCardFactory._metric_column("待补充", str(len(missing_fields))),
-                    ],
-                },
-                {
-                    "tag": "form",
-                    "name": "generate_proof_form",
-                    "elements": form_elements
-                    + [
-                        {
-                            "tag": "column_set",
-                            "columns": [
-                                GenerateProofCardFactory._submit_column("保存并刷新", "default", "generate_proof_save", session_id, application_id),
-                                GenerateProofCardFactory._submit_column("确认生成", "primary", "generate_proof_confirm", session_id, application_id),
-                                GenerateProofCardFactory._action_column("取消本次", "danger", "generate_proof_cancel", session_id, application_id),
-                            ],
-                        }
+                        GenerateProofCardFactory._action_column("确认生成", "primary", "generate_proof_confirm", session_id, application_id),
+                        GenerateProofCardFactory._action_column("取消本次", "danger", "generate_proof_cancel", session_id, application_id),
                     ],
                 },
             ]
@@ -185,7 +151,7 @@ class GenerateProofCardFactory:
             "header": {
                 "template": "green",
                 "title": {"tag": "plain_text", "content": "生成证明文件"},
-                "subtitle": {"tag": "plain_text", "content": "自然语言补充信息，确认后生成正式文件"},
+                "subtitle": {"tag": "plain_text", "content": "变量只通过自然语言维护，确认后直接生成正式文件"},
             },
             "body": {"elements": body_elements},
         }
@@ -195,7 +161,7 @@ class GenerateProofCardFactory:
         if status == "confirmed":
             template = "green"
             subtitle = "已确认生成，按钮已禁用"
-            content = f"申请单 {application_no or '-'} 已开始生成。\n文件名称：{document_name or '-'}"
+            content = f"申请单 {application_no or '-'} 已开始生成。"
         else:
             template = "grey"
             subtitle = "本次生成已取消"
@@ -214,7 +180,6 @@ class GenerateProofCardFactory:
                     {
                         "tag": "column_set",
                         "columns": [
-                            GenerateProofCardFactory._disabled_column("保存并刷新"),
                             GenerateProofCardFactory._disabled_column("确认生成"),
                             GenerateProofCardFactory._disabled_column("取消本次"),
                         ],
@@ -233,20 +198,34 @@ class GenerateProofCardFactory:
         }
 
     @staticmethod
-    def _submit_column(text: str, button_type: str, action: str, session_id: int, application_id: int) -> dict:
+    def _field_column(label: str, value: str, is_filled: bool) -> dict:
+        title = f"**{label}** <font color='green'>√</font>" if is_filled else f"**{label}**"
         return {
             "tag": "column",
             "width": "weighted",
             "weight": 1,
-            "elements": [
-                {
-                    "tag": "button",
-                    "text": {"tag": "plain_text", "content": text},
-                    "type": button_type,
-                    "action_type": "form_submit",
-                    "value": {"action": action, "session_id": session_id, "application_id": application_id},
-                }
-            ],
+            "elements": [{"tag": "markdown", "content": f"{title}\n{value}"}],
+        }
+
+    @staticmethod
+    def _field_rows(field_columns: list[dict]) -> list[dict]:
+        rows: list[dict] = []
+        for index in range(0, len(field_columns), 2):
+            columns = field_columns[index:index + 2]
+            if len(columns) == 1:
+                columns.append({"tag": "column", "width": "weighted", "weight": 1, "elements": []})
+            rows.append({"tag": "column_set", "columns": columns})
+        return rows
+
+    @staticmethod
+    def _progress_block(filled_count: int, missing_count: int, progress_text: str) -> dict:
+        return {
+            "tag": "markdown",
+            "content": (
+                f"**完成度**  `{progress_text}`  "
+                f"<font color='green'>已完成 {filled_count}</font>  "
+                f"<font color='orange'>待补充 {missing_count}</font>"
+            ),
         }
 
     @staticmethod
@@ -258,6 +237,7 @@ class GenerateProofCardFactory:
             "elements": [
                 {
                     "tag": "button",
+                    "name": action,
                     "text": {"tag": "plain_text", "content": text},
                     "type": button_type,
                     "value": {"action": action, "session_id": session_id, "application_id": application_id},

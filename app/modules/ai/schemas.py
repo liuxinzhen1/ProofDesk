@@ -21,3 +21,10 @@ class AITemplateFillResult(BaseModel):
     question: str | None = None
     document_name: str | None = None
 
+
+class AIProofSelectionResult(BaseModel):
+    proof_type_name: str | None = None
+    template_name: str | None = None
+    confidence: float = Field(default=0.0)
+    reason: str | None = None
+

@@ -1,11 +1,15 @@
 import json
+import logging
 import re
+from typing import Any
 
 import httpx
 
 from app.core.config import settings
-from app.modules.ai.schemas import AIExtractionResult, AIIntentResult, AITemplateFillResult
+from app.modules.ai.schemas import AIExtractionResult, AIIntentResult, AIProofSelectionResult, AITemplateFillResult
 from app.modules.feishu.session.dto import CreateProofTypeSkillDecision, ProofTypeNameExtractionResult
+
+logger = logging.getLogger("proofdesk.feishu")
 
 
 class AIService:
@@ -17,6 +21,46 @@ class AIService:
         )
         result = self._call_json(prompt)
         return AIIntentResult.model_validate(result or self._fallback_intent(message))
+
+    def detect_capability(self, message: str) -> dict[str, Any]:
+        prompt = (
+            "你是飞书证明助手的能力路由识别器。"
+            "请判断这条用户消息最应该进入哪条能力链。"
+            "只返回 JSON："
+            "{\"capability\":\"create_proof_type|create_proof_template|query_proof_template|generate_proof|unknown\",\"confidence\":0,\"reason\":\"\"}。"
+            "规则："
+            "1. 请优先判断最可能的能力链。"
+            "2. 如果能看出用户主要是在创建类型、创建模板、查询模板、生成证明中的哪一种，就直接返回对应 capability。"
+            "3. 只有在确实无法判断时，才返回 unknown。"
+            "4. create_proof_type 表示用户要新增一种证明类型。"
+            "5. create_proof_template 表示用户要创建、上传、配置、制作、建立证明模板。"
+            "6. query_proof_template 表示用户要查看、查询、浏览现有证明模板。"
+            "7. generate_proof 表示用户要开具、生成某份证明。"
+            "8. 对于口语化、简写、不完整但方向明显的说法，也可以按最可能意图判断。"
+            "例如：我要建模板、我要建模版、帮我做个模板，通常应识别为 create_proof_template。"
+            "例如：开个证明、帮我开证明、弄个证明，通常应识别为 generate_proof。"
+            f"用户消息: {message}"
+        )
+        result = self._call_json(prompt)
+        logger.info("ai capability raw_result=%s message=%s", result, message)
+        if isinstance(result, dict):
+            capability = str(result.get("capability") or "unknown").strip()
+            confidence = result.get("confidence", 0)
+            if capability in {"create_proof_type", "create_proof_template", "query_proof_template", "generate_proof", "unknown"}:
+                try:
+                    confidence_value = float(confidence)
+                except (TypeError, ValueError):
+                    confidence_value = 0.0
+                normalized_result = {
+                    "capability": capability,
+                    "confidence": confidence_value,
+                    "reason": str(result.get("reason") or ""),
+                }
+                logger.info("ai capability normalized_result=%s message=%s", normalized_result, message)
+                return normalized_result
+        fallback_result = {"capability": "unknown", "confidence": 0.0, "reason": "fallback_unknown"}
+        logger.info("ai capability fallback_result=%s message=%s", fallback_result, message)
+        return fallback_result
 
     def extract_fields(self, message: str) -> AIExtractionResult:
         prompt = (
@@ -30,36 +74,56 @@ class AIService:
             return AIExtractionResult.model_validate(result)
         return AIExtractionResult.model_validate(self._fallback_extract(message))
 
-    def extract_template_fields(self, message: str, template_fields: list[str], current_data: dict | None = None) -> AITemplateFillResult:
+    def extract_template_fields(
+        self,
+        message: str,
+        template_fields: list[str],
+        current_data: dict | None = None,
+        template_context: dict[str, Any] | None = None,
+    ) -> AITemplateFillResult:
         current_data = current_data or {}
+        template_context = template_context or {}
+        ordered_fields = [str(field) for field in template_fields]
+        current_template_values = {field: current_data.get(field, "") for field in ordered_fields}
+        missing_fields = [field for field in ordered_fields if not current_data.get(field)]
         prompt = (
             "你是证明开具系统的信息补齐助手。"
-            "请根据用户这次输入、模板变量列表、当前已有信息，抽取本轮可以确认填写的字段。"
+            "请根据用户这次输入、模板正文上下文、模板变量列表、当前已有信息，识别应该回填到现有模板变量中的值。"
             "只返回 JSON，格式为"
             "{\"fields\":{},\"missing_fields\":[],\"question\":\"...\",\"document_name\":null}。"
             "规则："
-            "1. 只填写模板变量列表中存在的字段。"
-            "2. 没有把握的字段不要猜。"
-            "3. missing_fields 只返回仍为空的模板变量。"
-            "4. question 用一句简洁中文，优先追问最关键的缺失信息。"
-            "5. document_name 给一个适合最终文件名的简洁建议，不要带扩展名。"
-            f"模板变量: {template_fields}; 当前已有信息: {current_data}; 用户输入: {message}"
+            "1. 你只能使用模板变量列表中的字段名，绝对不能新增字段、改写字段名、翻译字段名、扩展字段名。"
+            "2. fields 必须返回模板变量列表里的全部字段；有值就填字符串，没有值就填空字符串。"
+            "3. 优先依据模板正文中的段落、符号、相邻变量、字段命名来理解每个变量的含义。"
+            "4. 如果用户本轮输入无法确定某个变量，就保持该变量为空字符串，不要猜。"
+            "5. missing_fields 只返回 fields 中仍为空字符串的模板变量。"
+            "6. question 用一句简洁中文，优先追问最关键的缺失信息。"
+            "7. document_name 给一个适合最终文件名的简洁建议，不要带扩展名。"
+            f"模板名称: {template_context.get('template_name', '')}。"
+            f"模板文件: {template_context.get('template_file_name', '')}。"
+            f"模板变量列表: {ordered_fields}。"
+            f"模板当前变量值: {current_template_values}。"
+            f"当前缺失变量: {missing_fields}。"
+            f"模板正文上下文: {template_context.get('template_text', '')}。"
+            f"用户本轮输入: {message}"
         )
         result = self._call_json(prompt)
         if result:
             parsed = AITemplateFillResult.model_validate(result)
-            parsed.fields = {k: v for k, v in parsed.fields.items() if k in template_fields and v not in (None, "")}
-            parsed.missing_fields = [field for field in parsed.missing_fields if field in template_fields]
+            normalized_fields: dict[str, str] = {}
+            for field in ordered_fields:
+                value = parsed.fields.get(field, current_template_values.get(field, ""))
+                normalized_fields[field] = "" if value in (None, "") else str(value).strip()
+            parsed.fields = normalized_fields
+            parsed.missing_fields = [field for field in ordered_fields if not normalized_fields.get(field)]
             if parsed.document_name:
                 parsed.document_name = parsed.document_name.strip()
             return parsed
 
-        merged = current_data.copy()
-        merged.update(self._fallback_extract(message).get("fields", {}))
-        missing_fields = [field for field in template_fields if not merged.get(field)]
+        merged = {field: current_template_values.get(field, "") for field in ordered_fields}
         return AITemplateFillResult(
-            fields={k: v for k, v in merged.items() if k in template_fields and v not in (None, "")},
-            missing_fields=missing_fields,
+            fields=merged,
+            missing_fields=[field for field in ordered_fields if not merged.get(field)],
             question=self.build_follow_up_question(missing_fields, merged) if missing_fields else "信息已经补充完整，请确认生成。",
             document_name=self.suggest_document_name(merged),
         )
@@ -74,6 +138,29 @@ class AIService:
         if issue_date:
             parts.append(issue_date)
         return "-".join(parts)
+
+    def select_proof_type_and_template(self, message: str, proof_catalog: list[dict[str, Any]]) -> AIProofSelectionResult:
+        prompt = (
+            "你是证明开具系统的证明类型与模板匹配助手。"
+            "请根据用户这一次输入，从系统当前已有的证明类型和模板关系中，选出最合适的证明类型和模板。"
+            "只能从现有名称中选择，不能编造新名称，模板必须属于对应的证明类型。"
+            "只返回 JSON："
+            "{\"proof_type_name\":null,\"template_name\":null,\"confidence\":0,\"reason\":\"\"}。"
+            "规则："
+            "1. 能明确判断时，尽量同时给出证明类型和模板。"
+            "2. 只能判断证明类型时，template_name 返回 null。"
+            "3. 无法可靠判断时，两者都返回 null。"
+            "4. proof_type_name 和 template_name 必须与系统已有名称完全一致。"
+            f"系统当前可用关系: {proof_catalog}。"
+            f"用户输入: {message}"
+        )
+        result = self._call_json(prompt)
+        if result:
+            try:
+                return AIProofSelectionResult.model_validate(result)
+            except Exception:
+                pass
+        return self._fallback_select_proof_type_and_template(message, proof_catalog)
 
     def extract_proof_type_name(self, message: str) -> str | None:
         prompt = (
@@ -134,6 +221,7 @@ class AIService:
 
     def _call_json(self, prompt: str, enable_thinking: bool = False) -> dict | None:
         if not settings.deepseek_api_key:
+            logger.warning("ai call skipped because deepseek api key missing")
             return None
         payload = {
             "model": settings.deepseek_model,
@@ -156,7 +244,8 @@ class AIService:
                 data = response.json()
                 content = data["choices"][0]["message"]["content"]
                 return json.loads(content)
-        except (httpx.HTTPError, KeyError, IndexError, json.JSONDecodeError):
+        except (httpx.HTTPError, KeyError, IndexError, json.JSONDecodeError) as exc:
+            logger.warning("ai call failed error=%r", exc)
             return None
 
     def _fallback_create_proof_type_skill(self, current_state: str, user_message: str) -> CreateProofTypeSkillDecision:
@@ -223,4 +312,53 @@ class AIService:
                 if candidate and candidate not in blacklist:
                     return candidate
         return None
+
+    def _fallback_select_proof_type_and_template(self, message: str, proof_catalog: list[dict[str, Any]]) -> AIProofSelectionResult:
+        normalized_message = (message or "").strip()
+        selected_type_name: str | None = None
+        selected_template_name: str | None = None
+
+        for item in proof_catalog:
+            proof_type_name = str(item.get("proof_type_name") or "").strip()
+            if proof_type_name and proof_type_name in normalized_message:
+                selected_type_name = proof_type_name
+                break
+
+        if not selected_type_name:
+            inferred_type_name = self._fallback_extract(message).get("proof_type_name")
+            if inferred_type_name:
+                for item in proof_catalog:
+                    proof_type_name = str(item.get("proof_type_name") or "").strip()
+                    if proof_type_name == inferred_type_name:
+                        selected_type_name = proof_type_name
+                        break
+
+        matched_catalog_item: dict[str, Any] | None = None
+        for item in proof_catalog:
+            if str(item.get("proof_type_name") or "").strip() == (selected_type_name or ""):
+                matched_catalog_item = item
+                break
+
+        candidate_templates = list((matched_catalog_item or {}).get("templates") or [])
+        for template in candidate_templates:
+            template_name = str(template.get("name") or "").strip()
+            if template_name and template_name in normalized_message:
+                selected_template_name = template_name
+                break
+
+        if not selected_template_name and len(candidate_templates) == 1:
+            selected_template_name = str(candidate_templates[0].get("name") or "").strip() or None
+
+        confidence = 0.0
+        if selected_type_name and selected_template_name:
+            confidence = 0.9
+        elif selected_type_name:
+            confidence = 0.6
+
+        return AIProofSelectionResult(
+            proof_type_name=selected_type_name,
+            template_name=selected_template_name,
+            confidence=confidence,
+            reason="fallback_match",
+        )
 

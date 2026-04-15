@@ -95,6 +95,12 @@ class FeishuService:
             return admin_result
 
         capability_intent = self.intent_service.detect_capability(content)
+        logger.info("keyword capability intent=%s confidence=%s content=%s", capability_intent.capability, capability_intent.confidence, content)
+        if capability_intent.capability == "unknown":
+            ai_capability = self.ai_service.detect_capability(content)
+            logger.info("ai capability result=%s content=%s", ai_capability, content)
+            capability_intent.capability = str(ai_capability.get("capability") or "unknown")
+            capability_intent.confidence = str(ai_capability.get("confidence") or "low")
         logger.info("capability intent=%s confidence=%s", capability_intent.capability, capability_intent.confidence)
 
         if capability_intent.capability == "unknown":
@@ -170,6 +176,7 @@ class FeishuService:
             open_id=self._extract_open_id(payload),
             chat_id=self._extract_chat_id(payload),
             reply_message_id=self._extract_reply_message_id(payload),
+            card_token=self._extract_card_token(payload),
             option_value=action_payload.get("option"),
             action_value=action_payload.get("value", {}),
             form_value=payload.get("form_value", {}),
@@ -201,6 +208,7 @@ class FeishuService:
             open_id=getattr(operator_id, "open_id", "") if operator_id else "",
             chat_id=getattr(context, "open_chat_id", "") if context else "",
             reply_message_id=getattr(context, "open_message_id", "") if context else "",
+            card_token=getattr(event, "token", "") or getattr(action, "token", "") or getattr(context, "token", ""),
             option_value=getattr(action, "option", None),
             action_value=value,
             form_value=raw_form_value,
@@ -215,6 +223,7 @@ class FeishuService:
         open_id: str,
         chat_id: str,
         reply_message_id: str,
+        card_token: str,
         option_value: Any,
         action_value: dict,
         form_value: dict,
@@ -237,6 +246,8 @@ class FeishuService:
                 return {"toast": {"type": "success", "content": "正在加载模板目录"}}
             elif capability == "generate_proof":
                 result = self.generate_proof_skill.start_from_capability_click(open_id, chat_id)
+                if result.get("reply_type") == "card":
+                    return {"toast": {"type": "success", "content": "已进入生成证明流程"}, "card": {"type": "raw", "data": result["content"]}}
                 self._dispatch_reply_async(chat_id, result, reply_message_id=reply_message_id or None)
             else:
                 result = self._build_capability_reply(capability)
@@ -406,6 +417,12 @@ class FeishuService:
             selected = self._parse_int_id(self._parse_option_value(option_value))
             if selected is None:
                 return {"toast": {"type": "warning", "content": "请选择模板"}}
+            if reply_message_id:
+                self._run_delayed_card_update(
+                    reply_message_id,
+                    lambda: self.generate_proof_skill.choose_template(session_id, selected)[0],
+                )
+                return {"toast": {"type": "success", "content": "正在切换模板并加载预览"}}
             result, toast_type = self.generate_proof_skill.choose_template(session_id, selected)
             if result.get("reply_type") != "card":
                 return {"toast": {"type": toast_type, "content": result.get("content", "处理完成")}}
@@ -417,6 +434,12 @@ class FeishuService:
             page_index = self._parse_int_id(action_value.get("page_index"))
             if page_index is None:
                 return {"toast": {"type": "warning", "content": "预览页码无效"}}
+            if reply_message_id:
+                self._run_delayed_card_update(
+                    reply_message_id,
+                    lambda: self.generate_proof_skill.preview_page(session_id, page_index)[0],
+                )
+                return {"toast": {"type": "success", "content": "正在切换预览页"}}
             result, toast_type = self.generate_proof_skill.preview_page(session_id, page_index)
             return {"toast": {"type": toast_type, "content": "已切换预览页"}, "card": {"type": "raw", "data": result["content"]}}
 
@@ -429,14 +452,13 @@ class FeishuService:
         if action == "generate_proof_confirm":
             if session_id is None:
                 return {"toast": {"type": "error", "content": "缺少会话标识"}}
-            result, toast_type, confirmed_application_id = self.generate_proof_skill.confirm(session_id, form_value)
-            application_detail = self.app_service.get(confirmed_application_id)
+            result, toast_type, confirmed_application_id = self.generate_proof_skill.prepare_confirm(session_id, form_value)
             threading.Thread(
-                target=self._send_generate_result,
-                args=(chat_id, confirmed_application_id, application_detail.application_no, application_detail.generated_zip_path),
+                target=self._confirm_and_send_generate_result,
+                args=(chat_id, confirmed_application_id),
                 daemon=True,
             ).start()
-            return {"toast": {"type": toast_type, "content": "开始生成并回传证明"}, "card": {"type": "raw", "data": result["content"]}}
+            return {"toast": {"type": toast_type, "content": "开始生成证明"}, "card": {"type": "raw", "data": result["content"]}}
 
         if action == "generate_proof_cancel":
             if session_id is None:
@@ -533,26 +555,44 @@ class FeishuService:
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def _send_generate_result(self, chat_id: str, application_id: int, application_no: str, zip_path: str | None) -> None:
+    def _run_delayed_card_update(self, message_id: str, builder) -> None:
+        def worker() -> None:
+            try:
+                result = builder()
+                if result.get("reply_type") != "card":
+                    logger.warning("skip delayed card update because reply_type=%s", result.get("reply_type"))
+                    return
+                self.client.update_message_card(message_id, result["content"])
+                logger.info("delayed card update success message_id=%s", message_id)
+            except Exception as exc:
+                logger.exception("delayed card update failed: %s", exc)
+
+        threading.Thread(target=worker, daemon=True).start()
+
+    def _send_generate_result(self, chat_id: str, application_id: int, application_no: str | None, zip_path: str | None) -> None:
         if not chat_id:
             logger.warning("skip generate result because chat_id empty")
             return
         detail = self.app_service.get(application_id)
-        proof_type = self.proof_type_repository.get_by_id(detail.proof_type_id) if detail.proof_type_id else None
-        template = self.template_repository.get_by_id(detail.template_id) if detail.template_id else None
-        if zip_path and Path(zip_path).exists():
-            upload = self.client.upload_file(zip_path)
+        target_zip_path = zip_path or detail.generated_zip_path
+        if target_zip_path and Path(target_zip_path).exists():
+            upload = self.client.upload_file(target_zip_path)
             file_key = upload.get("file_key")
             if file_key:
                 self.client.reply_file(chat_id, file_key)
-        card = FeishuCardFactory.success_card(
-            application_no,
-            proof_type.name if proof_type else "",
-            template.name if template else "",
-            str(detail.logs[-1].created_at) if detail.logs else "",
-            Path(zip_path).name if zip_path else "",
-        )
-        self.client.reply_card(chat_id, card)
+
+    def _confirm_and_send_generate_result(self, chat_id: str, application_id: int) -> None:
+        try:
+            self.app_service.confirm_generate(application_id)
+        except Exception as exc:
+            logger.exception("confirm generate failed: %s", exc)
+            if chat_id:
+                try:
+                    self.client.reply_text(chat_id, f"证明生成失败：{exc}")
+                except Exception:
+                    logger.exception("send generate failure text failed")
+            return
+        self._send_generate_result(chat_id, application_id, None, None)
 
     @staticmethod
     def parse_message_text(raw_content: str | None) -> str:
@@ -592,6 +632,17 @@ class FeishuService:
     def _extract_reply_message_id(payload: dict) -> str:
         context = payload.get("context", {}) or {}
         return context.get("open_message_id") or payload.get("open_message_id") or payload.get("message_id") or ""
+
+    @staticmethod
+    def _extract_card_token(payload: dict) -> str:
+        action = payload.get("action", {}) or {}
+        context = payload.get("context", {}) or {}
+        return (
+            payload.get("token")
+            or action.get("token")
+            or context.get("token")
+            or ""
+        )
 
     @staticmethod
     def _parse_option_value(option_value: Any) -> str:
