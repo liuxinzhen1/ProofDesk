@@ -14,3 +14,10 @@ class AIExtractionResult(BaseModel):
     target_employee_name: str | None = None
     fields: dict[str, Any] = Field(default_factory=dict)
 
+
+class AITemplateFillResult(BaseModel):
+    fields: dict[str, Any] = Field(default_factory=dict)
+    missing_fields: list[str] = Field(default_factory=list)
+    question: str | None = None
+    document_name: str | None = None
+

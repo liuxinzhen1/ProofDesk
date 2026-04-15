@@ -30,6 +30,7 @@ class ProofApplication(Base, TimestampMixin):
     status: Mapped[str] = mapped_column(String(32), nullable=False)
     collected_data: Mapped[str] = mapped_column(Text, default="{}", nullable=False)
     missing_fields: Mapped[str] = mapped_column(Text, default="[]", nullable=False)
+    document_name: Mapped[str | None] = mapped_column(String(150), nullable=True)
     generated_word_path: Mapped[str | None] = mapped_column(String(255), nullable=True)
     generated_pdf_path: Mapped[str | None] = mapped_column(String(255), nullable=True)
     generated_zip_path: Mapped[str | None] = mapped_column(String(255), nullable=True)

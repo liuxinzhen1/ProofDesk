@@ -4,7 +4,7 @@ import re
 import httpx
 
 from app.core.config import settings
-from app.modules.ai.schemas import AIExtractionResult, AIIntentResult
+from app.modules.ai.schemas import AIExtractionResult, AIIntentResult, AITemplateFillResult
 from app.modules.feishu.session.dto import CreateProofTypeSkillDecision, ProofTypeNameExtractionResult
 
 
@@ -29,6 +29,51 @@ class AIService:
         if result:
             return AIExtractionResult.model_validate(result)
         return AIExtractionResult.model_validate(self._fallback_extract(message))
+
+    def extract_template_fields(self, message: str, template_fields: list[str], current_data: dict | None = None) -> AITemplateFillResult:
+        current_data = current_data or {}
+        prompt = (
+            "你是证明开具系统的信息补齐助手。"
+            "请根据用户这次输入、模板变量列表、当前已有信息，抽取本轮可以确认填写的字段。"
+            "只返回 JSON，格式为"
+            "{\"fields\":{},\"missing_fields\":[],\"question\":\"...\",\"document_name\":null}。"
+            "规则："
+            "1. 只填写模板变量列表中存在的字段。"
+            "2. 没有把握的字段不要猜。"
+            "3. missing_fields 只返回仍为空的模板变量。"
+            "4. question 用一句简洁中文，优先追问最关键的缺失信息。"
+            "5. document_name 给一个适合最终文件名的简洁建议，不要带扩展名。"
+            f"模板变量: {template_fields}; 当前已有信息: {current_data}; 用户输入: {message}"
+        )
+        result = self._call_json(prompt)
+        if result:
+            parsed = AITemplateFillResult.model_validate(result)
+            parsed.fields = {k: v for k, v in parsed.fields.items() if k in template_fields and v not in (None, "")}
+            parsed.missing_fields = [field for field in parsed.missing_fields if field in template_fields]
+            if parsed.document_name:
+                parsed.document_name = parsed.document_name.strip()
+            return parsed
+
+        merged = current_data.copy()
+        merged.update(self._fallback_extract(message).get("fields", {}))
+        missing_fields = [field for field in template_fields if not merged.get(field)]
+        return AITemplateFillResult(
+            fields={k: v for k, v in merged.items() if k in template_fields and v not in (None, "")},
+            missing_fields=missing_fields,
+            question=self.build_follow_up_question(missing_fields, merged) if missing_fields else "信息已经补充完整，请确认生成。",
+            document_name=self.suggest_document_name(merged),
+        )
+
+    def suggest_document_name(self, data: dict, proof_type_name: str | None = None) -> str:
+        employee_name = str(data.get("employee_name") or data.get("target_employee_name") or "").strip()
+        issue_date = str(data.get("issue_date") or "").strip().replace("/", "-")
+        normalized_proof_type = (proof_type_name or data.get("proof_type_name") or "证明文件").strip() or "证明文件"
+        parts = [normalized_proof_type]
+        if employee_name:
+            parts.append(employee_name)
+        if issue_date:
+            parts.append(issue_date)
+        return "-".join(parts)
 
     def extract_proof_type_name(self, message: str) -> str | None:
         prompt = (
@@ -87,7 +132,7 @@ class AIService:
             return result["question"]
         return f"还需要补充以下信息后才能生成证明: {', '.join(missing_fields)}。"
 
-    def _call_json(self, prompt: str) -> dict | None:
+    def _call_json(self, prompt: str, enable_thinking: bool = False) -> dict | None:
         if not settings.deepseek_api_key:
             return None
         payload = {
@@ -98,6 +143,8 @@ class AIService:
                 {"role": "user", "content": prompt},
             ],
         }
+        if enable_thinking:
+            payload["thinking"] = {"type": "enabled"}
         try:
             with httpx.Client(timeout=settings.deepseek_timeout_seconds) as client:
                 response = client.post(

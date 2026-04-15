@@ -16,6 +16,7 @@ from app.modules.feishu.cards import FeishuCardFactory
 from app.modules.feishu.client import FeishuClient
 from app.modules.feishu.create_proof_template_skill import CreateProofTemplateSkill
 from app.modules.feishu.create_proof_type_skill import CreateProofTypeSkill
+from app.modules.feishu.generate_proof_skill import GenerateProofSkill
 from app.modules.feishu.intent_service import FeishuIntentService
 from app.modules.feishu.query_proof_template_skill import QueryProofTemplateSkill
 from app.modules.proof_application.repository import ProofApplicationRepository
@@ -62,6 +63,7 @@ class FeishuService:
         self.create_proof_type_skill = CreateProofTypeSkill(db, proof_type_service, ai_service)
         self.create_proof_template_skill = CreateProofTemplateSkill(db, proof_type_repository, proof_template_service, document_service, ai_service)
         self.query_proof_template_skill = QueryProofTemplateSkill(db, proof_type_repository, proof_template_service)
+        self.generate_proof_skill = GenerateProofSkill(db, proof_type_repository, proof_template_service, self.app_service)
         self.client = FeishuClient()
 
     def handle_message(self, open_id: str, chat_id: str, content: str, reply_message_id: str | None = None) -> dict:
@@ -81,6 +83,11 @@ class FeishuService:
         if query_skill_result:
             self._dispatch_reply(chat_id, query_skill_result, reply_message_id=reply_message_id)
             return query_skill_result
+
+        generate_skill_result = self.generate_proof_skill.handle_existing_session(open_id, chat_id, content)
+        if generate_skill_result:
+            self._dispatch_reply(chat_id, generate_skill_result, reply_message_id=reply_message_id)
+            return generate_skill_result
 
         admin_result = self.admin_service.try_handle(content)
         if admin_result:
@@ -123,7 +130,7 @@ class FeishuService:
                 }
                 self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
                 return result
-            result = self.app_service.start_or_continue(open_id, content)
+            result = self.generate_proof_skill.start_from_message(open_id, chat_id, content)
             logger.info("conversation result reply_type=%s", result.get("reply_type"))
             self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
             return result
@@ -228,6 +235,9 @@ class FeishuService:
                     reply_message_id=reply_message_id or None,
                 )
                 return {"toast": {"type": "success", "content": "正在加载模板目录"}}
+            elif capability == "generate_proof":
+                result = self.generate_proof_skill.start_from_capability_click(open_id, chat_id)
+                self._dispatch_reply_async(chat_id, result, reply_message_id=reply_message_id or None)
             else:
                 result = self._build_capability_reply(capability)
                 self._dispatch_reply_async(chat_id, result, reply_message_id=reply_message_id or None)
@@ -277,12 +287,13 @@ class FeishuService:
             selected = self._parse_int_id(self._parse_option_value(option_value))
             if selected is None:
                 return {"toast": {"type": "warning", "content": "请选择证明类型"}}
-            self._run_reply_builder_async(
-                chat_id,
-                lambda: self.query_proof_template_skill.choose_proof_type(session_id, selected)[0],
-                reply_message_id=reply_message_id or None,
-            )
-            return {"toast": {"type": "success", "content": "正在切换证明类型"}}
+            result, toast_type = self.query_proof_template_skill.choose_proof_type(session_id, selected)
+            if result.get("reply_type") != "card":
+                return {"toast": {"type": toast_type, "content": result.get("content", "处理完成")}}
+            return {
+                "toast": {"type": toast_type, "content": "已切换证明类型"},
+                "card": {"type": "raw", "data": result["content"]},
+            }
 
         if action == "query_template_open_preview":
             if session_id is None:
@@ -377,6 +388,61 @@ class FeishuService:
                 "toast": {"type": toast_type, "content": "已取消"},
                 "card": {"type": "raw", "data": FeishuCardFactory.processed_create_proof_type_card(proof_type_name, status="cancelled")},
             }
+
+        if action == "generate_proof_choose_type":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            selected = self._parse_int_id(self._parse_option_value(option_value))
+            if selected is None:
+                return {"toast": {"type": "warning", "content": "请选择证明类型"}}
+            result, toast_type = self.generate_proof_skill.choose_proof_type(session_id, selected)
+            if result.get("reply_type") != "card":
+                return {"toast": {"type": toast_type, "content": result.get("content", "处理完成")}}
+            return {"toast": {"type": toast_type, "content": "已切换证明类型"}, "card": {"type": "raw", "data": result["content"]}}
+
+        if action == "generate_proof_choose_template":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            selected = self._parse_int_id(self._parse_option_value(option_value))
+            if selected is None:
+                return {"toast": {"type": "warning", "content": "请选择模板"}}
+            result, toast_type = self.generate_proof_skill.choose_template(session_id, selected)
+            if result.get("reply_type") != "card":
+                return {"toast": {"type": toast_type, "content": result.get("content", "处理完成")}}
+            return {"toast": {"type": toast_type, "content": "已切换模板"}, "card": {"type": "raw", "data": result["content"]}}
+
+        if action == "generate_proof_preview_page":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            page_index = self._parse_int_id(action_value.get("page_index"))
+            if page_index is None:
+                return {"toast": {"type": "warning", "content": "预览页码无效"}}
+            result, toast_type = self.generate_proof_skill.preview_page(session_id, page_index)
+            return {"toast": {"type": toast_type, "content": "已切换预览页"}, "card": {"type": "raw", "data": result["content"]}}
+
+        if action == "generate_proof_save":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            result, toast_type = self.generate_proof_skill.save_form(session_id, form_value)
+            return {"toast": {"type": toast_type, "content": "信息已更新"}, "card": {"type": "raw", "data": result["content"]}}
+
+        if action == "generate_proof_confirm":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            result, toast_type, confirmed_application_id = self.generate_proof_skill.confirm(session_id, form_value)
+            application_detail = self.app_service.get(confirmed_application_id)
+            threading.Thread(
+                target=self._send_generate_result,
+                args=(chat_id, confirmed_application_id, application_detail.application_no, application_detail.generated_zip_path),
+                daemon=True,
+            ).start()
+            return {"toast": {"type": toast_type, "content": "开始生成并回传证明"}, "card": {"type": "raw", "data": result["content"]}}
+
+        if action == "generate_proof_cancel":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            result, toast_type = self.generate_proof_skill.cancel(session_id)
+            return {"toast": {"type": toast_type, "content": "已取消本次生成"}, "card": {"type": "raw", "data": result["content"]}}
 
         if action == "select_proof_type":
             if application_id is None:

@@ -517,22 +517,27 @@ class FeishuCardFactory:
         selected_type_name = next((item["name"] for item in proof_types if item["id"] == selected_proof_type_id), "")
         body_elements: list[dict] = [
             {
+                "tag": "markdown",
+                "content": "**查询证明模板**\n按证明类型查看可用模板，支持预览与下载。",
+            },
+            {
                 "tag": "column_set",
                 "columns": [
                     {
                         "tag": "column",
                         "width": "weighted",
-                        "weight": 3,
+                        "weight": 2,
                         "elements": [
-                            {"tag": "markdown", "content": f"**当前证明类型**：{selected_type_name or '-'}"},
-                            {"tag": "markdown", "content": f"共 {len(templates)} 个可用模板"},
+                            {"tag": "markdown", "content": f"**当前类型**\n{selected_type_name or '-'}"},
+                            {"tag": "markdown", "content": f"模板数量\n**{len(templates)} 个**"},
                         ],
                     },
                     {
                         "tag": "column",
                         "width": "weighted",
-                        "weight": 2,
+                        "weight": 3,
                         "elements": [
+                            {"tag": "markdown", "content": "**切换证明类型**"},
                             {
                                 "tag": "select_static",
                                 "placeholder": {"tag": "plain_text", "content": "切换证明类型"},
@@ -545,6 +550,7 @@ class FeishuCardFactory:
                 ],
             },
             {"tag": "hr"},
+            {"tag": "markdown", "content": "**模板列表**"},
         ]
 
         if not templates:
@@ -555,90 +561,104 @@ class FeishuCardFactory:
                 }
             )
         else:
-            for index in range(0, len(templates), 2):
-                row = templates[index : index + 2]
-                columns: list[dict] = []
-                for template in row:
-                    field_preview = "、".join(template.fields[:4]) if getattr(template, "fields", None) else "-"
-                    extra_fields = max(len(getattr(template, "fields", [])) - 4, 0)
-                    field_line = field_preview + (f" 等 +{extra_fields}" if extra_fields else "")
-                    image_key = thumbnail_keys.get(template.id, "")
-                    elements = []
-                    if image_key:
-                        elements.append(
+            for index, template in enumerate(templates, start=1):
+                field_items = FeishuCardFactory._query_template_field_items(getattr(template, "fields", []), max_items=12)
+                image_key = thumbnail_keys.get(template.id, "")
+                preview_column_elements = [
+                    {"tag": "markdown", "content": "**模板缩略图**"},
+                    {"tag": "markdown", "content": "`文档缩略图`"},
+                ]
+                if image_key:
+                    preview_column_elements.append(
+                        {
+                            "tag": "img",
+                            "img_key": image_key,
+                            "alt": {"tag": "plain_text", "content": template.name},
+                            "preview": True,
+                            "scale_type": "crop_center",
+                        }
+                    )
+                else:
+                    preview_column_elements.append(
+                        {
+                            "tag": "markdown",
+                            "content": "> 暂无缩略图",
+                        }
+                    )
+
+                body_elements.append(
+                    {
+                        "tag": "column_set",
+                        "columns": [
                             {
-                                "tag": "img",
-                                "img_key": image_key,
-                                "alt": {"tag": "plain_text", "content": template.name},
-                                "preview": True,
-                                "scale_type": "crop_center",
-                            }
-                        )
-                    elements.extend(
-                        [
-                            {"tag": "markdown", "content": f"**{template.name}**"},
-                            {"tag": "markdown", "content": f"变量：{len(getattr(template, 'fields', []))} 个"},
-                            {"tag": "markdown", "content": f"字段：{field_line}"},
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 2,
+                                "elements": preview_column_elements,
+                            },
                             {
-                                "tag": "column_set",
-                                "columns": [
+                                "tag": "column",
+                                "width": "weighted",
+                                "weight": 3,
+                                "elements": [
+                                    {"tag": "markdown", "content": f"**{FeishuCardFactory._query_template_title(template.name)}**"},
                                     {
-                                        "tag": "column",
-                                        "width": "weighted",
-                                        "weight": 1,
-                                        "elements": [
+                                        "tag": "column_set",
+                                        "columns": [
                                             {
-                                                "tag": "button",
-                                                "text": {"tag": "plain_text", "content": "打开预览"},
-                                                "type": "primary",
-                                                "value": {
-                                                    "action": "query_template_open_preview",
-                                                    "session_id": session_id,
-                                                    "template_id": template.id,
-                                                },
-                                            }
+                                                "tag": "column",
+                                                "width": "weighted",
+                                                "weight": 1,
+                                                "elements": [
+                                                    {
+                                                        "tag": "markdown",
+                                                        "content": f"`变量 {len(getattr(template, 'fields', []))} 项`",
+                                                    }
+                                                ],
+                                            },
+                                            {
+                                                "tag": "column",
+                                                "width": "weighted",
+                                                "weight": 1,
+                                                "elements": [
+                                                    {
+                                                        "tag": "markdown",
+                                                        "content": f"`模板 {index:02d}`",
+                                                    }
+                                                ],
+                                            },
                                         ],
                                     },
+                                    {"tag": "markdown", "content": "字段："},
+                                    *field_items,
                                     {
-                                        "tag": "column",
-                                        "width": "weighted",
-                                        "weight": 1,
-                                        "elements": [
+                                        "tag": "column_set",
+                                        "columns": [
                                             {
-                                                "tag": "button",
-                                                "text": {"tag": "plain_text", "content": "下载模板"},
-                                                "type": "default",
-                                                "value": {
-                                                    "action": "query_template_download",
-                                                    "session_id": session_id,
-                                                    "template_id": template.id,
-                                                },
-                                            }
+                                                "tag": "column",
+                                                "width": "weighted",
+                                                "weight": 1,
+                                                "elements": [
+                                                    {
+                                                        "tag": "button",
+                                                        "text": {"tag": "plain_text", "content": "下载模板"},
+                                                        "type": "primary",
+                                                        "value": {
+                                                            "action": "query_template_download",
+                                                            "session_id": session_id,
+                                                            "template_id": template.id,
+                                                        },
+                                                    }
+                                                ],
+                                            },
                                         ],
                                     },
                                 ],
                             },
-                        ]
-                    )
-                    columns.append(
-                        {
-                            "tag": "column",
-                            "width": "weighted",
-                            "weight": 1,
-                            "elements": elements,
-                        }
-                    )
-                if len(columns) == 1:
-                    columns.append(
-                        {
-                            "tag": "column",
-                            "width": "weighted",
-                            "weight": 1,
-                            "elements": [{"tag": "markdown", "content": " "}],
-                        }
-                    )
-                body_elements.append({"tag": "column_set", "columns": columns})
-                if index + 2 < len(templates):
+                        ],
+                    }
+                )
+                if index < len(templates):
                     body_elements.append({"tag": "hr"})
 
         return {
@@ -656,15 +676,32 @@ class FeishuCardFactory:
     def query_proof_template_preview_card(session_id: int, template, image_keys: list[str], current_page: int = 0) -> dict:
         total_pages = len(image_keys)
         current_page = max(0, min(current_page, total_pages - 1)) if total_pages else 0
-        field_line = "、".join(template.fields[:8]) if getattr(template, "fields", None) else "-"
+        field_items = FeishuCardFactory._query_template_field_items(getattr(template, "fields", []), max_items=16)
         elements: list[dict] = [
-            {"tag": "markdown", "content": f"**模板名称**：{template.name}"},
-            {"tag": "markdown", "content": f"**变量字段**：{field_line}"},
+            {"tag": "markdown", "content": f"**模板名称**\n{template.name}"},
+            {
+                "tag": "column_set",
+                "columns": [
+                    {
+                        "tag": "column",
+                        "width": "weighted",
+                        "weight": 1,
+                        "elements": [{"tag": "markdown", "content": f"`变量 {len(getattr(template, 'fields', []))} 项`"}],
+                    },
+                    {
+                        "tag": "column",
+                        "width": "weighted",
+                        "weight": 2,
+                        "elements": [{"tag": "markdown", "content": "字段："}, *field_items],
+                    },
+                ],
+            },
+            {"tag": "hr"},
         ]
         if image_keys:
             elements.extend(
                 [
-                    {"tag": "markdown", "content": f"**模板预览** · 第 {current_page + 1} / {total_pages} 页"},
+                    {"tag": "markdown", "content": f"**模板预览**\n第 {current_page + 1} / {total_pages} 页"},
                     {
                         "tag": "img",
                         "img_key": image_keys[current_page],
@@ -764,6 +801,79 @@ class FeishuCardFactory:
             },
             "body": {"elements": elements},
         }
+
+    @staticmethod
+    def _query_template_field_summary(fields: list[str], max_items: int = 6, multiline: bool = False) -> str:
+        if not fields:
+            return "暂无字段说明"
+        normalized = [str(item) for item in fields if item]
+        if multiline and len(normalized) <= max_items:
+            return "\n".join(f"- {item}" for item in normalized)
+        visible = normalized[:max_items]
+        remaining = max(len(fields) - len(visible), 0)
+        summary = "、".join(visible)
+        if remaining > 0:
+            return f"{summary} 等 {remaining} 项"
+        return summary
+
+    @staticmethod
+    def _query_template_field_items(fields: list[str], max_items: int = 12) -> list[dict]:
+        normalized = [str(item) for item in fields if item]
+        if not normalized:
+            return [{"tag": "markdown", "content": "暂无字段说明"}]
+
+        if len(normalized) > max_items:
+            visible = normalized[:max_items]
+            remaining = len(normalized) - len(visible)
+            rows = FeishuCardFactory._query_template_field_rows(visible)
+            rows.append({"tag": "markdown", "content": f"其余 {remaining} 项"})
+            return rows
+
+        if len(normalized) == 1:
+            return [{"tag": "markdown", "content": f"- {normalized[0]}"}]
+
+        return FeishuCardFactory._query_template_field_rows(normalized)
+
+    @staticmethod
+    def _query_template_field_rows(fields: list[str]) -> list[dict]:
+        if not fields:
+            return []
+        rows: list[dict] = []
+        pair_count = len(fields) // 2
+        for index in range(pair_count):
+            left = fields[index * 2]
+            right = fields[index * 2 + 1]
+            rows.append(
+                {
+                    "tag": "column_set",
+                    "columns": [
+                        {
+                            "tag": "column",
+                            "width": "weighted",
+                            "weight": 1,
+                            "elements": [{"tag": "markdown", "content": f"- {left}"}],
+                        },
+                        {
+                            "tag": "column",
+                            "width": "weighted",
+                            "weight": 1,
+                            "elements": [{"tag": "markdown", "content": f"- {right}"}],
+                        },
+                    ],
+                }
+            )
+
+        if len(fields) % 2 == 1:
+            rows.append({"tag": "markdown", "content": f"- {fields[-1]}"})
+
+        return rows
+
+    @staticmethod
+    def _query_template_title(name: str, max_length: int = 18) -> str:
+        normalized = (name or "").strip()
+        if len(normalized) <= max_length:
+            return normalized or "-"
+        return normalized[: max_length - 1] + "…"
 
 
     @staticmethod

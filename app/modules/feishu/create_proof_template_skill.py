@@ -128,7 +128,7 @@ class CreateProofTemplateSkill:
         )
 
         fields = self.document_service.scan_template_fields(working_template_path)
-        preview = self.document_service.preview_template_text(working_template_path)
+        preview = self.document_service.ai_template_text(working_template_path)
         ai_replacements: list[dict] = []
         inferred_fields: list[str] = []
         delivery_file_path = working_template_path if original_suffix == ".doc" else local_path
@@ -155,7 +155,7 @@ class CreateProofTemplateSkill:
             fields = self.document_service.scan_template_fields(working_template_path)
             if not fields:
                 return {"reply_type": "text", "content": "AI 已识别变量，但未能在 Word 中完成占位符替换。请检查模板原文是否清晰，或手动使用 {{变量名}} 后重新上传。"}
-            preview = self.document_service.preview_template_text(working_template_path)
+            preview = self.document_service.ai_template_text(working_template_path)
             inferred_fields = fields
         default_template_name = Path(file_name).stem
         preview_image_key = ""
@@ -328,10 +328,10 @@ class CreateProofTemplateSkill:
         normalized_template_text = self._normalize_template_text_for_ai(template_text)
         prompt = (
             "你是企业证明 Word 模板的变量识别器。"
-            "当前模板没有使用 {{变量}} 占位符，需要你从模板正文中识别后续生成证明时需要替换的原文值。"
-            "你必须返回每个变量的中文变量名、原文值、占位符和定位提示。"
-            "变量名称必须是简洁中文，例如：姓名、身份证号、公司名称、岗位、入职日期、离职日期、证明用途、开具日期、薪资金额、收件单位。"
-            "不要返回英文变量名、重复项、空值、明显异常值、固定标题、固定条款、标点或整句正文。"
+            "当前模板没有使用 {{变量}} 占位符，需要你从模板（也需要支持英文模板）正文中识别所有变量。"
+            "你必须返回每个变量的变量名（变量名用中文）、原文值、占位符和定位提示。"
+            "变量名称必须是简洁中文，例如：姓名、身份证号、公司名称、岗位、入职日期、离职日期、证明用途、开具日期、薪资金额、收件单位、金额（大写）、姓名（英文）等；如果变量值是需要英文填写，变量名后需要加（英文），例如：岗位（英文）。"
+            "不要返回重复项、空值、明显异常值、固定标题、固定条款、标点或整句正文。"
             "original_text 必须是模板正文中真实存在、需要被替换成变量的具体原文值。"
             "placeholder 必须等于 {{中文变量名}}。"
             "occurrence_hint 必须包含 original_text 附近的一小段原文，便于系统确认位置。"
@@ -371,7 +371,6 @@ class CreateProofTemplateSkill:
 
     def _normalize_template_text_for_ai(self, template_text: str) -> str:
         text = (template_text or "").replace("\xa0", " ").replace("\u3000", " ")
-        text = re.sub(r"[ \t]+", " ", text)
         text = re.sub(r"\n{3,}", "\n\n", text)
         return text.strip()
 

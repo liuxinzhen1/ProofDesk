@@ -1,4 +1,4 @@
-﻿from sqlalchemy import desc, select
+from sqlalchemy import desc, select, text
 from sqlalchemy.orm import Session
 
 from app.modules.proof_application.entity import EmployeeProfile, ProofApplication, ProofApplicationLog, ProofApplicationStatus
@@ -16,6 +16,7 @@ ACTIVE_APPLICATION_STATUSES = [
 class ProofApplicationRepository:
     def __init__(self, db: Session):
         self.db = db
+        self._ensure_schema()
 
     def save(self, entity: ProofApplication) -> ProofApplication:
         self.db.add(entity)
@@ -51,3 +52,11 @@ class ProofApplicationRepository:
 
     def get_employee_profile(self, user_id: str) -> EmployeeProfile | None:
         return self.db.scalar(select(EmployeeProfile).where(EmployeeProfile.user_id == user_id))
+
+    def _ensure_schema(self) -> None:
+        rows = self.db.execute(text("PRAGMA table_info(proof_application)")).fetchall()
+        columns = {row[1] for row in rows}
+        if "document_name" in columns:
+            return
+        self.db.execute(text("ALTER TABLE proof_application ADD COLUMN document_name VARCHAR(150)"))
+        self.db.commit()

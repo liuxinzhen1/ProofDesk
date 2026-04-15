@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED
 import fitz
 from docx2pdf import convert
 from docx import Document as DocxDocument
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from app.core.config import settings
 from app.core.exception import BizException
@@ -63,6 +63,18 @@ class DocumentService:
             return "模板正文为空"
         if len(text) > max_length:
             return text[:max_length] + "..."
+        return text
+
+    def ai_template_text(self, template_path: Path, max_length: int = 4000) -> str:
+        template_path = self.ensure_docx_template(
+            template_path,
+            settings.template_storage_path / "_converted" / f"{template_path.stem}.docx",
+        )
+        text = self._extract_ai_document_text(template_path)
+        if not text:
+            return "模板正文为空"
+        if len(text) > max_length:
+            return text[:max_length]
         return text
 
     def count_template_field_occurrences(self, template_path: Path, fields: list[str]) -> dict[str, int]:
@@ -134,7 +146,7 @@ class DocumentService:
             max_pages=max_pages,
         )
 
-    def generate_from_template(self, template_path: Path, application_no: str, data: dict) -> dict:
+    def generate_from_template(self, template_path: Path, application_no: str, data: dict, output_name: str | None = None) -> dict:
         required_fields = self.scan_template_fields(template_path)
         missing = [field for field in required_fields if not data.get(field)]
         if missing:
@@ -144,9 +156,10 @@ class DocumentService:
         generated_dir.mkdir(parents=True, exist_ok=True)
         source_suffix = template_path.suffix.lower()
         word_suffix = ".doc" if source_suffix == ".doc" else ".docx"
-        word_path = generated_dir / f"{application_no}{word_suffix}"
-        pdf_path = generated_dir / f"{application_no}.pdf"
-        zip_path = settings.export_storage_path / f"{application_no}.zip"
+        safe_output_name = self._sanitize_output_name(output_name or application_no)
+        word_path = generated_dir / f"{safe_output_name}{word_suffix}"
+        pdf_path = generated_dir / f"{safe_output_name}.pdf"
+        zip_path = settings.export_storage_path / f"{application_no}_{safe_output_name}.zip"
 
         if source_suffix == ".doc":
             self._replace_word_content(template_path, word_path, data)
@@ -156,6 +169,14 @@ class DocumentService:
             self._convert_pdf(word_path, pdf_path)
         self._zip_files(zip_path, [word_path, pdf_path])
         return {"word_path": word_path, "pdf_path": pdf_path, "zip_path": zip_path}
+
+    @staticmethod
+    def _sanitize_output_name(output_name: str) -> str:
+        normalized = (output_name or "").strip()
+        normalized = re.sub(r"[\\\\/:*?\"<>|]+", "-", normalized)
+        normalized = re.sub(r"\s+", "-", normalized)
+        normalized = normalized.strip(".-")
+        return normalized or "proof-document"
 
     def _replace_docx_content(self, source_path: Path, output_path: Path, data: dict) -> None:
         with zipfile.ZipFile(source_path, "r") as src:
@@ -630,6 +651,21 @@ class DocumentService:
             except KeyError:
                 raise BizException("无法读取模板正文", error_code="DOCUMENT_BODY_NOT_FOUND")
 
+    def _extract_ai_document_text(self, template_path: Path) -> str:
+        with zipfile.ZipFile(template_path, "r") as zf:
+            parts: list[str] = []
+            for item in zf.infolist():
+                if not item.filename.endswith(".xml") or not item.filename.startswith(SUPPORTED_XML_PREFIXES):
+                    continue
+                try:
+                    raw_xml = zf.read(item.filename).decode("utf-8")
+                except UnicodeDecodeError:
+                    continue
+                text = self._xml_to_ai_text(raw_xml)
+                if text:
+                    parts.append(text)
+        return "\n\n".join(part for part in parts if part).strip()
+
     def _convert_doc_to_docx(self, source_path: Path, target_path: Path) -> Path:
         source = source_path.resolve()
         target = target_path.resolve()
@@ -791,6 +827,7 @@ class DocumentService:
                     if inferred_fields:
                         self._draw_inferred_variable_overlays(page, draw, font, inferred_fields, zoom)
 
+                    image = self._compose_preview_page_image(image)
                     output_path = output_dir / f"{file_stem}_{page_index + 1}.png"
                     image.save(output_path, format="PNG")
                     output_paths.append(output_path)
@@ -1574,6 +1611,103 @@ class DocumentService:
         text = re.sub(r"\n{3,}", "\n\n", text).strip()
         return text
 
+    def _xml_to_ai_text(self, raw_xml: str) -> str:
+        try:
+            root = ET.fromstring(raw_xml)
+        except ET.ParseError:
+            return self._xml_to_visible_text(raw_xml)
+
+        body_tag = f"{{{WORD_XML_NAMESPACE}}}body"
+        paragraph_tag = f"{{{WORD_XML_NAMESPACE}}}p"
+        table_tag = f"{{{WORD_XML_NAMESPACE}}}tbl"
+        body = root.find(body_tag)
+        container = body if body is not None else root
+
+        blocks: list[str] = []
+        for child in list(container):
+            if child.tag == paragraph_tag:
+                paragraph_text = self._paragraph_to_ai_text(child)
+                if paragraph_text:
+                    blocks.append(paragraph_text)
+            elif child.tag == table_tag:
+                table_text = self._table_to_ai_text(child)
+                if table_text:
+                    blocks.append(table_text)
+
+        return re.sub(r"\n{3,}", "\n\n", "\n\n".join(blocks)).strip()
+
+    def _table_to_ai_text(self, table_element: ET.Element) -> str:
+        row_tag = f"{{{WORD_XML_NAMESPACE}}}tr"
+        cell_tag = f"{{{WORD_XML_NAMESPACE}}}tc"
+        paragraph_tag = f"{{{WORD_XML_NAMESPACE}}}p"
+        table_tag = f"{{{WORD_XML_NAMESPACE}}}tbl"
+        rows: list[str] = []
+        for row in table_element.findall(row_tag):
+            cell_texts: list[str] = []
+            for cell in row.findall(cell_tag):
+                parts: list[str] = []
+                for child in list(cell):
+                    if child.tag == paragraph_tag:
+                        paragraph_text = self._paragraph_to_ai_text(child)
+                        if paragraph_text:
+                            parts.append(paragraph_text)
+                    elif child.tag == table_tag:
+                        nested_text = self._table_to_ai_text(child)
+                        if nested_text:
+                            parts.append(nested_text)
+                cell_value = "\n".join(part for part in parts if part).strip()
+                if cell_value:
+                    cell_texts.append(cell_value)
+            if cell_texts:
+                rows.append("\t".join(cell_texts))
+        return "\n".join(rows).strip()
+
+    def _paragraph_to_ai_text(self, paragraph_element: ET.Element) -> str:
+        fragments: list[str] = []
+        self._append_ai_inline_fragments(paragraph_element, fragments)
+        text = "".join(fragments)
+        text = html.unescape(text)
+        text = text.replace("\xa0", " ").replace("\u3000", " ")
+        text = text.replace("\r", "")
+        text = re.sub(r"\n{3,}", "\n\n", text)
+        return text.strip()
+
+    def _append_ai_inline_fragments(self, element: ET.Element, fragments: list[str]) -> None:
+        for child in list(element):
+            local_name = child.tag.rsplit("}", 1)[-1]
+            if local_name == "r":
+                run_text = self._run_to_ai_text(child)
+                if run_text:
+                    fragments.append(run_text)
+            elif local_name in {"hyperlink", "smartTag", "sdt", "sdtContent", "customXml", "fldSimple", "ins"}:
+                self._append_ai_inline_fragments(child, fragments)
+            elif local_name in {"br", "cr"}:
+                fragments.append("\n")
+            elif local_name == "tab":
+                fragments.append(" ")
+
+    def _run_to_ai_text(self, run_element: ET.Element) -> str:
+        fragments: list[str] = []
+        for child in list(run_element):
+            local_name = child.tag.rsplit("}", 1)[-1]
+            if local_name in {"rPr", "instrText"}:
+                continue
+            if local_name == "t":
+                fragments.append(child.text or "")
+            elif local_name == "tab":
+                fragments.append(" ")
+            elif local_name in {"br", "cr"}:
+                fragments.append("\n")
+            elif local_name == "noBreakHyphen":
+                fragments.append("-")
+            elif local_name in {"drawing", "object", "pict"}:
+                continue
+
+        text = "".join(fragments)
+        if not text:
+            return ""
+        return text
+
     def _extract_placeholders_from_text(self, text: str) -> list[str]:
         placeholders: list[str] = []
         for matched in PLACEHOLDER_SCAN_PATTERN.findall(text):
@@ -1829,6 +1963,63 @@ class DocumentService:
             font=tag_font,
             fill="#FFFFFF",
         )
+
+    def _compose_preview_page_image(self, page_image: Image.Image) -> Image.Image:
+        page_width, page_height = page_image.size
+        outer_padding = 28
+        inner_padding = 18
+        shadow_offset_x = 10
+        shadow_offset_y = 14
+        shadow_blur = 12
+        card_radius = 20
+        page_radius = 10
+
+        card_width = page_width + inner_padding * 2
+        card_height = page_height + inner_padding * 2
+        canvas_width = card_width + outer_padding * 2 + shadow_offset_x + shadow_blur
+        canvas_height = card_height + outer_padding * 2 + shadow_offset_y + shadow_blur
+
+        canvas = Image.new("RGBA", (canvas_width, canvas_height), "#EFF3F8")
+        shadow_layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        shadow_draw = ImageDraw.Draw(shadow_layer)
+        shadow_rect = (
+            outer_padding + shadow_offset_x,
+            outer_padding + shadow_offset_y,
+            outer_padding + shadow_offset_x + card_width,
+            outer_padding + shadow_offset_y + card_height,
+        )
+        shadow_draw.rounded_rectangle(
+            shadow_rect,
+            radius=card_radius,
+            fill=(78, 96, 122, 58),
+        )
+        shadow_layer = shadow_layer.filter(ImageFilter.GaussianBlur(radius=shadow_blur))
+        canvas.alpha_composite(shadow_layer)
+
+        card_left = outer_padding
+        card_top = outer_padding
+        card_right = card_left + card_width
+        card_bottom = card_top + card_height
+        draw = ImageDraw.Draw(canvas)
+        draw.rounded_rectangle(
+            (card_left, card_top, card_right, card_bottom),
+            radius=card_radius,
+            fill="#FFFFFF",
+            outline="#D7DEE8",
+            width=2,
+        )
+
+        page_left = card_left + inner_padding
+        page_top = card_top + inner_padding
+        canvas.paste(page_image, (page_left, page_top))
+        draw.rounded_rectangle(
+            (page_left, page_top, page_left + page_width, page_top + page_height),
+            radius=page_radius,
+            outline="#E4E9F0",
+            width=1,
+        )
+
+        return canvas.convert("RGB")
 
     def _fit_font_for_box(
         self,

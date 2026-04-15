@@ -37,6 +37,7 @@ class ProofApplicationVO(ORMModel):
     status: str
     collected_data: str
     missing_fields: str
+    document_name: str | None
     generated_word_path: str | None
     generated_pdf_path: str | None
     generated_zip_path: str | None

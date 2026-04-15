@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     deepseek_api_base: str = "https://api.deepseek.com"
     deepseek_api_key: str = ""
     deepseek_model: str = "deepseek-chat"
-    deepseek_timeout_seconds: int = 20
+    deepseek_timeout_seconds: int = 120
 
     feishu_api_base: str = "https://open.feishu.cn"
     feishu_app_id: str = ""

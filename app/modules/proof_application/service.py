@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import datetime
 from pathlib import Path
 
@@ -25,17 +25,7 @@ class ProofApplicationService:
         self.document_service = document_service
 
     def start_or_continue(self, applicant_user_id: str, message: str) -> dict:
-        application = self.repository.get_active_by_user(applicant_user_id)
-        if not application:
-            application = ProofApplication(
-                application_no=self._generate_application_no(),
-                applicant_user_id=applicant_user_id,
-                status=ProofApplicationStatus.INIT.value,
-                collected_data="{}",
-                missing_fields="[]",
-            )
-            application = self.repository.save(application)
-            self._log(application.id, "INIT", "创建新的证明申请单")
+        application = self.ensure_draft(applicant_user_id)
 
         intent = self.ai_service.detect_intent(message)
         extraction = self.ai_service.extract_fields(message)
@@ -50,9 +40,7 @@ class ProofApplicationService:
 
         proof_type = self._resolve_proof_type(extraction)
         if proof_type and not application.proof_type_id:
-            application.proof_type_id = proof_type.id
-            application = self.repository.save(application)
-            self._log(application.id, "MATCH_PROOF_TYPE", f"识别证明类型: {proof_type.name}")
+            application = self.set_proof_type(application.id, proof_type.id)
 
         if not application.proof_type_id:
             application.status = ProofApplicationStatus.WAITING_INFO_FILL.value
@@ -75,12 +63,25 @@ class ProofApplicationService:
                 "application_id": application.id,
             }
         if len(templates) == 1 and not application.template_id:
-            application.template_id = templates[0].id
-            application = self.repository.save(application)
-            self._log(application.id, "MATCH_TEMPLATE", f"自动选择模板: {templates[0].name}")
+            application = self.set_template(application.id, templates[0].id)
 
         application = self._prepare_missing_fields(application)
         return self._build_next_step_reply(application)
+
+    def ensure_draft(self, applicant_user_id: str) -> ProofApplication:
+        application = self.repository.get_active_by_user(applicant_user_id)
+        if application:
+            return self._prepare_missing_fields(application) if application.template_id else application
+        application = ProofApplication(
+            application_no=self._generate_application_no(),
+            applicant_user_id=applicant_user_id,
+            status=ProofApplicationStatus.INIT.value,
+            collected_data="{}",
+            missing_fields="[]",
+        )
+        application = self.repository.save(application)
+        self._log(application.id, "INIT", "创建新的证明申请单")
+        return application
 
     def cancel(self, application_id: int) -> ProofApplicationVO:
         application = self._get_application(application_id)
@@ -89,29 +90,31 @@ class ProofApplicationService:
         self._log(application.id, "CANCEL", "用户取消申请")
         return ProofApplicationVO.model_validate(application)
 
-    def select_proof_type(self, application_id: int, proof_type_id: int) -> dict:
+    def set_proof_type(self, application_id: int, proof_type_id: int) -> ProofApplication:
         application = self._get_application(application_id)
         proof_type = self.proof_type_repository.get_by_id(proof_type_id)
         if not proof_type:
             raise BizException("证明类型不存在", 404, "PROOF_TYPE_NOT_FOUND")
         application.proof_type_id = proof_type_id
         application.template_id = None
+        application.status = ProofApplicationStatus.WAITING_TEMPLATE_SELECT.value
+        if not application.document_name:
+            application.document_name = self.ai_service.suggest_document_name({}, proof_type.name)
         application = self.repository.save(application)
         self._log(application.id, "SELECT_PROOF_TYPE", f"用户选择证明类型: {proof_type.name}")
+        return application
+
+    def select_proof_type(self, application_id: int, proof_type_id: int) -> dict:
+        application = self.set_proof_type(application_id, proof_type_id)
         templates = self.template_repository.list_by_proof_type(proof_type_id)
         if not templates:
             raise BizException("当前证明类型下没有可用模板", error_code="NO_ENABLED_TEMPLATE")
         if len(templates) == 1:
-            application.template_id = templates[0].id
-            application = self.repository.save(application)
-            self._log(application.id, "MATCH_TEMPLATE", f"自动选择模板: {templates[0].name}")
-            application = self._prepare_missing_fields(application)
+            application = self.set_template(application.id, templates[0].id)
             return self._build_next_step_reply(application)
-        application.status = ProofApplicationStatus.WAITING_TEMPLATE_SELECT.value
-        application = self.repository.save(application)
         return {"reply_type": "card", "content": FeishuCardFactory.select_template_card(application.id, templates), "application_id": application.id}
 
-    def select_template(self, application_id: int, template_id: int) -> dict:
+    def set_template(self, application_id: int, template_id: int) -> ProofApplication:
         application = self._get_application(application_id)
         template = self.template_repository.get_by_id(template_id)
         if not template:
@@ -120,20 +123,79 @@ class ProofApplicationService:
         application = self.repository.save(application)
         self._log(application.id, "SELECT_TEMPLATE", f"用户选择模板: {template.name}")
         application = self._prepare_missing_fields(application)
+        return application
+
+    def select_template(self, application_id: int, template_id: int) -> dict:
+        application = self.set_template(application_id, template_id)
         return self._build_next_step_reply(application)
+
+    def apply_message_fill(self, application_id: int, message: str) -> ProofApplication:
+        application = self._get_application(application_id)
+        extraction = self.ai_service.extract_fields(message)
+        if not application.proof_type_id:
+            proof_type = self._resolve_proof_type(extraction)
+            if proof_type:
+                application = self.set_proof_type(application.id, proof_type.id)
+        application = self._merge_extracted_data(application, extraction)
+        if application.proof_type_id and not application.template_id:
+            templates = self.template_repository.list_by_proof_type(application.proof_type_id)
+            if len(templates) == 1:
+                application = self.set_template(application.id, templates[0].id)
+        if not application.template_id:
+            return application
+
+        template_fields = self.template_repository.get_fields(application.template_id)
+        current = json_loads(application.collected_data, {})
+        ai_result = self.ai_service.extract_template_fields(message, template_fields, current)
+        current.update({k: v for k, v in ai_result.fields.items() if v not in (None, "")})
+        application.collected_data = json_dumps(current)
+        if ai_result.document_name and not application.document_name:
+            application.document_name = ai_result.document_name
+        application = self.repository.save(application)
+        self._log(application.id, "AI_FILL", json_dumps({"message": message, "fields": ai_result.fields}, default=str))
+        application = self._prepare_missing_fields(application)
+        if ai_result.document_name and not application.document_name:
+            application.document_name = ai_result.document_name
+            application = self.repository.save(application)
+        return application
 
     def fill_fields(self, application_id: int, fields: dict) -> dict:
-        application = self._get_application(application_id)
-        current = json_loads(application.collected_data, {})
-        current.update({k: v for k, v in fields.items() if v not in (None, "")})
-        application.collected_data = json_dumps(current)
-        application = self.repository.save(application)
-        self._log(application.id, "FILL_FIELDS", json_dumps(fields))
-        application = self._prepare_missing_fields(application)
+        application = self.update_fields(application_id, fields)
         return self._build_next_step_reply(application)
 
-    def confirm_generate(self, application_id: int) -> ProofApplicationVO:
+    def update_fields(self, application_id: int, fields: dict, document_name: str | None = None) -> ProofApplication:
         application = self._get_application(application_id)
+        current = json_loads(application.collected_data, {})
+        for key, value in fields.items():
+            if key in {"document_name", "_meta"}:
+                continue
+            if value not in (None, ""):
+                current[key] = value
+        application.collected_data = json_dumps(current)
+        if document_name is not None:
+            normalized_name = document_name.strip()
+            application.document_name = normalized_name or application.document_name
+        application = self.repository.save(application)
+        self._log(application.id, "FILL_FIELDS", json_dumps({"fields": fields, "document_name": document_name}, default=str))
+        application = self._prepare_missing_fields(application)
+        return application
+
+    def ensure_document_name(self, application_id: int) -> ProofApplication:
+        application = self._prepare_missing_fields(self._get_application(application_id))
+        if application.document_name:
+            return application
+        proof_type = self.proof_type_repository.get_by_id(application.proof_type_id) if application.proof_type_id else None
+        current = json_loads(application.collected_data, {})
+        application.document_name = self.ai_service.suggest_document_name(current, proof_type.name if proof_type else None)
+        return self.repository.save(application)
+
+    def confirm_generate(self, application_id: int, document_name: str | None = None) -> ProofApplicationVO:
+        application = self._get_application(application_id)
+        if document_name is not None and document_name.strip():
+            application.document_name = document_name.strip()
+            application = self.repository.save(application)
+        if not application.document_name:
+            application = self.ensure_document_name(application.id)
         missing = json_loads(application.missing_fields, [])
         if missing:
             raise BizException(f"字段未补齐，仍缺少: {', '.join(missing)}", error_code="APPLICATION_FIELDS_MISSING")
@@ -146,7 +208,12 @@ class ProofApplicationService:
         self._log(application.id, "GENERATING", "开始生成证明文件")
         data = self._finalize_document_data(application)
         try:
-            result = self.document_service.generate_from_template(Path(template.original_file_path), application.application_no, data)
+            result = self.document_service.generate_from_template(
+                Path(template.original_file_path),
+                application.application_no,
+                data,
+                output_name=application.document_name,
+            )
             application.generated_word_path = str(result["word_path"])
             application.generated_pdf_path = str(result["pdf_path"])
             application.generated_zip_path = str(result["zip_path"])
@@ -196,9 +263,6 @@ class ProofApplicationService:
         }
 
     def _prepare_missing_fields(self, application: ProofApplication) -> ProofApplication:
-        if not application.template_id:
-            return application
-        template_fields = self.template_repository.get_fields(application.template_id)
         current = json_loads(application.collected_data, {})
         profile = self.repository.get_employee_profile(application.applicant_user_id)
         if profile:
@@ -212,9 +276,15 @@ class ProofApplicationService:
         current.setdefault("language", settings.default_language)
         if application.target_employee_name:
             current.setdefault("employee_name", application.target_employee_name)
-        missing = [field for field in template_fields if not current.get(field)]
+        missing: list[str] = []
+        if application.template_id:
+            template_fields = self.template_repository.get_fields(application.template_id)
+            missing = [field for field in template_fields if not current.get(field)]
         application.collected_data = json_dumps(current)
         application.missing_fields = json_dumps(missing)
+        if not application.document_name and application.proof_type_id:
+            proof_type = self.proof_type_repository.get_by_id(application.proof_type_id)
+            application.document_name = self.ai_service.suggest_document_name(current, proof_type.name if proof_type else None)
         return self.repository.save(application)
 
     def _merge_extracted_data(self, application: ProofApplication, extraction: AIExtractionResult) -> ProofApplication:
