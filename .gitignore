@@ -13,5 +13,8 @@ __pycache__/
 storage/exports/
 storage/generated/
 storage/templates/_incoming/
+storage/templates/_converted/
 storage/templates/_preview/
+storage/templates/_preview_debug/
+storage/templates/_saved_preview/
 storage-sandbox/
