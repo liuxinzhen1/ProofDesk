@@ -13,7 +13,8 @@ from app.modules.feishu.service import FeishuService
 
 logger = logging.getLogger("proofdesk.feishu.ws")
 if not logger.handlers:
-    log_path = Path("D:/test_codex/ProofDesk/feishu-runtime.log")
+    log_path = Path("feishu-runtime.log").resolve()
+    log_path.parent.mkdir(parents=True, exist_ok=True)
     handler = logging.FileHandler(log_path, encoding="utf-8")
     formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s")
     handler.setFormatter(formatter)
