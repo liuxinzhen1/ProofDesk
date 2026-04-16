@@ -104,6 +104,14 @@ class FeishuLongConnectionRunner:
             if message_type == "text":
                 content = FeishuService.parse_message_text(raw_content)
                 service.handle_message(open_id, chat_id, content, reply_message_id=message_id)
+            elif message_type == "image":
+                image_info = FeishuService.parse_message_image(raw_content)
+                service.handle_image_message(
+                    open_id,
+                    chat_id,
+                    image_info.get("image_key", ""),
+                    reply_message_id=message_id,
+                )
             elif message_type == "file":
                 file_info = FeishuService.parse_message_file(raw_content)
                 service.handle_file_message(

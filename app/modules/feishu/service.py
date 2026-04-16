@@ -8,6 +8,7 @@ from lark_oapi.event.callback.model.p2_card_action_trigger import P2CardActionTr
 from sqlalchemy.orm import Session
 
 from app.core.exception import BizException
+from app.modules.ai.image_ocr_service import ImageOCRService
 from app.modules.ai.service import AIService
 from app.modules.document.service import DocumentService
 from app.modules.feishu.admin_service import FeishuAdminService
@@ -57,6 +58,7 @@ class FeishuService:
         self.proof_template_service = proof_template_service
         self.document_service = document_service
         self.ai_service = ai_service
+        self.image_ocr_service = ImageOCRService()
         self.admin_service = FeishuAdminService(proof_type_service)
         self.intent_service = FeishuIntentService()
         self.capability_service = FeishuCapabilityService()
@@ -163,6 +165,23 @@ class FeishuService:
         fallback = {"reply_type": "text", "content": "当前没有等待上传模板的会话，请先点击“创建证明模板”。"}
         self._dispatch_reply(chat_id, fallback, reply_message_id=reply_message_id)
         return fallback
+
+    def handle_image_message(self, open_id: str, chat_id: str, image_key: str, reply_message_id: str | None = None) -> dict:
+        logger.info("receive image open_id=%s chat_id=%s image_key=%s", open_id, chat_id, image_key)
+        if not image_key or not reply_message_id:
+            fallback = {"reply_type": "text", "content": "当前图片消息缺少必要信息，暂时无法识别。"}
+            self._dispatch_reply(chat_id, fallback, reply_message_id=reply_message_id)
+            return fallback
+
+        image_bytes, content_type = self.client.get_image_content(image_key, reply_message_id)
+        extracted_text = self.image_ocr_service.extract_text(image_bytes, content_type)
+        if not extracted_text:
+            fallback = {"reply_type": "text", "content": "图片里的文字暂时没有识别出来，你也可以直接发文字给我。"}
+            self._dispatch_reply(chat_id, fallback, reply_message_id=reply_message_id)
+            return fallback
+
+        logger.info("image ocr extracted_text=%s", extracted_text)
+        return self.handle_message(open_id, chat_id, extracted_text, reply_message_id=reply_message_id)
 
     def handle_event(self, _: dict) -> dict:
         return {"message": "message events are handled by Feishu long connection in this deployment"}
@@ -614,6 +633,18 @@ class FeishuService:
             return {
                 "file_key": data.get("file_key", ""),
                 "file_name": data.get("file_name", ""),
+            }
+        except Exception:
+            return {}
+
+    @staticmethod
+    def parse_message_image(raw_content: str | None) -> dict:
+        if not raw_content:
+            return {}
+        try:
+            data = json.loads(raw_content) if isinstance(raw_content, str) else raw_content
+            return {
+                "image_key": data.get("image_key", ""),
             }
         except Exception:
             return {}

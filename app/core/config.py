@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     feishu_token_cache_seconds: int = 5400
     feishu_enable_long_connection: bool = True
     feishu_processing_emoji_type: str = "SMILE"
+    image_ocr_enabled: bool = True
+    image_ocr_max_bytes: int = 5242880
 
     default_company_name: str = ""
     default_language: str = "zh-CN"

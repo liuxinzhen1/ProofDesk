@@ -109,6 +109,10 @@ class FeishuClient:
         path.write_bytes(response.content)
         return path
 
+    def get_image_content(self, image_key: str, message_id: str) -> tuple[bytes, str]:
+        response = self._get_message_resource_response(message_id, image_key, resource_type="image")
+        return response.content, response.headers.get("content-type", "image/png") or "image/png"
+
     def get_tenant_access_token(self) -> str:
         if settings.feishu_tenant_access_token:
             return settings.feishu_tenant_access_token
@@ -152,16 +156,23 @@ class FeishuClient:
     def _get_file_response(self, file_key: str, message_id: str | None = None) -> httpx.Response:
         headers = {"Authorization": f"Bearer {self.get_tenant_access_token()}"}
         if message_id:
-            url = f"{settings.feishu_api_base}/open-apis/im/v1/messages/{message_id}/resources/{file_key}"
-            params = {"type": "file"}
-        else:
-            url = f"{settings.feishu_api_base}/open-apis/im/v1/files/{file_key}"
-            params = None
+            return self._get_message_resource_response(message_id, file_key, resource_type="file")
+        url = f"{settings.feishu_api_base}/open-apis/im/v1/files/{file_key}"
         with httpx.Client(timeout=60.0) as client:
-            response = client.get(url, headers=headers, params=params)
+            response = client.get(url, headers=headers)
             if response.status_code >= 400:
                 body = response.text
                 raise BizException(f"飞书文件下载失败: status={response.status_code}, body={body}", 500, "FEISHU_FILE_DOWNLOAD_FAILED")
+            return response
+
+    def _get_message_resource_response(self, message_id: str, resource_key: str, resource_type: str) -> httpx.Response:
+        headers = {"Authorization": f"Bearer {self.get_tenant_access_token()}"}
+        url = f"{settings.feishu_api_base}/open-apis/im/v1/messages/{message_id}/resources/{resource_key}"
+        with httpx.Client(timeout=60.0) as client:
+            response = client.get(url, headers=headers, params={"type": resource_type})
+            if response.status_code >= 400:
+                body = response.text
+                raise BizException(f"飞书资源下载失败: status={response.status_code}, body={body}", 500, "FEISHU_RESOURCE_DOWNLOAD_FAILED")
             return response
 
     @staticmethod
