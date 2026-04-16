@@ -66,7 +66,7 @@ class FeishuLongConnectionRunner:
                 settings.feishu_app_id,
                 settings.feishu_app_secret,
                 event_handler=event_handler,
-                log_level=lark.LogLevel.INFO,
+                log_level=lark.LogLevel.DEBUG,
             )
             logger.info("starting feishu ws client")
             client.start()
@@ -74,6 +74,7 @@ class FeishuLongConnectionRunner:
             logger.exception("feishu ws runner crashed: %s", exc)
 
     def _on_message_receive(self, data: Any) -> None:
+        logger.info("message receive callback triggered data_type=%s", type(data).__name__)
         event = getattr(data, "event", None)
         if event is None or getattr(event, "message", None) is None:
             logger.warning("message event empty")
@@ -143,6 +144,7 @@ class FeishuLongConnectionRunner:
 
     @staticmethod
     def _on_card_action(data: Any) -> P2CardActionTriggerResponse:
+        logger.info("card action callback triggered data_type=%s", type(data).__name__)
         db = SessionLocal()
         try:
             service = FeishuService(db)
