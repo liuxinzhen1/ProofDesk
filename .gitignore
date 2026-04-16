@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+!.env.example
+
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+storage/exports/
+storage/generated/
+storage/templates/_incoming/
+storage/templates/_preview/
+storage-sandbox/
