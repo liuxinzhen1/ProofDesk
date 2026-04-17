@@ -1,14 +1,16 @@
 import html
+import os
 import re
 import shutil
+import subprocess
 import tempfile
+import uuid
 import zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from zipfile import ZIP_DEFLATED
 
 import fitz
-from docx2pdf import convert
 from docx import Document as DocxDocument
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -24,6 +26,9 @@ PREVIEW_FONT_PATHS = [
     Path("C:/Windows/Fonts/msyh.ttc"),
     Path("C:/Windows/Fonts/simhei.ttf"),
     Path("C:/Windows/Fonts/simsun.ttc"),
+    Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+    Path("/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc"),
+    Path("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc"),
 ]
 SUPPORTED_TEMPLATE_SUFFIXES = {".docx"}
 WORD_XML_NAMESPACE = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -155,21 +160,21 @@ class DocumentService:
         generated_dir = settings.generated_storage_path / application_no
         generated_dir.mkdir(parents=True, exist_ok=True)
         source_suffix = template_path.suffix.lower()
-        word_suffix = ".doc" if source_suffix == ".doc" else ".docx"
+        word_suffix = ".docx"
         safe_output_name = self._sanitize_output_name(output_name or application_no)
         word_path = generated_dir / f"{safe_output_name}{word_suffix}"
         pdf_path = generated_dir / f"{safe_output_name}.pdf"
         zip_path = settings.export_storage_path / f"{application_no}_{safe_output_name}.zip"
 
         if source_suffix == ".doc":
-            self._replace_word_content(template_path, word_path, data)
+            with tempfile.TemporaryDirectory(prefix="proofdesk_doc_") as temp_dir:
+                converted_template = Path(temp_dir) / f"{template_path.stem}.docx"
+                self._convert_doc_to_docx(template_path, converted_template)
+                self._replace_docx_content(converted_template, word_path, data)
         else:
             self._replace_docx_content(template_path, word_path, data)
         try:
-            if source_suffix == ".doc":
-                self._export_word_to_pdf(word_path, pdf_path)
-            else:
-                self._convert_pdf(word_path, pdf_path)
+            self._convert_pdf(word_path, pdf_path)
         except BizException as exc:
             if exc.error_code != "PDF_CONVERT_FAILED":
                 raise
@@ -216,6 +221,8 @@ class DocumentService:
         return target
 
     def replace_docx_texts_with_placeholders_via_word(self, source_path: Path, output_path: Path, replacements: list[dict]) -> Path:
+        return self.replace_docx_texts_with_placeholders_preserve_xml(source_path, output_path, replacements)
+
         source = source_path.resolve()
         target = output_path.resolve()
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -645,9 +652,9 @@ class DocumentService:
 
     def _convert_pdf(self, word_path: Path, pdf_path: Path) -> None:
         try:
-            convert(str(word_path), str(pdf_path))
+            self._convert_with_libreoffice(word_path, pdf_path, "pdf")
         except Exception as exc:
-            raise BizException(f"PDF 转换失败，请确认服务器已安装 Word 环境: {exc}", error_code="PDF_CONVERT_FAILED") from exc
+            raise BizException(f"PDF 转换失败，请确认已安装 LibreOffice: {exc}", error_code="PDF_CONVERT_FAILED") from exc
 
     def _zip_files(self, zip_path: Path, files: list[Path]) -> None:
         with zipfile.ZipFile(zip_path, "w", ZIP_DEFLATED) as zf:
@@ -677,6 +684,11 @@ class DocumentService:
         return "\n\n".join(part for part in parts if part).strip()
 
     def _convert_doc_to_docx(self, source_path: Path, target_path: Path) -> Path:
+        try:
+            return self._convert_with_libreoffice(source_path, target_path, "docx")
+        except Exception as exc:
+            raise BizException(f".doc 模板转换失败，请确认已安装 LibreOffice: {exc}", error_code="DOC_CONVERT_FAILED") from exc
+
         source = source_path.resolve()
         target = target_path.resolve()
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -705,13 +717,18 @@ class DocumentService:
                 if pythoncom is not None:
                     pythoncom.CoUninitialize()
         except Exception as exc:
-            raise BizException(f".doc 模板转换失败，请确认服务器可正常调用 Microsoft Word: {exc}", error_code="DOC_CONVERT_FAILED") from exc
+            raise BizException(f".doc 模板转换失败，请确认已安装 LibreOffice: {exc}", error_code="DOC_CONVERT_FAILED") from exc
 
         if not target.exists():
             raise BizException(".doc 模板转换失败，未生成 .docx 文件", error_code="DOC_CONVERT_FAILED")
         return target
 
     def _export_word_to_pdf(self, source_path: Path, pdf_path: Path) -> Path:
+        try:
+            return self._convert_with_libreoffice(source_path, pdf_path, "pdf")
+        except Exception as exc:
+            raise BizException(f"模板预览 PDF 生成失败，请确认已安装 LibreOffice: {exc}", error_code="DOCUMENT_PREVIEW_PDF_FAILED") from exc
+
         source = source_path.resolve()
         target = pdf_path.resolve()
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -743,6 +760,76 @@ class DocumentService:
         if not target.exists():
             raise BizException("模板预览 PDF 生成失败", error_code="DOCUMENT_PREVIEW_PDF_FAILED")
         return target
+
+    def _convert_with_libreoffice(self, source_path: Path, target_path: Path, convert_to: str) -> Path:
+        source = source_path.resolve()
+        target = target_path.resolve()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            target.unlink()
+
+        libreoffice = self._find_libreoffice_binary()
+        temp_root = settings.template_storage_path / "_libreoffice"
+        temp_path = temp_root / f".proofdesk_lo_{uuid.uuid4().hex}"
+        try:
+            profile_dir = temp_path / "profile"
+            profile_dir.mkdir(parents=True, exist_ok=True)
+            outdir = str(target.parent)
+            if os.name == "nt":
+                try:
+                    relative_outdir = target.parent.relative_to(Path.cwd().resolve())
+                    outdir = str(relative_outdir) or "."
+                except ValueError:
+                    outdir = outdir.replace("\\", "/")
+            command = [
+                libreoffice,
+                "--headless",
+                "--nologo",
+                "--nofirststartwizard",
+                f"-env:UserInstallation={profile_dir.as_uri()}",
+                "--convert-to",
+                convert_to,
+                "--outdir",
+                outdir,
+                str(source),
+            ]
+            completed = subprocess.run(command, capture_output=True, text=True, timeout=180)
+            if completed.returncode != 0:
+                detail = (completed.stderr or completed.stdout or "").strip()
+                raise RuntimeError(detail or f"LibreOffice exited with code {completed.returncode}")
+
+            extension = convert_to.split(":", 1)[0]
+            expected = target.parent / f"{source.stem}.{extension}"
+            if not expected.exists():
+                matches = sorted(target.parent.glob(f"{source.stem}.*"))
+                if len(matches) == 1:
+                    expected = matches[0]
+            if not expected.exists():
+                detail = (completed.stdout or completed.stderr or "").strip()
+                raise RuntimeError(detail or "LibreOffice did not generate output file")
+            shutil.move(str(expected), str(target))
+        finally:
+            shutil.rmtree(temp_path, ignore_errors=True)
+        return target
+
+    @staticmethod
+    def _find_libreoffice_binary() -> str:
+        for candidate in ("soffice", "libreoffice"):
+            found = shutil.which(candidate)
+            if found:
+                return found
+        windows_candidates = (
+            Path("D:/LibreOffice/program/soffice.com"),
+            Path("D:/LibreOffice/program/soffice.exe"),
+            Path("C:/Program Files/LibreOffice/program/soffice.com"),
+            Path("C:/Program Files/LibreOffice/program/soffice.exe"),
+            Path("C:/Program Files (x86)/LibreOffice/program/soffice.com"),
+            Path("C:/Program Files (x86)/LibreOffice/program/soffice.exe"),
+        )
+        for candidate in windows_candidates:
+            if candidate.exists():
+                return str(candidate)
+        raise RuntimeError("LibreOffice executable not found")
 
     def _render_exact_preview_image(
         self,
@@ -784,7 +871,10 @@ class DocumentService:
         max_pages: int = 10,
     ) -> list[Path]:
         output_dir.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix="proofdesk_preview_") as temp_dir:
+        temp_path = output_dir / f".proofdesk_preview_{uuid.uuid4().hex}"
+        try:
+            temp_path.mkdir(parents=True, exist_ok=True)
+            temp_dir = str(temp_path)
             pdf_path = Path(temp_dir) / f"{template_path.stem}.pdf"
             self._export_word_to_pdf(template_path, pdf_path)
             overlay_doc = None
@@ -847,6 +937,8 @@ class DocumentService:
                 doc.close()
                 if overlay_doc is not None:
                     overlay_doc.close()
+        finally:
+            shutil.rmtree(temp_path, ignore_errors=True)
 
     def _resolve_preview_rects(
         self,
@@ -908,8 +1000,14 @@ class DocumentService:
         placeholder = f"{{{{{field}}}}}"
         rects = page.search_for(placeholder)
         if rects:
+            clustered_rects = self._cluster_rects(rects)
+            if len(clustered_rects) < expected_matches:
+                for rect in page.search_for(field):
+                    if not self._contains_similar_rect(clustered_rects, rect):
+                        clustered_rects.append(rect)
+                    if len(clustered_rects) >= expected_matches:
+                        break
             if expected_matches <= 1:
-                clustered_rects = self._cluster_rects(rects)
                 if not clustered_rects:
                     return []
                 if len(clustered_rects) == 1:
@@ -920,7 +1018,7 @@ class DocumentService:
                     for rect, text in zip(clustered_rects, field_parts)
                     if text
                 ]
-            return [{"rect": rect, "text": field} for rect in self._cluster_rects(rects)[:expected_matches]]
+            return [{"rect": rect, "text": field} for rect in clustered_rects[:expected_matches]]
 
         return self._search_wrapped_placeholder_segments(page, placeholder, field, max_matches=expected_matches)
 
@@ -932,10 +1030,17 @@ class DocumentService:
             if wrapped_rects:
                 return wrapped_rects
             return []
+        clustered_rects = self._cluster_rects(rects)
+        if len(clustered_rects) < expected_matches:
+            for rect in page.search_for(field):
+                if not self._contains_similar_rect(clustered_rects, rect):
+                    clustered_rects.append(rect)
+                if len(clustered_rects) >= expected_matches:
+                    break
         if expected_matches <= 1:
-            merged = self._merge_rects(page, rects)
+            merged = self._merge_rects(page, clustered_rects)
             return [merged] if merged else []
-        return self._cluster_rects(rects)[:expected_matches]
+        return clustered_rects[:expected_matches]
 
     def _search_wrapped_placeholder_rects(self, page, placeholder: str, max_matches: int = 1) -> list:
         return [segment["rect"] for segment in self._search_wrapped_placeholder_segments(page, placeholder, "", max_matches=max_matches)]

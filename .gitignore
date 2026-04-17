@@ -5,6 +5,8 @@ __pycache__/
 .env.*
 !.env.example
 liuxin_ed25519
+.downloads/
+storage/templates/_libreoffice/
 
 *.db
 *.sqlite

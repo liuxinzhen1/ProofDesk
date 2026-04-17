@@ -350,7 +350,7 @@ class FeishuCardFactory:
             elements.append(
                 {
                     "tag": "markdown",
-                    "content": "> 棰勮鏆傛椂涓嶅彲鐢ㄣ€傚彲鍏堢偣鍑讳笅鏂圭殑`涓嬭浇澶勭悊鍚庢ā鏉?`鏌ョ湅褰撳墠澶勭悊缁撴灉銆?",
+                    "content": "> 预览暂时不可用。可先点击下方的 `下载处理后模板` 查看当前处理结果。",
                 }
             )
         if inferred_replacements:

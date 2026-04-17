@@ -38,5 +38,5 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
 ## 部署注意事项
 
-- `docx2pdf` 在 Windows 上通常依赖 Microsoft Word
+- 文档 PDF 转换统一依赖 LibreOffice，请在运行环境安装 `soffice`/`libreoffice`
 - 当前实现以飞书长连接为主，不依赖消息事件公网回调
