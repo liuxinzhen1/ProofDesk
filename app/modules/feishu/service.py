@@ -332,11 +332,11 @@ class FeishuService:
             template_id = self._parse_int_id(action_value.get("template_id"))
             if template_id is None:
                 return {"toast": {"type": "warning", "content": "模板标识无效"}}
-            self._run_reply_builder_async(
-                chat_id,
-                lambda: self.query_proof_template_skill.open_template_preview(session_id, template_id)[0],
-                reply_message_id=reply_message_id or None,
-            )
+            builder = lambda: self.query_proof_template_skill.open_template_preview(session_id, template_id)[0]
+            if reply_message_id:
+                self._run_delayed_card_update(reply_message_id, builder)
+            else:
+                self._run_reply_builder_async(chat_id, builder, reply_message_id=None)
             return {"toast": {"type": "success", "content": "正在打开模板预览"}}
 
         if action == "query_template_preview_page":
@@ -345,21 +345,21 @@ class FeishuService:
             page_index = self._parse_int_id(action_value.get("page_index"))
             if page_index is None:
                 return {"toast": {"type": "warning", "content": "预览页码无效"}}
-            self._run_reply_builder_async(
-                chat_id,
-                lambda: self.query_proof_template_skill.preview_template_page(session_id, page_index)[0],
-                reply_message_id=reply_message_id or None,
-            )
+            builder = lambda: self.query_proof_template_skill.preview_template_page(session_id, page_index)[0]
+            if reply_message_id:
+                self._run_delayed_card_update(reply_message_id, builder)
+            else:
+                self._run_reply_builder_async(chat_id, builder, reply_message_id=None)
             return {"toast": {"type": "success", "content": "正在切换预览页"}}
 
         if action == "query_template_back_to_list":
             if session_id is None:
                 return {"toast": {"type": "error", "content": "缺少会话标识"}}
-            self._run_reply_builder_async(
-                chat_id,
-                lambda: self.query_proof_template_skill.back_to_template_list(session_id)[0],
-                reply_message_id=reply_message_id or None,
-            )
+            builder = lambda: self.query_proof_template_skill.back_to_template_list(session_id)[0]
+            if reply_message_id:
+                self._run_delayed_card_update(reply_message_id, builder)
+            else:
+                self._run_reply_builder_async(chat_id, builder, reply_message_id=None)
             return {"toast": {"type": "success", "content": "正在返回模板列表"}}
 
         if action == "query_template_download":
