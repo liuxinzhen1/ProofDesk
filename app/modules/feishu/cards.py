@@ -562,30 +562,6 @@ class FeishuCardFactory:
             )
         else:
             for index, template in enumerate(templates, start=1):
-                field_items = FeishuCardFactory._query_template_field_items(getattr(template, "fields", []), max_items=12)
-                image_key = thumbnail_keys.get(template.id, "")
-                preview_column_elements = [
-                    {"tag": "markdown", "content": "**模板缩略图**"},
-                    {"tag": "markdown", "content": "`文档缩略图`"},
-                ]
-                if image_key:
-                    preview_column_elements.append(
-                        {
-                            "tag": "img",
-                            "img_key": image_key,
-                            "alt": {"tag": "plain_text", "content": template.name},
-                            "preview": True,
-                            "scale_type": "crop_center",
-                        }
-                    )
-                else:
-                    preview_column_elements.append(
-                        {
-                            "tag": "markdown",
-                            "content": "> 暂无缩略图",
-                        }
-                    )
-
                 body_elements.append(
                     {
                         "tag": "column_set",
@@ -593,44 +569,17 @@ class FeishuCardFactory:
                             {
                                 "tag": "column",
                                 "width": "weighted",
-                                "weight": 2,
-                                "elements": preview_column_elements,
+                                "weight": 3,
+                                "elements": [
+                                    {"tag": "markdown", "content": f"**{FeishuCardFactory._query_template_title(template.name)}**"},
+                                    {"tag": "markdown", "content": f"`模板 {index:02d}`  `变量 {len(getattr(template, 'fields', []))} 项`"},
+                                ],
                             },
                             {
                                 "tag": "column",
                                 "width": "weighted",
-                                "weight": 3,
+                                "weight": 2,
                                 "elements": [
-                                    {"tag": "markdown", "content": f"**{FeishuCardFactory._query_template_title(template.name)}**"},
-                                    {
-                                        "tag": "column_set",
-                                        "columns": [
-                                            {
-                                                "tag": "column",
-                                                "width": "weighted",
-                                                "weight": 1,
-                                                "elements": [
-                                                    {
-                                                        "tag": "markdown",
-                                                        "content": f"`变量 {len(getattr(template, 'fields', []))} 项`",
-                                                    }
-                                                ],
-                                            },
-                                            {
-                                                "tag": "column",
-                                                "width": "weighted",
-                                                "weight": 1,
-                                                "elements": [
-                                                    {
-                                                        "tag": "markdown",
-                                                        "content": f"`模板 {index:02d}`",
-                                                    }
-                                                ],
-                                            },
-                                        ],
-                                    },
-                                    {"tag": "markdown", "content": "字段："},
-                                    *field_items,
                                     {
                                         "tag": "column_set",
                                         "columns": [
@@ -641,8 +590,25 @@ class FeishuCardFactory:
                                                 "elements": [
                                                     {
                                                         "tag": "button",
-                                                        "text": {"tag": "plain_text", "content": "下载模板"},
+                                                        "text": {"tag": "plain_text", "content": "查看"},
                                                         "type": "primary",
+                                                        "value": {
+                                                            "action": "query_template_open_preview",
+                                                            "session_id": session_id,
+                                                            "template_id": template.id,
+                                                        },
+                                                    }
+                                                ],
+                                            },
+                                            {
+                                                "tag": "column",
+                                                "width": "weighted",
+                                                "weight": 1,
+                                                "elements": [
+                                                    {
+                                                        "tag": "button",
+                                                        "text": {"tag": "plain_text", "content": "下载"},
+                                                        "type": "default",
                                                         "value": {
                                                             "action": "query_template_download",
                                                             "session_id": session_id,
