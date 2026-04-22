@@ -188,17 +188,17 @@ class ProofApplicationService:
         if document_name is not None and document_name.strip():
             application.document_name = document_name.strip()
             application = self.repository.save(application)
-        if not application.document_name:
-            current = json_loads(application.collected_data, {})
-            proof_type = self.proof_type_repository.get_by_id(application.proof_type_id) if application.proof_type_id else None
-            application.document_name = self.ai_service.suggest_document_name(current, proof_type.name if proof_type else None)
-            application = self.repository.save(application)
         missing = json_loads(application.missing_fields, [])
         if missing:
             raise BizException(f"字段未补齐，仍缺少: {', '.join(missing)}", error_code="APPLICATION_FIELDS_MISSING")
         template = self.template_repository.get_by_id(application.template_id)
         if not template:
             raise BizException("模板不存在", 404, "TEMPLATE_NOT_FOUND")
+
+        if document_name is None or not document_name.strip():
+            current = json_loads(application.collected_data, {})
+            application.document_name = self._build_default_document_name(template.name, current)
+            application = self.repository.save(application)
 
         application.status = ProofApplicationStatus.GENERATING.value
         application = self.repository.save(application)
@@ -338,6 +338,20 @@ class ProofApplicationService:
 
     def _finalize_document_data(self, application: ProofApplication) -> dict:
         return json_loads(application.collected_data, {})
+
+    @staticmethod
+    def _build_default_document_name(template_name: str | None, data: dict) -> str:
+        normalized_template_name = (template_name or "").strip()
+        employee_name = ""
+        for key in ("姓名", "employee_name", "target_employee_name", "员工姓名"):
+            value = data.get(key)
+            if value not in (None, ""):
+                employee_name = str(value).strip()
+                if employee_name:
+                    break
+        if normalized_template_name and employee_name:
+            return f"{normalized_template_name}-{employee_name}"
+        return normalized_template_name or employee_name or "证明文件"
 
     def _log(self, application_id: int, action: str, detail: str) -> None:
         self.repository.save_log(ProofApplicationLog(application_id=application_id, action=action, detail=detail))
