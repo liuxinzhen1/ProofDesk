@@ -123,6 +123,8 @@ class FeishuLongConnectionRunner:
                     file_info.get("file_name", ""),
                     reply_message_id=message_id,
                 )
+            elif message_type == "post":
+                service.handle_post_message(open_id, chat_id, raw_content, reply_message_id=message_id)
             else:
                 logger.info("skip unsupported message type=%s", message_type)
         except Exception as exc:

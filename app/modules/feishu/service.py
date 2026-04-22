@@ -184,6 +184,37 @@ class FeishuService:
         logger.info("image ocr extracted_text=%s", extracted_text)
         return self.handle_message(open_id, chat_id, extracted_text, reply_message_id=reply_message_id)
 
+    def handle_post_message(self, open_id: str, chat_id: str, raw_content: str | None, reply_message_id: str | None = None) -> dict:
+        post_info = self.parse_message_post(raw_content)
+        text = post_info.get("text", "")
+        image_keys = post_info.get("image_keys", [])
+        logger.info("receive post open_id=%s chat_id=%s text_len=%s image_count=%s", open_id, chat_id, len(text), len(image_keys))
+
+        parts = []
+        if text:
+            parts.append(text)
+
+        for image_key in image_keys:
+            if not image_key or not reply_message_id:
+                continue
+            try:
+                image_bytes, content_type = self.client.get_image_content(image_key, reply_message_id)
+                extracted_text = self.image_ocr_service.extract_text(image_bytes, content_type)
+            except Exception as exc:
+                logger.exception("post image ocr failed image_key=%s err=%s", image_key, exc)
+                continue
+            if extracted_text:
+                logger.info("post image ocr extracted_text=%s", extracted_text)
+                parts.append(extracted_text)
+
+        merged_content = "\n".join(part for part in parts if part).strip()
+        if not merged_content:
+            fallback = {"reply_type": "text", "content": "这条图文消息里暂时没有识别到可处理的文字，可以把需求和图片再发一次。"}
+            self._dispatch_reply(chat_id, fallback, reply_message_id=reply_message_id)
+            return fallback
+
+        return self.handle_message(open_id, chat_id, merged_content, reply_message_id=reply_message_id)
+
     def handle_event(self, _: dict) -> dict:
         return {"message": "message events are handled by Feishu long connection in this deployment"}
 
@@ -649,6 +680,38 @@ class FeishuService:
             }
         except Exception:
             return {}
+
+    @staticmethod
+    def parse_message_post(raw_content: str | None) -> dict:
+        if not raw_content:
+            return {"text": "", "image_keys": []}
+        try:
+            data = json.loads(raw_content) if isinstance(raw_content, str) else raw_content
+        except Exception:
+            return {"text": raw_content or "", "image_keys": []}
+
+        texts: list[str] = []
+        image_keys: list[str] = []
+
+        def walk(node: Any) -> None:
+            if isinstance(node, dict):
+                text = node.get("text") or node.get("un_escape_text")
+                if isinstance(text, str) and text.strip():
+                    texts.append(text.strip())
+
+                image_key = node.get("image_key") or node.get("img_key")
+                if isinstance(image_key, str) and image_key:
+                    image_keys.append(image_key)
+
+                for value in node.values():
+                    if isinstance(value, (dict, list)):
+                        walk(value)
+            elif isinstance(node, list):
+                for item in node:
+                    walk(item)
+
+        walk(data)
+        return {"text": "\n".join(texts).strip(), "image_keys": image_keys}
 
     @staticmethod
     def _extract_chat_id(payload: dict) -> str:
