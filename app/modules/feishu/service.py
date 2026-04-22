@@ -7,6 +7,7 @@ from typing import Any
 from lark_oapi.event.callback.model.p2_card_action_trigger import P2CardActionTriggerResponse
 from sqlalchemy.orm import Session
 
+from app.core.database import SessionLocal
 from app.core.exception import BizException
 from app.modules.ai.image_ocr_service import ImageOCRService
 from app.modules.ai.service import AIService
@@ -624,8 +625,15 @@ class FeishuService:
         if not chat_id:
             logger.warning("skip generate result because chat_id empty")
             return
-        detail = self.app_service.get(application_id)
-        target_zip_path = zip_path or detail.generated_zip_path
+        target_zip_path = zip_path
+        if not target_zip_path:
+            db = SessionLocal()
+            try:
+                service = FeishuService(db)
+                detail = service.app_service.get(application_id)
+                target_zip_path = detail.generated_zip_path
+            finally:
+                db.close()
         if target_zip_path and Path(target_zip_path).exists():
             upload = self.client.upload_file(target_zip_path)
             file_key = upload.get("file_key")
@@ -633,8 +641,12 @@ class FeishuService:
                 self.client.reply_file(chat_id, file_key)
 
     def _confirm_and_send_generate_result(self, chat_id: str, application_id: int) -> None:
+        target_zip_path = None
+        db = SessionLocal()
         try:
-            self.app_service.confirm_generate(application_id)
+            service = FeishuService(db)
+            application = service.app_service.confirm_generate(application_id)
+            target_zip_path = getattr(application, "generated_zip_path", None)
         except Exception as exc:
             logger.exception("confirm generate failed: %s", exc)
             if chat_id:
@@ -643,7 +655,9 @@ class FeishuService:
                 except Exception:
                     logger.exception("send generate failure text failed")
             return
-        self._send_generate_result(chat_id, application_id, None, None)
+        finally:
+            db.close()
+        self._send_generate_result(chat_id, application_id, None, target_zip_path)
 
     @staticmethod
     def parse_message_text(raw_content: str | None) -> str:
