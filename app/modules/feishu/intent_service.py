@@ -47,12 +47,22 @@ class FeishuIntentService:
             "薪资证明",
             "入职证明",
         ],
+        "batch_generate_proof": [
+            "批量生成证明",
+            "批量开证明",
+            "批量证明",
+            "多份证明",
+            "一批证明",
+        ],
     }
 
     def detect_capability(self, message: str) -> CapabilityIntent:
         normalized = (message or "").strip()
         if not normalized:
             return CapabilityIntent(capability="unknown", confidence="low")
+
+        if any(keyword in normalized for keyword in self._KEYWORDS.get("batch_generate_proof", [])):
+            return CapabilityIntent(capability="batch_generate_proof", confidence="high")
 
         for capability, keywords in self._KEYWORDS.items():
             if any(keyword in normalized for keyword in keywords):

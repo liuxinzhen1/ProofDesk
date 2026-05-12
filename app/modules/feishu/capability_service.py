@@ -22,6 +22,9 @@
         if capability == "generate_proof":
             return {"action": "delegate_generate_proof"}
 
+        if capability == "batch_generate_proof":
+            return {"action": "delegate_batch_generate_proof"}
+
         return {
             "action": "reply_card",
             "result": {

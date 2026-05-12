@@ -86,10 +86,34 @@ class FeishuCardFactory:
                                     "content": "**生成证明文件**\n选择类型与模板，补齐字段后生成 Word、PDF 和压缩包。",
                                 },
                                 {
-                                    "tag": "button",
-                                    "type": "primary",
-                                    "text": {"tag": "plain_text", "content": "进入生成证明文件"},
-                                    "value": {"action": "choose_capability", "capability": "generate_proof"},
+                                    "tag": "column_set",
+                                    "columns": [
+                                        {
+                                            "tag": "column",
+                                            "width": "auto",
+                                            "elements": [
+                                                {
+                                                    "tag": "button",
+                                                    "type": "primary",
+                                                    "text": {"tag": "plain_text", "content": "单笔生成"},
+                                                    "value": {"action": "choose_capability", "capability": "generate_proof"},
+                                                }
+                                            ],
+                                        },
+                                        {
+                                            "tag": "column",
+                                            "width": "auto",
+                                            "elements": [
+                                                {
+                                                    "tag": "button",
+                                                    "type": "primary",
+                                                    "text": {"tag": "plain_text", "content": "批量生成"},
+                                                    "value": {"action": "choose_capability", "capability": "batch_generate_proof"},
+                                                }
+                                            ],
+                                        },
+                                        {"tag": "column", "width": "weighted", "weight": 1, "elements": []},
+                                    ],
                                 },
                             ],
                         },

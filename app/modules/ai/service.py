@@ -1,6 +1,7 @@
 import json
 import logging
 import re
+import time
 from typing import Any
 
 import httpx
@@ -13,6 +14,9 @@ logger = logging.getLogger("proofdesk.feishu")
 
 
 class AIService:
+    RETRYABLE_STATUS_CODES = {408, 409, 425, 429, 500, 502, 503, 504}
+    MAX_RETRIES = 3
+
     def detect_intent(self, message: str) -> AIIntentResult:
         prompt = (
             "你是证明开具系统的意图识别器。"
@@ -233,20 +237,48 @@ class AIService:
         }
         if enable_thinking:
             payload["thinking"] = {"type": "enabled"}
-        try:
-            with httpx.Client(timeout=settings.deepseek_timeout_seconds) as client:
-                response = client.post(
-                    f"{settings.deepseek_api_base}/chat/completions",
-                    headers={"Authorization": f"Bearer {settings.deepseek_api_key}"},
-                    json=payload,
-                )
-                response.raise_for_status()
-                data = response.json()
-                content = data["choices"][0]["message"]["content"]
-                return json.loads(content)
-        except (httpx.HTTPError, KeyError, IndexError, json.JSONDecodeError) as exc:
-            logger.warning("ai call failed error=%r", exc)
-            return None
+        last_error: Exception | None = None
+        timeout = httpx.Timeout(float(settings.deepseek_timeout_seconds), connect=20.0)
+        headers = {
+            "Authorization": f"Bearer {settings.deepseek_api_key}",
+            "Content-Type": "application/json",
+        }
+        for attempt in range(1, self.MAX_RETRIES + 1):
+            try:
+                with httpx.Client(timeout=timeout) as client:
+                    response = client.post(
+                        f"{settings.deepseek_api_base}/chat/completions",
+                        headers=headers,
+                        json=payload,
+                    )
+                    if response.status_code in self.RETRYABLE_STATUS_CODES:
+                        raise httpx.HTTPStatusError(
+                            f"retryable deepseek status={response.status_code}",
+                            request=response.request,
+                            response=response,
+                        )
+                    response.raise_for_status()
+                    data = response.json()
+                    content = data["choices"][0]["message"]["content"]
+                    return json.loads(content)
+            except (httpx.TransportError, httpx.TimeoutException, httpx.HTTPStatusError) as exc:
+                last_error = exc
+                if attempt >= self.MAX_RETRIES or not self._should_retry_ai_error(exc):
+                    break
+                logger.warning("ai call retrying attempt=%s error=%r", attempt, exc)
+                time.sleep(0.8 * attempt)
+            except (KeyError, IndexError, json.JSONDecodeError) as exc:
+                logger.warning("ai call parse failed error=%r", exc)
+                return None
+        logger.warning("ai call failed after retries error=%r", last_error)
+        return None
+
+    def _should_retry_ai_error(self, exc: Exception) -> bool:
+        if isinstance(exc, (httpx.TransportError, httpx.TimeoutException)):
+            return True
+        if isinstance(exc, httpx.HTTPStatusError):
+            return exc.response.status_code in self.RETRYABLE_STATUS_CODES
+        return False
 
     def _fallback_create_proof_type_skill(self, current_state: str, user_message: str) -> CreateProofTypeSkillDecision:
         proof_type_name = self._fallback_extract_proof_type_name(user_message)

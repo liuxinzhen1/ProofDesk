@@ -2,6 +2,7 @@ import json
 import logging
 from pathlib import Path
 import threading
+import time
 from typing import Any
 
 from lark_oapi.event.callback.model.p2_card_action_trigger import P2CardActionTriggerResponse
@@ -13,6 +14,8 @@ from app.modules.ai.image_ocr_service import ImageOCRService
 from app.modules.ai.service import AIService
 from app.modules.document.service import DocumentService
 from app.modules.feishu.admin_service import FeishuAdminService
+from app.modules.feishu.batch_generate_cards import BatchGenerateProofCardFactory
+from app.modules.feishu.batch_generate_proof_skill import BatchGenerateProofSkill
 from app.modules.feishu.capability_service import FeishuCapabilityService
 from app.modules.feishu.cards import FeishuCardFactory
 from app.modules.feishu.client import FeishuClient
@@ -68,6 +71,7 @@ class FeishuService:
         self.create_proof_template_skill = CreateProofTemplateSkill(db, proof_type_repository, proof_template_service, document_service, ai_service)
         self.query_proof_template_skill = QueryProofTemplateSkill(db, proof_type_repository, proof_template_service)
         self.generate_proof_skill = GenerateProofSkill(db, proof_type_repository, proof_template_service, self.app_service)
+        self.batch_generate_proof_skill = BatchGenerateProofSkill(db, proof_type_repository, proof_template_service)
         self.client = FeishuClient()
 
     def handle_message(self, open_id: str, chat_id: str, content: str, reply_message_id: str | None = None) -> dict:
@@ -92,6 +96,11 @@ class FeishuService:
         if generate_skill_result:
             self._dispatch_reply(chat_id, generate_skill_result, reply_message_id=reply_message_id)
             return generate_skill_result
+
+        batch_generate_result = self.batch_generate_proof_skill.handle_existing_session(open_id, chat_id, content)
+        if batch_generate_result:
+            self._dispatch_reply(chat_id, batch_generate_result, reply_message_id=reply_message_id)
+            return batch_generate_result
 
         admin_result = self.admin_service.try_handle(content)
         if admin_result:
@@ -145,6 +154,11 @@ class FeishuService:
             self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
             return result
 
+        if route_result["action"] == "delegate_batch_generate_proof":
+            result = self.batch_generate_proof_skill.start_from_message(open_id, chat_id, content)
+            self._dispatch_reply(chat_id, result, reply_message_id=reply_message_id)
+            return result
+
         result = route_result["result"]
         if result.get("content") is None:
             result["content"] = FeishuCardFactory.capability_chooser_card()
@@ -153,6 +167,17 @@ class FeishuService:
 
     def handle_file_message(self, open_id: str, chat_id: str, file_key: str, file_name: str, reply_message_id: str | None = None) -> dict:
         logger.info("receive file open_id=%s chat_id=%s file_name=%s file_key=%s", open_id, chat_id, file_name, file_key)
+        batch_result = self.batch_generate_proof_skill.handle_file_upload(
+            open_id,
+            chat_id,
+            file_key,
+            file_name,
+            message_id=reply_message_id,
+        )
+        if batch_result:
+            self._dispatch_reply(chat_id, batch_result, reply_message_id=reply_message_id)
+            return batch_result
+
         result = self.create_proof_template_skill.handle_file_upload(
             open_id,
             chat_id,
@@ -170,6 +195,11 @@ class FeishuService:
 
     def handle_image_message(self, open_id: str, chat_id: str, image_key: str, reply_message_id: str | None = None) -> dict:
         logger.info("receive image open_id=%s chat_id=%s image_key=%s", open_id, chat_id, image_key)
+        batch_result = self.batch_generate_proof_skill.handle_image_message(open_id, chat_id, image_key, message_id=reply_message_id)
+        if batch_result:
+            self._dispatch_reply(chat_id, batch_result, reply_message_id=reply_message_id)
+            return batch_result
+
         if not image_key or not reply_message_id:
             fallback = {"reply_type": "text", "content": "当前图片消息缺少必要信息，暂时无法识别。"}
             self._dispatch_reply(chat_id, fallback, reply_message_id=reply_message_id)
@@ -190,6 +220,11 @@ class FeishuService:
         text = post_info.get("text", "")
         image_keys = post_info.get("image_keys", [])
         logger.info("receive post open_id=%s chat_id=%s text_len=%s image_count=%s", open_id, chat_id, len(text), len(image_keys))
+
+        batch_result = self.batch_generate_proof_skill.handle_post_message(open_id, chat_id, text, image_keys, message_id=reply_message_id)
+        if batch_result:
+            self._dispatch_reply(chat_id, batch_result, reply_message_id=reply_message_id)
+            return batch_result
 
         parts = []
         if text:
@@ -300,6 +335,11 @@ class FeishuService:
                 result = self.generate_proof_skill.start_from_capability_click(open_id, chat_id)
                 if result.get("reply_type") == "card":
                     return {"toast": {"type": "success", "content": "已进入生成证明流程"}, "card": {"type": "raw", "data": result["content"]}}
+                self._dispatch_reply_async(chat_id, result, reply_message_id=reply_message_id or None)
+            elif capability == "batch_generate_proof":
+                result = self.batch_generate_proof_skill.start_from_capability_click(open_id, chat_id)
+                if result.get("reply_type") == "card":
+                    return {"toast": {"type": "success", "content": "已进入批量生成证明流程"}, "card": {"type": "raw", "data": result["content"]}}
                 self._dispatch_reply_async(chat_id, result, reply_message_id=reply_message_id or None)
             else:
                 result = self._build_capability_reply(capability)
@@ -518,6 +558,71 @@ class FeishuService:
             result, toast_type = self.generate_proof_skill.cancel(session_id)
             return {"toast": {"type": toast_type, "content": "已取消本次生成"}, "card": {"type": "raw", "data": result["content"]}}
 
+        if action == "batch_generate_choose_type":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            selected = self._parse_int_id(self._parse_option_value(option_value))
+            if selected is None:
+                return {"toast": {"type": "warning", "content": "请选择证明类型"}}
+            result, toast_type = self.batch_generate_proof_skill.choose_proof_type(session_id, selected)
+            return {"toast": {"type": toast_type, "content": "已切换证明类型"}, "card": {"type": "raw", "data": result["content"]}}
+
+        if action == "batch_generate_choose_template":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            selected = self._parse_int_id(self._parse_option_value(option_value))
+            if selected is None:
+                return {"toast": {"type": "warning", "content": "请选择模板"}}
+            result, toast_type, recognized = self.batch_generate_proof_skill.choose_template(session_id, selected)
+            if recognized:
+                self.batch_generate_proof_skill.send_excel_async_for_session(session_id, chat_id)
+            return {"toast": {"type": toast_type, "content": "已切换模板"}, "card": {"type": "raw", "data": result["content"]}}
+
+        if action == "batch_generate_preview_page":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            page_index = self._parse_int_id(action_value.get("page_index"))
+            if page_index is None:
+                return {"toast": {"type": "warning", "content": "预览页码无效"}}
+            result, toast_type = self.batch_generate_proof_skill.preview_page(session_id, page_index)
+            return {"toast": {"type": toast_type, "content": "已切换预览页"}, "card": {"type": "raw", "data": result["content"]}}
+
+        if action == "batch_generate_download_excel":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            try:
+                excel_path = self.batch_generate_proof_skill.get_excel_path(session_id)
+                threading.Thread(target=self._send_processed_template_file, args=(chat_id, str(excel_path)), daemon=True).start()
+                return {"toast": {"type": "success", "content": "正在发送识别结果 Excel"}}
+            except BizException as exc:
+                return {"toast": {"type": "error", "content": exc.message}}
+
+        if action == "batch_generate_download_result":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            try:
+                result_path = self.batch_generate_proof_skill.get_result_path(session_id)
+                threading.Thread(target=self._send_processed_template_file, args=(chat_id, str(result_path)), daemon=True).start()
+                return {"toast": {"type": "success", "content": "正在发送批量结果文件"}}
+            except BizException as exc:
+                return {"toast": {"type": "error", "content": exc.message}}
+
+        if action == "batch_generate_confirm":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            result, toast_type, batch_id = self.batch_generate_proof_skill.confirm(session_id)
+            self.batch_generate_proof_skill.run_generation_async(batch_id)
+            if reply_message_id:
+                threading.Thread(target=self._update_batch_generate_progress, args=(reply_message_id, batch_id), daemon=True).start()
+            threading.Thread(target=self._send_batch_generate_result_when_ready, args=(chat_id, batch_id), daemon=True).start()
+            return {"toast": {"type": toast_type, "content": "开始批量生成证明"}, "card": {"type": "raw", "data": result["content"]}}
+
+        if action == "batch_generate_cancel":
+            if session_id is None:
+                return {"toast": {"type": "error", "content": "缺少会话标识"}}
+            result, toast_type = self.batch_generate_proof_skill.cancel(session_id)
+            return {"toast": {"type": toast_type, "content": "已取消本次批量生成"}, "card": {"type": "raw", "data": result["content"]}}
+
         if action == "select_proof_type":
             if application_id is None:
                 return {"toast": {"type": "error", "content": "缺少申请单标识"}}
@@ -639,6 +744,66 @@ class FeishuService:
             file_key = upload.get("file_key")
             if file_key:
                 self.client.reply_file(chat_id, file_key)
+
+    def _update_batch_generate_progress(self, message_id: str, batch_id: int) -> None:
+        if not message_id:
+            return
+        last_signature = ""
+        time.sleep(1)
+        for _ in range(100):
+            db = SessionLocal()
+            done = False
+            try:
+                service = FeishuService(db)
+                detail = service.batch_generate_proof_skill.batch_service.get(batch_id)
+                items = detail.items
+                signature = "|".join(
+                    [
+                        str(detail.status),
+                        str(detail.total_count),
+                        str(detail.success_count),
+                        str(detail.failed_count),
+                        ",".join(f"{item.id}:{item.status}:{item.error_message or ''}" for item in items),
+                    ]
+                )
+                if signature != last_signature:
+                    card = BatchGenerateProofCardFactory.progress_card(detail, items)
+                    self.client.update_message_card(message_id, card)
+                    last_signature = signature
+                done = detail.status in {"COMPLETED", "PARTIAL_FAILED", "FAILED"}
+            except Exception as exc:
+                logger.exception("update batch generate progress failed: %s", exc)
+            finally:
+                db.close()
+            if done:
+                return
+            time.sleep(3)
+
+    def _send_batch_generate_result_when_ready(self, chat_id: str, batch_id: int) -> None:
+        if not chat_id:
+            return
+        target_zip_path = None
+        for _ in range(120):
+            db = SessionLocal()
+            try:
+                service = FeishuService(db)
+                detail = service.batch_generate_proof_skill.batch_service.get(batch_id)
+                if detail.result_zip_path and Path(detail.result_zip_path).exists():
+                    target_zip_path = detail.result_zip_path
+                    break
+            except Exception as exc:
+                logger.exception("poll batch generate result failed: %s", exc)
+                break
+            finally:
+                db.close()
+            time.sleep(2)
+        if target_zip_path and Path(target_zip_path).exists():
+            upload = self.client.upload_file(target_zip_path)
+            file_key = upload.get("file_key")
+            if file_key:
+                self.client.reply_file(chat_id, file_key)
+        else:
+            self.client.reply_text(chat_id, "批量生成仍在处理中，可稍后点击卡片下载结果文件。")
 
     def _confirm_and_send_generate_result(self, chat_id: str, application_id: int) -> None:
         target_zip_path = None
